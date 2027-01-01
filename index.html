@@ -47,13 +47,28 @@ header h1{font:600 21px/1.2 system-ui,sans-serif;letter-spacing:-.03em;margin:3p
 #ws-drafts .ws-card>input{margin-top:8px}#ws-record .creative-graph{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}
 .ws-nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #a4d5ba;outline-offset:2px}
 
+.ws-mobile{display:none}
+#oc-canvas[data-tool=lasso]{cursor:crosshair}
+#ws-import-preview{overflow-wrap:anywhere}
+#ws-panel:focus{outline:2px solid #a4d5ba;outline-offset:3px}
+@media(max-width:850px){
+  .ws-mobile{display:inline-flex}
+  .ws-header{position:sticky;top:0;z-index:10;background:#111713;padding:8px 0}
+  .ws-brand{flex:1;min-width:0}
+  .ws-nav{order:3}
+  #ws-jump{order:2;font-size:12px;padding:7px;white-space:nowrap}
+  .ws-right{scroll-margin-top:145px}
+  #cloud .oc-stage canvas{height:clamp(280px,48vh,400px)}
+  .ws-toolbar input,.ws-toolbar select{min-width:0}
+}
+
 </style></head>
-<body><main><header><div class="ws-brand"><span class="ws-brand-mark" aria-hidden="true">◈</span><div><small>Research notebook / v0.4.0</small><h1>Ontological Horror Atlas</h1></div></div><nav class="ws-nav" aria-label="Workspace modes"><a href="#cloud" data-mode="explore" aria-current="page">Explore</a><a href="#research" data-mode="research">Research</a><a href="#creative" data-mode="create">Create</a></nav></header>
+<body><main><header class="ws-header"><div class="ws-brand"><span class="ws-brand-mark" aria-hidden="true">◈</span><div><small>Research notebook / v0.4.0 · UX patch 1</small><h1>Ontological Horror Atlas</h1></div></div><nav class="ws-nav" aria-label="Workspace modes"><a href="#cloud" data-mode="explore" aria-current="page">Explore</a><a href="#research" data-mode="research">Research</a><a href="#creative" data-mode="create">Create</a></nav><button id="ws-jump" class="ws-mobile" aria-label="Jump to workspace">Workspace · 0</button></header>
 <div class="ws-shell"><div class="ws-main">
 <div data-workspace-mode="explore">
 <section id="cloud" class="panel">
   <div class="spacebar"><h2>Ontology cloud</h2><p id="oc-count" aria-live="polite"></p></div>
-  <p class="ws-stat">Explore 8 categorical axes. Click to inspect, Shift-click to pin, or lasso a group for comparison.</p>
+  <p class="ws-stat">Explore 8 categorical axes. Click to inspect, Shift-click to pin, or select a region for comparison.</p>
   <div class="oc-projection-controls">
     <div><label for="oc-method">Projection method</label><select id="oc-method"><option value="pca">PCA — linear baseline</option><option value="umap">UMAP — neighborhood graph</option><option value="tsne">t-SNE — local similarities</option></select></div>
     <div id="oc-parameters" hidden>
@@ -71,13 +86,14 @@ header h1{font:600 21px/1.2 system-ui,sans-serif;letter-spacing:-.03em;margin:3p
   <details class="ws-inline-details"><summary>Projection dimensions &amp; advanced settings</summary><div id="oc-axes" class="creative-tags" aria-label="Dimensions included in projection"></div></details>
   <div class="oc-layout">
     <div class="oc-stage">
-      <div class="spacebar oc-toolbar"><div><button id="oc-lasso" class="ws-toggle" aria-pressed="false">Lasso</button> <button id="oc-add-visible">Pin visible</button> <button id="oc-reset">Reset view</button></div><div><button id="oc-rotate-left" aria-label="Rotate left">↶</button> <button id="oc-rotate-right" aria-label="Rotate right">↷</button> <button id="oc-rotate-up" aria-label="Tilt up">↑</button> <button id="oc-rotate-down" aria-label="Tilt down">↓</button></div><div><button id="oc-mode">Switch to 2D</button> <button id="oc-in" aria-label="Zoom in">+</button> <button id="oc-out" aria-label="Zoom out">−</button></div></div>
+      <div class="spacebar oc-toolbar"><div><button id="oc-lasso" class="ws-toggle" aria-pressed="false">Lasso</button> <button id="oc-box" class="ws-toggle" aria-pressed="false">Box select</button> <button id="oc-add-visible">Pin visible</button> <button id="oc-reset">Reset view</button></div><div><button id="oc-rotate-left" aria-label="Rotate left">↶</button> <button id="oc-rotate-right" aria-label="Rotate right">↷</button> <button id="oc-rotate-up" aria-label="Tilt up">↑</button> <button id="oc-rotate-down" aria-label="Tilt down">↓</button></div><div><button id="oc-mode">Switch to 2D</button> <button id="oc-in" aria-label="Zoom in">+</button> <button id="oc-out" aria-label="Zoom out">−</button></div></div>
       <canvas id="oc-canvas" tabindex="0" aria-label="Interactive ontology point cloud. Drag to rotate, Shift-click to pin, or use Lasso to select a group. Use arrow keys to rotate and the mapping list for keyboard selection."></canvas>
       <div id="oc-tooltip" hidden></div>
       <p class="oc-foot" id="oc-variance" aria-live="polite"></p><p class="oc-foot" id="oc-fidelity"></p>
     </div>
     <aside class="oc-inspector"><label for="oc-pick">Select mapping</label><select id="oc-pick"><option value="">Choose a point</option></select><div id="oc-inspect" aria-live="polite"><p>Select a point to inspect its complete ontology and nearest neighbors.</p></div></aside>
   </div>
+  <p id="oc-gesture-status" class="ws-stat" aria-live="polite">Drag to rotate. Shift-click to pin.</p>
   <p id="oc-selection-status" class="ws-stat" aria-live="polite"></p>
   <div id="oc-legend" class="oc-legend"></div>
   <details><summary>How the projection works</summary><p>All methods use the same selected one-hot categorical axes with equal mismatch weights. PCA is a linear baseline. UMAP builds an exact fuzzy neighborhood graph and optimizes its full-pair cross-entropy; t-SNE matches Gaussian input affinities to Student-t output affinities. Both nonlinear methods use seeded optimization and independent 2D and 3D embeddings.</p><p>Filtering hides points without moving the others. Low-confidence provisional mappings remain in the full projection; use confidence filtering to hide them, not to refit the embedding. Missing or unknown values are encoded in a separate bucket and shown as hollow markers; shared unknowns may still influence the projection. Exact-ontology neighbors instead compare mutually known axes. Projected neighbors are shown separately. Tags are filters, not coordinates.</p><p>10-neighbor coverage is the share of projected nearest neighbors within the original tenth-neighbor distance, accepting ties. Coarse categorical ties can inflate the score. It is not variance explained or proof of cluster validity. Changing neighborhood size or seed helps check stability. Cluster sizes, spacing and visual gaps are not calibrated distances and may be artifacts of the method.</p><p>See <a href="https://arxiv.org/abs/1802.03426">McInnes et al. (UMAP)</a> and <a href="https://www.jmlr.org/papers/v9/vandermaaten08a.html">van der Maaten &amp; Hinton (t-SNE)</a>.</p></details>
@@ -134,20 +150,21 @@ header h1{font:600 21px/1.2 system-ui,sans-serif;letter-spacing:-.03em;margin:3p
 </div><div data-research-view="coverage" hidden><section class="panel"><h2>Combination lab</h2><div class="inputs" id="inputs"></div><p id="premise" aria-live="polite"></p><button id="random">Random combination</button> <button id="inspect-lab">Inspect coordinate</button></section>
 <section class="panel" id="space"><h2>Possibility space</h2><p id="coverage" aria-live="polite"></p><p class="note">Every core coordinate is enumerable. Empty cells generate speculative prompts, not claims about existing fiction. Researched examples link to sources and mapping confidence. Related mappings remain analogies, not canonical classifications.</p><div class="inputs" id="filters"></div><div class="queryrow"><div><label for="address-query">Composite address or wildcard query</label><input id="address-query" placeholder="W*.H09.P* or W:artifact.H:bargains.P:exchange" spellcheck="false"></div><div><label for="evidence-filter">Coverage</label><select id="evidence-filter"><option value="all">All coordinates</option><option value="primary">Primary examples</option><option value="researched">Sourced-only coordinates</option><option value="related">Related examples only</option><option value="original">Original concepts only</option><option value="empty">Unmapped</option><option value="lead">Research leads (all statuses)</option><option value="frontier">Unmapped with reviewed leads</option></select></div><button id="clear-filters">Reset</button></div><div class="inputs"><div><label for="facet-filter">Distinction</label><select id="facet-filter"><option value="all">All distinctions</option></select></div><div><label for="confidence-filter">Mapping confidence</label><select id="confidence-filter"><option value="all">All confidence levels</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low / provisional</option><option value="unrated">Unrated legacy mappings</option></select></div><div><p id="facet-description" class="note">Distinctions are optional facets, not additional core-product axes.</p></div></div><p id="query-error" role="alert"></p><details open><summary>Coverage heatmap — what × how</summary><p class="note">Counts are mapped purpose cells across all purposes. Select a cell to filter the coordinate list.</p><div class="tablewrap" id="heatmap"></div></details><div class="spacebar"><p id="result-count" aria-live="polite"></p><div><button id="prev-page">Previous</button> <button id="next-page">Next</button></div></div><div class="tablewrap"><table><thead><tr><th>Address</th><th>What → How → Why</th><th>Coverage</th><th>Examples / leads</th></tr></thead><tbody id="space-rows"></tbody></table></div><div class="detail" id="coordinate-detail" aria-live="polite"><p>Select a coordinate to inspect all examples, original premises and adjacent mappings.</p></div></section>
 </div><div data-research-view="leads" hidden><section class="panel" id="research"><h2>Research leads</h2><p id="research-summary" aria-live="polite"></p><p class="note">A lead is a hypothesis, not an accepted mapping. Promoted entries are counted in coverage; provisional entries have unverified release status or source detail. Alternate coordinates are proposals, not automatic mappings.</p><div class="inputs"><div><label for="lead-search">Search subject, work, address, rationale</label><input id="lead-search" placeholder="SCP, W08, substitution…"></div><div><label for="lead-status">Review status</label><select id="lead-status"><option value="all">All statuses</option></select></div><div><label for="lead-quality">Source type</label><select id="lead-quality"><option value="all">All source types</option></select></div></div><div class="spacebar"><p id="lead-count" aria-live="polite"></p><div><button id="lead-prev">Previous</button> <button id="lead-next">Next</button></div></div><div class="tablewrap"><table><thead><tr><th>Subject / work</th><th>Address / alternatives</th><th>Assessment</th><th>Evidence / rationale</th></tr></thead><tbody id="lead-rows"></tbody></table></div></section></div><div data-research-view="taxonomy" hidden><section class="panel"><h2>Complete taxonomy</h2><div class="tablewrap"><table><thead><tr><th>Category / example</th><th>What</th><th>How</th><th>Why / function</th><th>Address</th><th>Activation</th></tr></thead><tbody id="matrix"></tbody></table></div></section>
-</div></div></div><aside class="ws-right" aria-label="Saved workspace">
-  <div class="ws-line"><h2>Workspace</h2><span id="ws-total" class="ws-stat" aria-live="polite"></span></div>
+</div></div></div><aside id="ws-panel" tabindex="-1" class="ws-right" aria-label="Saved workspace">
+  <div class="ws-line"><h2>Workspace</h2><button id="ws-back-top" class="ws-mobile" aria-label="Back to mode navigation">↑</button><span id="ws-total" class="ws-stat" aria-live="polite"></span></div>
   <h3>Selection</h3>
   <div id="ws-selection"></div>
   <div class="ws-toolbar"><button id="ws-compare" class="ws-primary">Compare selection</button><button id="ws-clear">Clear</button></div>
   <h3>Collections</h3>
   <div class="ws-collections"><select id="ws-collections" aria-label="Saved collections"></select><button id="ws-load">Load</button><button id="ws-delete" aria-label="Delete collection">×</button></div>
-  <input id="ws-collection-name" aria-label="New collection name" placeholder="Name this selection">
+  <input id="ws-collection-name" maxlength="100" aria-label="New collection name" placeholder="Name this selection">
   <button id="ws-save">Save collection</button>
   <h3>Research notes</h3>
-  <textarea id="ws-notes" aria-label="Research notes" placeholder="Hypotheses, observations…"></textarea>
+  <textarea id="ws-notes" maxlength="20000" aria-label="Research notes" placeholder="Hypotheses, observations…"></textarea>
   <h3>Concept drafts <span id="ws-draft-count"></span></h3>
   <div id="ws-draft-links"></div>
   <div class="ws-toolbar"><button id="ws-export">Export workspace</button><button id="ws-import">Import</button><input id="ws-import-file" type="file" accept=".json,application/json" hidden></div>
+  <div id="ws-import-preview" class="ws-card" hidden><h3>Import preview</h3><p id="ws-import-summary" class="ws-stat"></p><p class="ws-stat">Replacing removes current local collections, notes, selections and drafts. Export a backup first.</p><div class="ws-toolbar"><button id="ws-import-cancel">Cancel</button><button id="ws-import-replace">Replace workspace</button></div></div>
   <p class="ws-stat" id="ws-status" role="status">Saved on this device.</p>
 </aside>
 </div><p class="note">Interpretive, non-exclusive classifications. A function is not proof of conscious intention. These fictional examples are references, not included assets. All combinations are theoretical, not claims that all are meaningful.</p></main>
@@ -358,16 +375,39 @@ $('research-summary').textContent=leads.length+' leads · '+leads.filter(l=>l.re
 })();
 </script><script>// Workspace state and presentation. The ontology is immutable; only record IDs,
 // collections, notes and speculative drafts persist locally.
-function createWorkspaceModel(records, axes) {
+function createWorkspaceModel(records, axes, registry={}) {
   const ids=new Set(records.map(r=>r.id)), byId=new Map(records.map(r=>[r.id,r]));
   const known=v=>Boolean(v)&&v!=='unknown';
   const cleanIds=xs=>Array.isArray(xs)?[...new Set(xs.filter(x=>typeof x==='string'&&ids.has(x)))]:[];
   const text=(v,max=20000)=>typeof v==='string'?v.slice(0,max):'';
-  const validAxes=a=>Object.fromEntries(axes.filter(k=>a&&typeof a[k]==='string'&&known(a[k])).map(k=>[k,text(a[k],100)]));
+  const validAxes=a=>Object.fromEntries(axes.filter(k=>a&&typeof a[k]==='string'&&(registry[k]?registry[k].some(v=>v.id===a[k]):a[k].length>0)).map(k=>[k,text(a[k],100)]));
   const blank=()=>({version:1,selection:[],collections:[],notes:'',drafts:[]});
-  function normalize(s){
+  function normalize(s,{strict=false}={}){
     if(!s||s.version!==1)throw new Error('Unsupported workspace format');
-    return {version:1,selection:cleanIds(s.selection),notes:text(s.notes),collections:Array.isArray(s.collections)?s.collections.slice(0,100).filter(x=>x&&text(x.name,100).trim()).map(x=>({name:text(x.name,100),ids:cleanIds(x.ids)})):[],drafts:Array.isArray(s.drafts)?s.drafts.slice(0,100).filter(x=>x&&typeof x.id==='string'&&x.id).map(x=>({id:text(x.id,100),title:text(x.title,200),notes:text(x.notes),parents:cleanIds(x.parents),axes:validAxes(x.axes),prompt:text(x.prompt),tags:Array.isArray(x.tags)?x.tags.slice(0,100).filter(t=>typeof t==='string').map(t=>text(t,100)):[]})):[]};
+    if(strict&&(!Array.isArray(s.selection)||!Array.isArray(s.collections)||!Array.isArray(s.drafts)||typeof s.notes!=='string'))throw new Error('Workspace must contain selection, collections, drafts and notes.');
+    if(strict&&(s.collections.length>100||s.drafts.length>100||s.notes.length>20000))throw new Error('Workspace exceeds the supported local limits.');
+    const idList=v=>Array.isArray(v)&&v.every(id=>typeof id==='string');
+    if(strict&&!idList(s.selection))throw new Error('Invalid selection IDs');
+    const seenNames=new Set(),seenDrafts=new Set(),collections=[],drafts=[];
+    for(const x of Array.isArray(s.collections)?s.collections.slice(0,100):[]){
+      const name=text(x?.name,100).trim();
+      if(!name||seenNames.has(name)||!Array.isArray(x?.ids)||(strict&&(!idList(x.ids)||x.name.length>100))){if(strict)throw new Error('Invalid or duplicate collection name / mapping list');continue}
+      seenNames.add(name);collections.push({name,ids:cleanIds(x.ids)});
+    }
+    for(const x of Array.isArray(s.drafts)?s.drafts.slice(0,100):[]){
+      const id=text(x?.id,100);
+      if(!id||seenDrafts.has(id)||!Array.isArray(x?.parents)||(strict&&(!idList(x.parents)||x.id.length>100))){if(strict)throw new Error('Invalid or duplicate draft ID / parent list');continue}
+      const selectedAxes=validAxes(x.axes);if(strict&&(!x.axes||typeof x.axes!=='object'||Array.isArray(x.axes)||Object.keys(x.axes).length!==Object.keys(selectedAxes).length))throw new Error('Draft contains an unrecognized axis or category');
+      if(strict&&(['title','notes','prompt'].some(k=>typeof x[k]!=='string')||!Array.isArray(x.tags)||x.title.length>200||x.notes.length>20000||x.prompt.length>20000||x.tags.length>100||x.tags.some(t=>typeof t!=='string'||t.length>100)))throw new Error('Invalid draft text or tags');
+      seenDrafts.add(id);drafts.push({id,title:text(x.title,200),notes:text(x.notes),parents:cleanIds(x.parents),axes:selectedAxes,prompt:text(x.prompt),tags:Array.isArray(x.tags)?[...new Set(x.tags.slice(0,100).filter(t=>typeof t==='string').map(t=>text(t,100)))]:[]});
+    }
+    return {version:1,selection:cleanIds(s.selection),notes:text(s.notes),collections,drafts};
+  }
+  function importPreview(raw){
+    const imported=normalize(raw,{strict:true});
+    const oldIds=[...raw.selection,...raw.collections.flatMap(c=>c.ids),...raw.drafts.flatMap(d=>d.parents)];
+    const missing=[...new Set(oldIds.filter(id=>!ids.has(id)))];
+    return {imported,missing};
   }
   function summarize(selected){
     const rs=cleanIds(selected).map(id=>byId.get(id));
@@ -378,24 +418,25 @@ function createWorkspaceModel(records, axes) {
     });
   }
   function compare(a,b){let comparable=0,match=0;for(const k of axes)if(known(a.axes[k])&&known(b.axes[k])){comparable++;if(a.axes[k]===b.axes[k])match++}return {comparable,match}}
-  return {blank,normalize,cleanIds,summarize,compare,byId,known};
+  return {blank,normalize,importPreview,cleanIds,summarize,compare,byId,known};
 }
 if(typeof module!=='undefined'&&module.exports)module.exports=createWorkspaceModel;
 if(typeof document!=='undefined')(()=>{
   'use strict';
-  const C=data.creative, model=createWorkspaceModel(C.records,C.axis_order), el=id=>document.getElementById('ws-'+id);
+  const C=data.creative, el=id=>document.getElementById('ws-'+id);
   const registry={...C.dimensions,W:data.dimensions.substrate,H:data.dimensions.mechanism,P:data.dimensions.purpose};
+  const model=createWorkspaceModel(C.records,C.axis_order,registry);
   const axisNames={K:'Kind',W:'Substrate',V:'Violation',H:'Operation',P:'Purpose',E:'Knowledge',I:'Intent',L:'Reality level'};
   const byExample=new Map(data.examples.map(e=>[e.id,e])), legacy=r=>byExample.get(r.example_id)?.mappings[r.legacy_index], confidence=r=>r.confidence||legacy(r)?.confidence||'unrated';
   const label=(k,v)=>registry[k]?.find(x=>x.id===v)?.label||v||'Unresolved';
   const node=(t,s,c)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;if(c)n.className=c;return n};
   const btn=(s,fn,c)=>{const b=node('button',s,c);b.type='button';b.onclick=fn;return b};
   const storageKey='ontological-horror.workspace.v1';
-  let state=model.blank(), mode='explore', view='catalog', catalogPage=0, record=null, currentDraft=null;
+  let state=model.blank(), mode='explore', view='catalog', catalogPage=0, comparisonPage=0, record=null, currentDraft=null, pendingImport=null;
   try{const saved=localStorage.getItem(storageKey);if(saved)state=model.normalize(JSON.parse(saved))}catch(e){el('status').textContent='Local storage unavailable or unreadable; export to save your work.'}
   function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));el('status').textContent='Saved on this device.'}catch(e){el('status').textContent='Local storage unavailable; export to save your work.'}}
-  function change(){save();renderSelection();renderComparison();renderCatalog();document.dispatchEvent(new CustomEvent('atlas:selection',{detail:[...state.selection]}))}
-  function setSelection(ids,{append=false}={}){state.selection=model.cleanIds(append?[...state.selection,...ids]:ids);change()}
+  function change(){save();renderSelection();renderComparison();renderCatalog();if(record)renderRecord();document.dispatchEvent(new CustomEvent('atlas:selection',{detail:[...state.selection]}))}
+  function setSelection(ids,{append=false}={}){comparisonPage=0;state.selection=model.cleanIds(append?[...state.selection,...ids]:ids);change()}
   function toggle(id){setSelection(state.selection.includes(id)?state.selection.filter(x=>x!==id):[...state.selection,id])}
   function researchView(v){
     view=v;
@@ -418,7 +459,7 @@ if(typeof document!=='undefined')(()=>{
   window.addEventListener('popstate',route);window.addEventListener('hashchange',route);
   function openRecord(id){record=model.byId.get(id);if(!record)return;navigate('research','catalog');renderRecord();el('record').scrollIntoView({block:'nearest'})}
   function renderSelection(){
-    const out=el('selection');out.replaceChildren();el('total').textContent=state.selection.length+' selected';
+    const out=el('selection');out.replaceChildren();el('total').textContent=state.selection.length+' selected';el('jump').textContent='Workspace · '+state.selection.length;
     if(!state.selection.length)out.append(node('p','Pin examples from the cloud or catalog.','ws-stat'));
     for(const id of state.selection){const r=model.byId.get(id),row=node('div',undefined,'ws-pinned');const focus=btn(r.name,()=>{navigate('explore');document.dispatchEvent(new CustomEvent('atlas:focus',{detail:id}))});focus.title='Locate in cloud';const remove=btn('×',()=>toggle(id));remove.setAttribute('aria-label','Remove '+r.name);row.append(focus,remove);out.append(row)}
     el('compare').disabled=!state.selection.length;el('clear').disabled=!state.selection.length;
@@ -428,8 +469,10 @@ if(typeof document!=='undefined')(()=>{
   function renderComparison(){
     const rs=state.selection.map(id=>model.byId.get(id));const out=el('comparison');out.replaceChildren();el('comparison-count').textContent=rs.length+' mappings';
     const cluster=el('cluster');cluster.replaceChildren();
-    if(!rs.length){out.append(node('p','Select mappings in Explore or Catalog.'));return}
-    const subset=rs.slice(0,6);if(rs.length>6)out.append(node('p','First six shown in table; all '+rs.length+' included below.','ws-stat'));
+    if(!rs.length){comparisonPage=0;out.append(node('p','Select mappings in Explore or Catalog.'));return}
+    const pages=Math.max(1,Math.ceil(rs.length/6));comparisonPage=Math.min(comparisonPage,pages-1);
+    const subset=rs.slice(comparisonPage*6,comparisonPage*6+6);
+    if(pages>1){const bar=node('div',undefined,'spacebar');const prev=btn('Previous profiles',()=>{comparisonPage--;renderComparison()}),next=btn('Next profiles',()=>{comparisonPage++;renderComparison()});prev.disabled=comparisonPage===0;next.disabled=comparisonPage+1>=pages;bar.append(node('p','Profiles '+(comparisonPage*6+1)+'–'+Math.min(rs.length,comparisonPage*6+6)+' of '+rs.length+'; summary includes all.','ws-stat'),prev,next);out.append(bar)}
     const table=node('table'),head=node('thead'),body=node('tbody'),row=node('tr');row.append(node('th','Axis'));for(const r of subset){const h=node('th');h.append(btn(r.name,()=>openRecord(r.id)));row.append(h)}head.append(row);
     for(const k of C.axis_order){const row=node('tr'),vs=subset.map(r=>r.axes[k]),same=vs.every(model.known)&&new Set(vs).size===1;row.append(node('td',k+' · '+axisNames[k]));for(const v of vs)row.append(node('td',label(k,v),!model.known(v)?'ws-unresolved':same?'ws-same':'ws-diff'));body.append(row)}
     for(const [name,get] of [['Confidence',confidence],['Assessment',r=>r.assessment],['Tags',r=>r.tags.join(', ')||'—']]){const tr=node('tr');tr.append(node('td',name));subset.forEach(r=>tr.append(node('td',get(r))));body.append(tr)}
@@ -448,31 +491,43 @@ if(typeof document!=='undefined')(()=>{
   }
   function renderRecord(){
     const r=record,out=el('record');out.replaceChildren();if(!r)return;
-    const title=node('div',undefined,'spacebar');title.append(node('h3',r.name),btn(state.selection.includes(r.id)?'Remove from selection':'Pin mapping',()=>{toggle(r.id);renderRecord()},'ws-primary'));out.append(title,node('p',r.type+' · '+r.assessment+' · '+confidence(r)+' confidence · '+r.legacy_coordinate));
+    const title=node('div',undefined,'spacebar');title.append(node('h3',r.name),btn(state.selection.includes(r.id)?'Remove from selection':'Pin mapping',()=>toggle(r.id),'ws-primary'));out.append(title,node('p',r.type+' · '+r.assessment+' · '+confidence(r)+' confidence · '+r.legacy_coordinate));
     const axes=node('div',undefined,'ws-summary-grid');for(const k of C.axis_order){const p=node('p');p.append(node('span',k+' · '+axisNames[k]+' — ','ws-stat'),node('strong',label(k,r.axes[k])));axes.append(p)}out.append(axes,node('p',r.description),node('p','Tags: '+(r.tags.join(', ')||'none')),node('h3','Relational interpretation'));
     const relation=node('div',undefined,'creative-graph');for(const [k,v] of Object.entries(r.relation)){const card=node('div');card.append(node('small',k.replaceAll('_',' ')),node('strong',v));relation.append(card)}out.append(relation,node('h3','Evidence'));
     if(r.evidence_basis)out.append(node('p',r.evidence_basis,'ws-stat'));const m=legacy(r);if(m?.rationale)out.append(node('p',m.rationale));if(!m?.sources?.length)out.append(node('p','No source links attached to this mapping.','ws-stat'));for(const s of m?.sources||[]){const a=node('a',s.title+(s.quality?' ['+s.quality+']':''));a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';out.append(a,node('br'))}
     out.append(btn('Locate in cloud',()=>{navigate('explore');document.dispatchEvent(new CustomEvent('atlas:focus',{detail:r.id}))}))
   }
   function addDraft(payload={}){
+    if(state.drafts.length>=100){el('status').textContent='Draft limit reached; export a backup before removing old drafts.';return}
     const d={id:'draft-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title:payload.title||'Untitled concept',notes:'',parents:[...state.selection],axes:payload.selected_axes||{},prompt:payload.prompt||'',tags:payload.tags||[]};state.drafts.unshift(d);currentDraft=d.id;save();navigate('create');renderDrafts();
   }
   function renderDrafts(){
     el('draft-count').textContent='('+state.drafts.length+')';const links=el('draft-links'),out=el('drafts');links.replaceChildren();out.replaceChildren();
-    for(const d of state.drafts){links.append(btn(d.title||'Untitled concept',()=>{currentDraft=d.id;navigate('create')},'ws-quiet'));const card=node('div',undefined,'ws-card'),bar=node('div',undefined,'spacebar');bar.append(btn(d.title||'Untitled concept',()=>{currentDraft=currentDraft===d.id?null:d.id;renderDrafts()}),btn('Remove draft',()=>{if(confirm('Remove this local concept draft?')){state.drafts=state.drafts.filter(x=>x.id!==d.id);save();renderDrafts()}}));card.append(bar,node('p',d.parents.length+' parent mappings · speculative concept','ws-stat'));
-      if(d.id===currentDraft){const title=node('input');title.value=d.title;title.setAttribute('aria-label','Concept title');title.oninput=()=>{d.title=title.value;save()};title.onchange=renderDrafts;const notes=node('textarea');notes.className='ws-draft';notes.style.width='100%';notes.rows=5;notes.value=d.notes;notes.placeholder='Describe the hostile reality, its trigger and consequences…';notes.setAttribute('aria-label','Concept notes');notes.oninput=()=>{d.notes=notes.value;save()};card.append(title,notes);if(d.prompt)card.append(node('p',d.prompt,'ws-draft'));if(Object.keys(d.axes).length)card.append(node('p',Object.entries(d.axes).map(([k,v])=>k+':'+v).join(' · '),'ws-stat'));if(d.tags.length)card.append(node('p','Tags: '+d.tags.join(', '),'ws-stat'));card.append(node('h3','Parent mappings'));for(const id of d.parents)card.append(btn(model.byId.get(id).name,()=>openRecord(id)));card.append(btn('Use parents as selection',()=>setSelection(d.parents)))}
+    for(const d of state.drafts){const link=btn(d.title||'Untitled concept',()=>{currentDraft=d.id;navigate('create')},'ws-quiet');links.append(link);const card=node('div',undefined,'ws-card'),bar=node('div',undefined,'spacebar');const heading=btn(d.title||'Untitled concept',()=>{currentDraft=currentDraft===d.id?null:d.id;renderDrafts()});heading.setAttribute('aria-expanded',String(d.id===currentDraft));bar.append(heading,btn('Remove draft',()=>{if(confirm('Remove this local concept draft?')){state.drafts=state.drafts.filter(x=>x.id!==d.id);save();renderDrafts()}}));card.append(bar,node('p',d.parents.length+' parent mappings · speculative concept','ws-stat'));
+      if(d.id===currentDraft){const title=node('input');title.value=d.title;title.setAttribute('aria-label','Concept title');title.maxLength=200;title.oninput=()=>{d.title=title.value;heading.textContent=link.textContent=d.title||'Untitled concept';save()};const notes=node('textarea');notes.className='ws-draft';notes.style.width='100%';notes.rows=5;notes.maxLength=20000;notes.value=d.notes;notes.placeholder='Describe the hostile reality, its trigger and consequences…';notes.setAttribute('aria-label','Concept notes');notes.oninput=()=>{d.notes=notes.value;save()};card.append(title,notes);if(d.prompt)card.append(node('p',d.prompt,'ws-draft'));if(Object.keys(d.axes).length)card.append(node('p',Object.entries(d.axes).map(([k,v])=>k+':'+v).join(' · '),'ws-stat'));if(d.tags.length)card.append(node('p','Tags: '+d.tags.join(', '),'ws-stat'));card.append(node('h3','Parent mappings'));for(const id of d.parents)card.append(btn(model.byId.get(id).name,()=>openRecord(id)));card.append(btn('Use parents as selection',()=>setSelection(d.parents)))}
       out.append(card)
     }if(!state.drafts.length)out.append(node('p','No drafts yet. Create one from your pinned examples or save a generated coordinate.','ws-stat'));
   }
   el('compare').onclick=()=>navigate('research','compare');el('clear').onclick=()=>setSelection([]);
   el('collections').onchange=()=>{el('load').disabled=el('delete').disabled=el('collections').value===''};
-  el('save').onclick=()=>{const name=el('collection-name').value.trim();if(!name){el('status').textContent='Enter a collection name.';el('collection-name').focus();return}const prior=state.collections.find(x=>x.name===name);if(prior){if(!confirm('Replace collection "'+name+'"?'))return;prior.ids=[...state.selection]}else state.collections.push({name,ids:[...state.selection]});el('collection-name').value='';save();renderSelection();el('collections').value=String(state.collections.findIndex(x=>x.name===name));el('collections').onchange()};
-  el('load').onclick=()=>{const c=state.collections[Number(el('collections').value)];if(c)setSelection(c.ids)};
+  el('save').onclick=()=>{const name=el('collection-name').value.trim();if(!name){el('status').textContent='Enter a collection name.';el('collection-name').focus();return}const prior=state.collections.find(x=>x.name===name);if(prior){if(!confirm('Replace collection "'+name+'"?'))return;prior.ids=[...state.selection]}else {if(state.collections.length>=100){el('status').textContent='Collection limit reached.';return}state.collections.push({name,ids:[...state.selection]})};el('collection-name').value='';save();renderSelection();el('collections').value=String(state.collections.findIndex(x=>x.name===name));el('collections').onchange()};
+  el('load').onclick=()=>{if(el('collections').value==='')return;const c=state.collections[Number(el('collections').value)];if(c)setSelection(c.ids)};
   el('delete').onclick=()=>{const i=Number(el('collections').value);if(state.collections[i]&&confirm('Remove this saved collection?')){state.collections.splice(i,1);el('collections').value='';save();renderSelection()}};
   el('notes').value=state.notes;el('notes').oninput=()=>{state.notes=el('notes').value;save()};
   el('new-draft').onclick=()=>addDraft();
   el('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=node('a');a.href=url;a.download='ontological-horror-workspace.json';a.click();URL.revokeObjectURL(url)};
-  el('import').onclick=()=>el('import-file').click();el('import-file').onchange=async()=>{const f=el('import-file').files[0];if(!f)return;try{if(f.size>2e6)throw Error('Workspace file too large');const imported=model.normalize(JSON.parse(await f.text()));if(!confirm('Replace the local workspace with this imported file?'))return;state=imported;el('notes').value=state.notes;change();renderDrafts();renderRecord()}catch(e){el('status').textContent='Import failed: '+e.message}finally{el('import-file').value=''}};
+  function closeImport(){pendingImport=null;el('import-preview').hidden=true;el('import-file').value=''}
+  el('import').onclick=()=>el('import-file').click();
+  el('import-file').onchange=async()=>{const f=el('import-file').files[0];if(!f)return;try{
+      if(f.size>2e6)throw Error('Workspace file too large');
+      pendingImport=model.importPreview(JSON.parse(await f.text()));
+      const {imported,missing}=pendingImport;el('import-summary').textContent=imported.selection.length+' pinned mappings · '+imported.collections.length+' collections · '+imported.drafts.length+' drafts.'+(missing.length?' '+missing.length+' unavailable mapping IDs will be omitted.':' All mapping IDs recognized.');
+      el('import-preview').hidden=false;el('import-cancel').focus();
+    }catch(e){closeImport();el('status').textContent='Import failed: '+e.message}finally{el('import-file').value=''}};
+  el('import-cancel').onclick=()=>{closeImport();el('status').textContent='Import cancelled; workspace unchanged.'};
+  el('import-replace').onclick=()=>{if(!pendingImport)return;if(!confirm('Replace the local workspace? Export a backup first if needed.'))return;state=pendingImport.imported;currentDraft=null;closeImport();el('notes').value=state.notes;change();renderDrafts();el('status').textContent='Workspace imported. '+el('status').textContent};
+  el('jump').onclick=()=>{el('panel').scrollIntoView({block:'start'});el('panel').focus({preventScroll:true})};
+  el('back-top').onclick=()=>{window.scrollTo(0,0);document.querySelector('[data-mode][aria-current=page]')?.focus({preventScroll:true})};
   for(const id of ['search','confidence','status-filter'])el(id).addEventListener(id==='search'?'input':'change',()=>{catalogPage=0;renderCatalog()});
   el('prev').onclick=()=>{catalogPage--;renderCatalog()};el('next').onclick=()=>{catalogPage++;renderCatalog()};
   document.addEventListener('atlas:open-record',e=>openRecord(e.detail));document.addEventListener('atlas:save-concept',e=>addDraft(e.detail));
@@ -620,7 +675,25 @@ function createOntologyCloud(){
     for(const k of keys){if(unknown(a.axes[k])||unknown(b.axes[k]))continue;compared++;if(a.axes[k]!==b.axes[k])mismatch++}
     return {compared,mismatch,distance:compared?mismatch/compared:Infinity}
   }
-  return {project,embed,distance,unknown,inputDistances,fuzzyGraph,tsneAffinities,fidelity};
+  // Screen-space selection; null means invalid gesture, not a valid empty region.
+  function regionSelection(points,path,mode='lasso'){
+    if(path.length<2)return null;
+    const a=path[0],b=path[path.length-1];
+    const xs=path.map(p=>p[0]),ys=path.map(p=>p[1]);
+    if(mode==='box'){
+      if(Math.abs(b[0]-a[0])<6||Math.abs(b[1]-a[1])<6)return null;
+      return points.filter(p=>p.x>=Math.min(a[0],b[0])&&p.x<=Math.max(a[0],b[0])&&p.y>=Math.min(a[1],b[1])&&p.y<=Math.max(a[1],b[1]));
+    }
+    if(path.length<3||Math.max(...xs)-Math.min(...xs)<6||Math.max(...ys)-Math.min(...ys)<6)return null;
+    let area=0;for(let i=0,j=path.length-1;i<path.length;j=i++)area+=xs[j]*ys[i]-xs[i]*ys[j];
+    if(Math.abs(area)<60)return null;
+    return points.filter(p=>{let yes=false;for(let i=0,j=path.length-1;i<path.length;j=i++){
+      const [x,y]=path[i],[u,v]=path[j];
+      if(Math.abs((p.x-u)*(y-v)-(p.y-v)*(x-u))<1e-6&&p.x>=Math.min(x,u)&&p.x<=Math.max(x,u)&&p.y>=Math.min(y,v)&&p.y<=Math.max(y,v))return true;
+      if((y>p.y)!==(v>p.y)&&p.x<(u-x)*(p.y-y)/(v-y)+x)yes=!yes;
+    }return yes});
+  }
+  return {project,embed,distance,unknown,inputDistances,fuzzyGraph,tsneAffinities,fidelity,regionSelection};
 }
 const OntologyCloud=createOntologyCloud();
 if(typeof module!=='undefined'&&module.exports)module.exports=OntologyCloud;
@@ -635,7 +708,7 @@ if(typeof document!=='undefined')(()=>{
   const label=(k,v)=>registry[k]?.find(x=>x.id===v)?.label||v||'Unresolved';
   const canvas=el('canvas'), ctx=canvas.getContext('2d');
   let keys=[...C.axis_order], projection, method='pca', points=[], shown=[], selected=null, hits=[], yaw=.48,pitch=-.30,zoom=1, mode3=true, hover=null;
-  const cache=new Map();let job=0,worker=null;let lasso=false,lassoPath=[];
+  const cache=new Map();let job=0,worker=null;let tool="rotate",lassoPath=[];
   const pinned=()=>new Set(window.AtlasWorkspace?.selected()||[]);
   const legacy=new Map(data.examples.map(e=>[e.id,e.mappings]));
   const confidence=r=>r.confidence||legacy.get(r.example_id)?.[r.legacy_index]?.confidence||'unrated';
@@ -648,7 +721,7 @@ if(typeof document!=='undefined')(()=>{
     const token=++job,dimensions=mode3?3:2,neighborhood=Number(el('neighborhood').value),seed=Number(el('seed').value);
     el('parameters').hidden=method==='pca';el('neighborhood-label').textContent=method==='tsne'?'Perplexity':'Neighbors';
     const cacheKey=[method,dimensions,keys.join(''),method==='pca'?0:neighborhood,method==='pca'?0:seed].join(':');
-    el('variance').textContent='Computing '+methodNames[method]+'…';el('fidelity').textContent='';el('canvas').setAttribute('aria-busy','true');
+    el('variance').textContent='Computing '+methodNames[method]+'…';el('fidelity').textContent='';el('canvas').setAttribute('aria-busy','true');el('add-visible').disabled=true;drag=null;lassoPath=[];
     const request={method,dimensions,neighborhood,seed},activeKeys=[...keys];
     const finish=(result,error)=>{
       if(token!==job)return;
@@ -665,7 +738,7 @@ if(typeof document!=='undefined')(()=>{
         el('fidelity').textContent=projection.fidelity===null?'Neighborhood coverage unavailable':Math.round(projection.fidelity*100)+'% 10-neighbor coverage (ties included)';
         filter();
       }catch(e){el('variance').textContent='Projection failed: '+e.message;el('fidelity').textContent='';points=[];filter()}
-      finally{el('canvas').setAttribute('aria-busy','false')}
+      finally{el('canvas').setAttribute('aria-busy','false');el('add-visible').disabled=false}
     };
     if(method==='pca'||cache.has(cacheKey))finish();else {
       try {
@@ -708,7 +781,7 @@ if(typeof document!=='undefined')(()=>{
     if(focus){for(const p of nearest(selected).slice(0,5)){const t=hits.find(h=>h.r===p.r);if(!t)continue;ctx.strokeStyle='#617b78';ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(focus.x,focus.y);ctx.lineTo(t.x,t.y);ctx.stroke();ctx.setLineDash([])}}
     for(const p of hits){const incomplete=keys.some(k=>OntologyCloud.unknown(p.r.axes[k]));const size=p.r===selected?8:4.5;ctx.beginPath();ctx.arc(p.x,p.y,size,0,2*Math.PI);ctx.fillStyle=incomplete?'#131a19':color(p.r);ctx.fill();ctx.strokeStyle=color(p.r);ctx.lineWidth=incomplete?1.8:1;ctx.stroke();if(pins.has(p.r.id)){ctx.beginPath();ctx.arc(p.x,p.y,8.5,0,2*Math.PI);ctx.strokeStyle='#a5e8b3';ctx.lineWidth=1.4;ctx.stroke()}if(p.r===selected){ctx.beginPath();ctx.arc(p.x,p.y,12,0,2*Math.PI);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke()}}
     if(focus){ctx.font='600 12px system-ui';ctx.fillStyle='#f7f2e4';ctx.fillText(focus.r.name,Math.min(focus.x+13,w-ctx.measureText(focus.r.name).width-5),Math.max(14,focus.y-12))}
-    if(lassoPath.length>1){ctx.beginPath();ctx.moveTo(...lassoPath[0]);for(const p of lassoPath.slice(1))ctx.lineTo(...p);ctx.closePath();ctx.fillStyle='#a5e8b329';ctx.fill();ctx.strokeStyle='#a5e8b3';ctx.lineWidth=1.5;ctx.stroke()}
+    if(lassoPath.length>1){ctx.beginPath();if(tool==='box'){const [x,y]=lassoPath[0],[u,v]=lassoPath[lassoPath.length-1];ctx.rect(x,y,u-x,v-y)}else{ctx.moveTo(...lassoPath[0]);for(const p of lassoPath.slice(1))ctx.lineTo(...p);ctx.closePath()}ctx.fillStyle='#a5e8b329';ctx.fill();ctx.strokeStyle='#a5e8b3';ctx.lineWidth=1.5;ctx.stroke()}
     el('selection-status').textContent=pins.size+' pinned · '+shown.filter(p=>pins.has(p.r.id)).length+' visible in this view';
     if(!shown.length){ctx.fillStyle='#a9b5aa';ctx.font='14px system-ui';ctx.textAlign='center';ctx.fillText('No matches. Change the filters.',w/2,h/2);ctx.textAlign='start'}
   }
@@ -738,21 +811,28 @@ if(typeof document!=='undefined')(()=>{
   const changeZoom=f=>{zoom=Math.max(.5,Math.min(3,zoom*f));draw()};
   el('rotate-left').onclick=()=>rotate(-.27,0);el('rotate-right').onclick=()=>rotate(.27,0);el('rotate-up').onclick=()=>rotate(0,.27);el('rotate-down').onclick=()=>rotate(0,-.27);el('in').onclick=()=>changeZoom(1.2);el('out').onclick=()=>changeZoom(1/1.2);
   el('mode').onclick=()=>{mode3=!mode3;el('mode').textContent=mode3?'Switch to 2D':'Switch to 3D';recompute()};
-  el('reset').onclick=()=>{yaw=.48;pitch=-.30;zoom=1;mode3=true;el('mode').textContent='Switch to 2D';keys=[...C.axis_order];for(const c of el('axes').querySelectorAll('input'))c.checked=true;el('search').value=el('tag').value=el('type').value=el('confidence').value='';el('color').value='V';el('method').value=method='pca';el('neighborhood').value='15';el('seed').value='42';selected=null;setLasso(false);recompute()};
-  function setLasso(v){lasso=v;lassoPath=[];el('lasso').setAttribute('aria-pressed',String(v));canvas.dataset.tool=v?'box':'rotate';draw()}
-  el('lasso').onclick=()=>setLasso(!lasso);
+  el('reset').onclick=()=>{yaw=.48;pitch=-.30;zoom=1;mode3=true;el('mode').textContent='Switch to 2D';keys=[...C.axis_order];for(const c of el('axes').querySelectorAll('input'))c.checked=true;el('search').value=el('tag').value=el('type').value=el('confidence').value='';el('color').value='V';el('method').value=method='pca';el('neighborhood').value='15';el('seed').value='42';selected=null;setTool("rotate");recompute()};
+  function setTool(v){tool=v;drag=null;lassoPath=[];for(const k of ['lasso','box'])el(k).setAttribute('aria-pressed',String(v===k));canvas.dataset.tool=v;el('gesture-status').textContent=v==='rotate'?'Drag to rotate. Shift-click to pin.':'Drag to select; hold Shift to add. Click a point to toggle its pin.';draw()}
+  for(const k of ['lasso','box'])el(k).onclick=()=>setTool(tool===k?'rotate':k);
   el('add-visible').onclick=()=>{if(shown.length)window.AtlasWorkspace.setSelection(shown.map(p=>p.r.id),{append:true})};
   document.addEventListener('atlas:selection',()=>{inspect();draw()});
   document.addEventListener('atlas:mode',e=>{if(e.detail==='explore')requestAnimationFrame(draw)});
   document.addEventListener('atlas:focus',e=>{const r=records.find(r=>r.id===e.detail);if(!r)return;el('search').value=el('tag').value=el('type').value=el('confidence').value='';filter();select(r)});
   let drag=null;
   const local=e=>{const b=canvas.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
-  function inside(p,path){let yes=false;for(let i=0,j=path.length-1;i<path.length;j=i++){const [xi,yi]=path[i],[xj,yj]=path[j];if((yi>p.y)!==(yj>p.y)&&p.x<(xj-xi)*(p.y-yi)/(yj-yi)+xi)yes=!yes}return yes}
-
   const nearestHit=e=>{const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;return [...hits].reverse().map(p=>({p,d:Math.hypot(p.x-x,p.y-y)})).filter(p=>p.d<11).sort((a,b)=>a.d-b.d)[0]?.p};
-  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false,shift:e.shiftKey,lasso:lasso};if(lasso)lassoPath=[local(e)];canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener('pointermove',e=>{const tip=el('tooltip');if(drag){if(drag.lasso){lassoPath.push(local(e));draw();tip.hidden=true;return}const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>2)drag.moved=true;if(drag.moved){rotate(dx*.008,dy*.008);drag.x=e.clientX;drag.y=e.clientY}tip.hidden=true;return}const p=nearestHit(e);tip.hidden=!p;if(p){tip.textContent=p.r.name+' · '+p.r.legacy_coordinate;tip.style.left=Math.max(4,Math.min(canvas.clientWidth-180,e.offsetX+12))+'px';tip.style.top=(e.offsetY+55)+'px'}});
-  canvas.addEventListener('pointerup',e=>{if(drag?.lasso&&lassoPath.length>3){const ids=hits.filter(p=>inside(p,lassoPath)).map(p=>p.r.id);window.AtlasWorkspace.setSelection(ids,{append:drag.shift});lassoPath=[];draw()}else if(drag&&!drag.moved){const p=nearestHit(e);if(p){select(p.r);if(drag.shift||drag.lasso)window.AtlasWorkspace.toggle(p.r.id)}}drag=null});canvas.addEventListener('pointercancel',()=>{drag=null;lassoPath=[];draw()});canvas.addEventListener('pointerleave',()=>el('tooltip').hidden=true);
+  const clearGesture=()=>{drag=null;lassoPath=[];draw()};
+  canvas.addEventListener('pointerdown',e=>{if(drag||e.button!==0||canvas.getAttribute('aria-busy')==='true')return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,shift:e.shiftKey,tool};if(tool!=='rotate')lassoPath=[local(e)];canvas.setPointerCapture(e.pointerId)});
+  canvas.addEventListener('pointermove',e=>{const tip=el('tooltip');if(drag){if(e.pointerId!==drag.id)return;if(drag.tool!=='rotate'){const p=local(e),last=lassoPath[lassoPath.length-1];if(Math.hypot(p[0]-last[0],p[1]-last[1])>=2){if(drag.tool==='box')lassoPath=[lassoPath[0],p];else if(lassoPath.length<4096)lassoPath.push(p)}if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=5)drag.moved=true;draw();tip.hidden=true;return}const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>2)drag.moved=true;if(drag.moved){rotate(dx*.008,dy*.008);drag.x=e.clientX;drag.y=e.clientY}tip.hidden=true;return}const p=nearestHit(e);tip.hidden=!p;if(p){tip.textContent=p.r.name+' · '+p.r.legacy_coordinate;tip.style.left=Math.max(4,Math.min(canvas.clientWidth-180,e.offsetX+12))+'px';tip.style.top=(e.offsetY+55)+'px'}});
+  canvas.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;const d=drag;
+    if(d.tool!=='rotate'&&(d.moved||Math.hypot(e.clientX-d.x,e.clientY-d.y)>=5)){
+      lassoPath.push(local(e));const picked=OntologyCloud.regionSelection(hits,lassoPath,d.tool);
+      if(picked){window.AtlasWorkspace.setSelection(picked.map(p=>p.r.id),{append:d.shift});el('gesture-status').textContent=picked.length+' mappings in region · '+(d.shift?'added to':'replaced')+' selection.'}
+      else el('gesture-status').textContent='Region too small or incomplete. Selection unchanged.';
+    }else if(!d.moved){const p=nearestHit(e);if(p){select(p.r);if(d.shift||d.tool!=='rotate')window.AtlasWorkspace.toggle(p.r.id)}}
+    clearGesture();
+  });canvas.addEventListener('pointercancel',clearGesture);canvas.addEventListener('lostpointercapture',clearGesture);canvas.addEventListener('pointerleave',()=>el('tooltip').hidden=true);
+  canvas.addEventListener('keydown',e=>{if(e.key==='Escape'){clearGesture();el('gesture-status').textContent='Gesture cancelled. Selection unchanged.'}});
   canvas.addEventListener('keydown',e=>{const actions={ArrowLeft:()=>rotate(-.2,0),ArrowRight:()=>rotate(.2,0),ArrowUp:()=>rotate(0,.2),ArrowDown:()=>rotate(0,-.2),'+':()=>changeZoom(1.2),'-':()=>changeZoom(1/1.2)};if(actions[e.key]){e.preventDefault();actions[e.key]()}});
   new ResizeObserver(draw).observe(canvas);recompute();
 })();

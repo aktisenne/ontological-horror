@@ -35,3 +35,12 @@ for(const method of ['umap','tsne']){
 }
 assert.equal(cloud.distance({axes:{}},{axes:{}},keys).distance,Infinity);
 console.log('All cloud projection tests passed.');
+
+const hits=[{x:0,y:0},{x:5,y:5},{x:10,y:10},{x:15,y:15}];
+const square=[[0,0],[10,0],[10,10],[0,10]];
+assert.deepEqual(cloud.regionSelection(hits,square),hits.slice(0,3));
+assert.deepEqual(cloud.regionSelection(hits,[[10,10],[0,0]],'box'),hits.slice(0,3));
+assert.equal(cloud.regionSelection(hits,[[0,0],[5,5],[10,10]]),null);
+assert.equal(cloud.regionSelection(hits,[[0,0],[2,2]],'box'),null);
+assert.deepEqual(cloud.regionSelection(hits,[[20,20],[30,30]],'box'),[]);
+console.log('Lasso and box geometry, boundary inclusion, invalid gesture and empty-region tests passed.');

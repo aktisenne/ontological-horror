@@ -34,3 +34,18 @@ header h1{font:600 21px/1.2 system-ui,sans-serif;letter-spacing:-.03em;margin:3p
 #ws-drafts textarea{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:5px;resize:vertical}
 #ws-drafts .ws-card>input{margin-top:8px}#ws-record .creative-graph{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}
 .ws-nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #a4d5ba;outline-offset:2px}
+
+.ws-mobile{display:none}
+#oc-canvas[data-tool=lasso]{cursor:crosshair}
+#ws-import-preview{overflow-wrap:anywhere}
+#ws-panel:focus{outline:2px solid #a4d5ba;outline-offset:3px}
+@media(max-width:850px){
+  .ws-mobile{display:inline-flex}
+  .ws-header{position:sticky;top:0;z-index:10;background:#111713;padding:8px 0}
+  .ws-brand{flex:1;min-width:0}
+  .ws-nav{order:3}
+  #ws-jump{order:2;font-size:12px;padding:7px;white-space:nowrap}
+  .ws-right{scroll-margin-top:145px}
+  #cloud .oc-stage canvas{height:clamp(280px,48vh,400px)}
+  .ws-toolbar input,.ws-toolbar select{min-width:0}
+}
