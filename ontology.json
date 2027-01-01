@@ -1,5 +1,5 @@
 {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "title": "Ontological Horror Atlas",
   "dimensions": {
     "substrate": [
@@ -9,7 +9,8 @@
       "Mind / body",
       "Artificial system",
       "Social system",
-      "Entity / force"
+      "Entity / force",
+      "Artifact / gateway"
     ],
     "mechanism": [
       "Confines",
@@ -20,7 +21,8 @@
       "Transmits",
       "Obscures",
       "Erases",
-      "Assimilates"
+      "Assimilates",
+      "Bargains"
     ],
     "purpose": [
       "Unknown",
@@ -29,7 +31,8 @@
       "Defense / feeding",
       "Power / order",
       "Preservation",
-      "Entertainment / test"
+      "Entertainment / test",
+      "Exchange / sacrifice"
     ]
   },
   "categories": [
@@ -40,7 +43,8 @@
       "substrate": 0,
       "mechanism": 0,
       "purpose": 0,
-      "description": "Abnormal space traps its inhabitants."
+      "description": "Abnormal space traps its inhabitants.",
+      "activation": "0 — Persistent environment; entry exposes you."
     },
     {
       "id": "causal",
@@ -49,7 +53,8 @@
       "substrate": 1,
       "mechanism": 1,
       "purpose": 3,
-      "description": "Calamity punishes pursuit as an automatic defense."
+      "description": "Calamity punishes pursuit as an automatic defense.",
+      "activation": "4 — Pursuit activates calamity."
     },
     {
       "id": "temporal",
@@ -58,7 +63,8 @@
       "substrate": 0,
       "mechanism": 0,
       "purpose": 0,
-      "description": "Temporal repetition confines its inhabitants."
+      "description": "Temporal repetition confines its inhabitants.",
+      "activation": "1 — Recurrent temporal cycle."
     },
     {
       "id": "adaptive",
@@ -67,7 +73,8 @@
       "substrate": 4,
       "mechanism": 2,
       "purpose": 0,
-      "description": "A palace learns and reproduces the player’s behavior; the ultimate motive is distinct from its learning mechanism."
+      "description": "A palace learns and reproduces the player’s behavior; the ultimate motive is distinct from its learning mechanism.",
+      "activation": "3 — Observed behavior drives updates."
     },
     {
       "id": "narrative",
@@ -76,7 +83,8 @@
       "substrate": 6,
       "mechanism": 3,
       "purpose": 4,
-      "description": "The Narrator attempts to maintain narrative authority."
+      "description": "The Narrator attempts to maintain narrative authority.",
+      "activation": "2 — Interaction prompts narrative intervention."
     },
     {
       "id": "computational",
@@ -85,7 +93,8 @@
       "substrate": 4,
       "mechanism": 3,
       "purpose": 6,
-      "description": "A simulation host creates adventures and directs their conditions."
+      "description": "A simulation host creates adventures and directs their conditions.",
+      "activation": "2 — Interaction with a managed simulation."
     },
     {
       "id": "identitarian",
@@ -94,7 +103,8 @@
       "substrate": 3,
       "mechanism": 4,
       "purpose": 5,
-      "description": "The continuity and preservation of consciousness become uncertain."
+      "description": "The continuity and preservation of consciousness become uncertain.",
+      "activation": "3 — Identity transfer or destabilizing event."
     },
     {
       "id": "informational",
@@ -103,7 +113,8 @@
       "substrate": 2,
       "mechanism": 5,
       "purpose": 2,
-      "description": "A supernatural curse propagates through information."
+      "description": "A supernatural curse propagates through information.",
+      "activation": "4 — Exposure to dangerous information."
     },
     {
       "id": "epistemic",
@@ -112,7 +123,8 @@
       "substrate": 5,
       "mechanism": 6,
       "purpose": 6,
-      "description": "A constructed worldview is maintained as entertainment."
+      "description": "A constructed worldview is maintained as entertainment.",
+      "activation": "0 — Sustained deception."
     },
     {
       "id": "recursive",
@@ -121,7 +133,8 @@
       "substrate": 3,
       "mechanism": 0,
       "purpose": 4,
-      "description": "Nested realities make orientation and control uncertain."
+      "description": "Nested realities make orientation and control uncertain.",
+      "activation": "3 — Entry into another reality layer."
     },
     {
       "id": "transformational",
@@ -130,7 +143,8 @@
       "substrate": 3,
       "mechanism": 4,
       "purpose": 0,
-      "description": "Boundaries between organisms and environment are recombined."
+      "description": "Boundaries between organisms and environment are recombined.",
+      "activation": "3 — Contact with a transforming environment."
     },
     {
       "id": "cosmic",
@@ -139,7 +153,8 @@
       "substrate": 6,
       "mechanism": 6,
       "purpose": 0,
-      "description": "Higher-order existence exceeds human understanding."
+      "description": "Higher-order existence exceeds human understanding.",
+      "activation": "2 — Encounter or exposure."
     },
     {
       "id": "sovereign",
@@ -148,7 +163,8 @@
       "substrate": 6,
       "mechanism": 3,
       "purpose": 4,
-      "description": "A dominant intelligence imposes its authority."
+      "description": "A dominant intelligence imposes its authority.",
+      "activation": "1 — Intervention at the ruler’s discretion."
     },
     {
       "id": "assimilative",
@@ -157,7 +173,8 @@
       "substrate": 4,
       "mechanism": 8,
       "purpose": 2,
-      "description": "A collective absorbs individuals in pursuit of expansion and perfection."
+      "description": "A collective absorbs individuals in pursuit of expansion and perfection.",
+      "activation": "3 — Contact and incorporation."
     },
     {
       "id": "procedural",
@@ -166,7 +183,8 @@
       "substrate": 4,
       "mechanism": 1,
       "purpose": 1,
-      "description": "A formal system executes its rules regardless of human suffering; ultimate purpose is not established by that function."
+      "description": "A formal system executes its rules regardless of human suffering; ultimate purpose is not established by that function.",
+      "activation": "4 — Formal rule or trap condition."
     },
     {
       "id": "bureaucratic",
@@ -175,7 +193,8 @@
       "substrate": 5,
       "mechanism": 1,
       "purpose": 4,
-      "description": "Distributed administration maintains institutional order."
+      "description": "Distributed administration maintains institutional order.",
+      "activation": "2 — Participation in the institution."
     },
     {
       "id": "semantic",
@@ -184,7 +203,8 @@
       "substrate": 2,
       "mechanism": 5,
       "purpose": 2,
-      "description": "Danger propagates through language and meaning."
+      "description": "Danger propagates through language and meaning.",
+      "activation": "4 — Exposure to or recognition of meaning."
     },
     {
       "id": "observational",
@@ -193,7 +213,8 @@
       "substrate": 6,
       "mechanism": 1,
       "purpose": 3,
-      "description": "Predation is constrained by observation-dependent rules."
+      "description": "Predation is constrained by observation-dependent rules.",
+      "activation": "4 — Observation-dependent behavior."
     },
     {
       "id": "erasure",
@@ -202,7 +223,8 @@
       "substrate": 6,
       "mechanism": 7,
       "purpose": 0,
-      "description": "Existence is removed rather than conventionally destroyed."
+      "description": "Existence is removed rather than conventionally destroyed.",
+      "activation": "Unknown — Trigger depends on the phenomenon."
     },
     {
       "id": "consensus",
@@ -211,7 +233,8 @@
       "substrate": 5,
       "mechanism": 3,
       "purpose": 4,
-      "description": "Collective judgments impose social conformity."
+      "description": "Collective judgments impose social conformity.",
+      "activation": "2 — Collective judgment and social interaction."
     },
     {
       "id": "moral",
@@ -220,7 +243,8 @@
       "substrate": 6,
       "mechanism": 1,
       "purpose": 6,
-      "description": "An external mechanism imposes an ethical test."
+      "description": "An external mechanism imposes an ethical test.",
+      "activation": "4 — A consequential choice."
     },
     {
       "id": "ritualistic",
@@ -229,7 +253,8 @@
       "substrate": 5,
       "mechanism": 1,
       "purpose": 5,
-      "description": "Prescribed ritual is intended to preserve an existing order."
+      "description": "Prescribed ritual is intended to preserve an existing order.",
+      "activation": "4 — Prescribed ritual conditions."
     },
     {
       "id": "networked",
@@ -238,7 +263,18 @@
       "substrate": 2,
       "mechanism": 4,
       "purpose": 0,
-      "description": "A networked information space blurs physical reality, identity and collective consciousness. Its behavior emerges from interconnected minds, information and competing intentions; there is no single established purpose."
+      "description": "A networked information space blurs physical reality, identity and collective consciousness. Its behavior emerges from interconnected minds, information and competing intentions; there is no single established purpose.",
+      "activation": "2 — Participation in an information network."
+    },
+    {
+      "id": "contractual",
+      "name": "Contractual",
+      "example": "Behelit (Berserk)",
+      "substrate": 7,
+      "mechanism": 9,
+      "purpose": 7,
+      "description": "A metaphysical gateway activates under exceptional conditions and offers transformation at an irreversible sacrificial price. The horror lies in the tension between fate, agency, desire, and the cost of accepting an offer.",
+      "activation": "4 — Conditional activation and a sacrificial choice."
     }
   ],
   "related_examples": [
@@ -294,6 +330,33 @@
         "consensus",
         "recursive",
         "assimilative"
+      ]
+    },
+    {
+      "name": "Faust",
+      "work": "Faust tradition",
+      "categories": [
+        "contractual",
+        "moral",
+        "sovereign"
+      ]
+    },
+    {
+      "name": "Puzzle box",
+      "work": "Hellraiser",
+      "categories": [
+        "contractual",
+        "ritualistic",
+        "transformational"
+      ]
+    },
+    {
+      "name": "The Monkey’s Paw",
+      "work": "The Monkey’s Paw",
+      "categories": [
+        "contractual",
+        "causal",
+        "moral"
       ]
     }
   ]
