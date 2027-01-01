@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "title": "Ontological Horror Atlas",
   "dimensions": {
     "substrate": [
@@ -230,6 +230,15 @@
       "mechanism": 1,
       "purpose": 5,
       "description": "Prescribed ritual is intended to preserve an existing order."
+    },
+    {
+      "id": "networked",
+      "name": "Networked",
+      "example": "The Wired (Serial Experiments Lain)",
+      "substrate": 2,
+      "mechanism": 4,
+      "purpose": 0,
+      "description": "A networked information space blurs physical reality, identity and collective consciousness. Its behavior emerges from interconnected minds, information and competing intentions; there is no single established purpose."
     }
   ],
   "related_examples": [
@@ -271,6 +280,20 @@
       "categories": [
         "spatial",
         "procedural"
+      ]
+    },
+    {
+      "name": "The Wired",
+      "work": "Serial Experiments Lain",
+      "categories": [
+        "networked",
+        "informational",
+        "identitarian",
+        "epistemic",
+        "computational",
+        "consensus",
+        "recursive",
+        "assimilative"
       ]
     }
   ]
