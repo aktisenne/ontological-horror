@@ -1,5 +1,5 @@
 {
-  "version": "0.2.2",
+  "version": "0.2.3",
   "title": "Ontological Horror Atlas",
   "dimensions": {
     "substrate": [
@@ -99,6 +99,12 @@
         "id": "bargains",
         "code": "H09",
         "label": "Bargains"
+      },
+      {
+        "id": "substitutes",
+        "code": "H10",
+        "label": "Substitutes",
+        "description": "Replaces a subject with a distinct counterpart or reconstruction; unlike assimilation, the original is displaced."
       }
     ],
     "purpose": [
@@ -1642,6 +1648,37 @@
           "facets": [
             "restorative"
           ]
+        },
+        {
+          "substrate": "artificial-system",
+          "mechanism": "substitutes",
+          "purpose": "preservation",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "The reconstruction system restores humanity through replacement bodies and implanted memories. H10 distinguishes substitution from the earlier transformation reading.",
+          "sources": [
+            {
+              "title": "SCP Wiki — Incident Zero, Part 2",
+              "url": "https://scp-wiki.wikidot.com/incident-zero-part-2"
+            }
+          ],
+          "facets": [
+            "restorative"
+          ],
+          "subject": "Civilization reconstruction system",
+          "purpose_basis": "documented",
+          "axis_confidence": {
+            "substrate": "high",
+            "mechanism": "medium",
+            "purpose": "high"
+          },
+          "alternate_coordinates": [
+            {
+              "substrate": "artificial-system",
+              "mechanism": "transforms",
+              "purpose": "preservation"
+            }
+          ]
         }
       ]
     },
@@ -2164,6 +2201,453 @@
           ]
         }
       ]
+    },
+    {
+      "id": "research-the-exterminating-angel",
+      "name": "Impossible departure",
+      "work": "The Exterminating Angel",
+      "mappings": [
+        {
+          "substrate": "natural-law",
+          "mechanism": "confines",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "Dinner guests inexplicably cannot leave a room; no literal purpose established.",
+          "sources": [
+            {
+              "title": "The Exterminating Angel — www.criterion.com",
+              "url": "https://www.criterion.com/films/1076-the-exterminating-angel",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [],
+          "subject": "Impossible departure",
+          "purpose_basis": "unknown",
+          "lead_id": "lead-004",
+          "alternate_coordinates": []
+        }
+      ]
+    },
+    {
+      "id": "research-schild-s-ladder",
+      "name": "Novo-vacuum",
+      "work": "Schild's Ladder",
+      "mappings": [
+        {
+          "substrate": "natural-law",
+          "mechanism": "transforms",
+          "purpose": "no-intended-purpose",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "An experiment unintentionally generates an expanding region of alternative physics.",
+          "sources": [
+            {
+              "title": "Schild's Ladder — www.skyhorsepublishing.com",
+              "url": "https://www.skyhorsepublishing.com/9781597805445/schilds-ladder/",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [
+            "accidental"
+          ],
+          "subject": "Novo-vacuum",
+          "purpose_basis": "unintended-inferred",
+          "lead_id": "lead-006",
+          "alternate_coordinates": []
+        }
+      ]
+    },
+    {
+      "id": "research-s-d-locke-s-proposal-when-day-breaks",
+      "name": "The changed Sun",
+      "work": "S. D. Locke's Proposal: When Day Breaks",
+      "mappings": [
+        {
+          "substrate": "natural-law",
+          "mechanism": "assimilates",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "Altered sunlight transforms organisms into masses that combine and seek survivors; purpose unknown.",
+          "sources": [
+            {
+              "title": "S. D. Locke's Proposal: When Day Breaks — scp-wiki.wikidot.com",
+              "url": "https://scp-wiki.wikidot.com/shaggydredlocks-proposal",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [],
+          "subject": "The changed Sun",
+          "purpose_basis": "unknown",
+          "lead_id": "lead-007",
+          "alternate_coordinates": []
+        }
+      ]
+    },
+    {
+      "id": "research-a-short-stay-in-hell",
+      "name": "Infernal library",
+      "work": "A Short Stay in Hell",
+      "mappings": [
+        {
+          "substrate": "information",
+          "mechanism": "confines",
+          "purpose": "rule-execution",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "An almost incomprehensible library confines the dead until they locate their precise life story.",
+          "sources": [
+            {
+              "title": "A Short Stay in Hell — www.penguin.co.uk",
+              "url": "https://www.penguin.co.uk/books/486146/a-short-stay-in-hell-by-peck-steven-l/9781807841348",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [],
+          "subject": "Infernal library",
+          "purpose_basis": "documented",
+          "lead_id": "lead-008",
+          "alternate_coordinates": []
+        }
+      ]
+    },
+    {
+      "id": "research-the-king-in-yellow",
+      "name": "Forbidden play",
+      "work": "The King in Yellow",
+      "mappings": [
+        {
+          "substrate": "information",
+          "mechanism": "transforms",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "The fictional play's second act induces madness in its readers.",
+          "sources": [
+            {
+              "title": "The King in Yellow — grolierclub.omeka.net",
+              "url": "https://grolierclub.omeka.net/items/show/4909",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [],
+          "subject": "Forbidden play",
+          "purpose_basis": "unknown",
+          "lead_id": "lead-009",
+          "alternate_coordinates": []
+        }
+      ]
+    },
+    {
+      "id": "research-scp-2747",
+      "name": "Anafabula",
+      "work": "SCP-2747",
+      "mappings": [
+        {
+          "substrate": "information",
+          "mechanism": "erases",
+          "purpose": "rule-execution",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "A narrative pattern eliminates affected fiction across metafictional levels; rule execution is interpretive.",
+          "sources": [
+            {
+              "title": "SCP-2747 — scp-wiki.wikidot.com",
+              "url": "https://scp-wiki.wikidot.com/scp-2747",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [],
+          "subject": "Anafabula",
+          "purpose_basis": "interpretive",
+          "lead_id": "lead-010",
+          "alternate_coordinates": []
+        }
+      ]
+    },
+    {
+      "id": "research-scp-2140",
+      "name": "Retroconverter",
+      "work": "SCP-2140",
+      "mappings": [
+        {
+          "substrate": "information",
+          "mechanism": "assimilates",
+          "purpose": "power-order",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "Complete-image viewers are loyal Foundation employees with corroborated histories; retroactive alteration is the in-world hypothesis.",
+          "sources": [
+            {
+              "title": "SCP-2140 — scp-wiki.wikidot.com",
+              "url": "https://scp-wiki.wikidot.com/scp-2140",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [
+            "retrocausal"
+          ],
+          "subject": "Retroconverter",
+          "purpose_basis": "interpretive",
+          "lead_id": "lead-011",
+          "alternate_coordinates": []
+        }
+      ]
+    },
+    {
+      "id": "research-the-7-1-2-deaths-of-evelyn-hardcastle",
+      "name": "Body-switching cycle",
+      "work": "The 7 1/2 Deaths of Evelyn Hardcastle",
+      "mappings": [
+        {
+          "substrate": "mind-body",
+          "mechanism": "confines",
+          "purpose": "rule-execution",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "Aiden repeats the same day inside different hosts until he identifies the killer.",
+          "sources": [
+            {
+              "title": "The 7 1/2 Deaths of Evelyn Hardcastle — www.sourcebooks.com",
+              "url": "https://www.sourcebooks.com/the-7-1-2-deaths-of-evelyn-hardcastle.html",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [],
+          "subject": "Body-switching cycle",
+          "purpose_basis": "interpretive",
+          "lead_id": "lead-012",
+          "alternate_coordinates": []
+        }
+      ]
+    },
+    {
+      "id": "research-the-lathe-of-heaven",
+      "name": "Effective dreaming",
+      "work": "The Lathe of Heaven",
+      "mappings": [
+        {
+          "substrate": "mind-body",
+          "mechanism": "transforms",
+          "purpose": "power-order",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "A psychiatrist exploits a man's reality-altering dreams to impose his own vision.",
+          "sources": [
+            {
+              "title": "The Lathe of Heaven — www.simonandschuster.com",
+              "url": "https://www.simonandschuster.com/books/The-Lathe-Of-Heaven/Ursula-K-Le-Guin/9781668017401",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [
+            "retrocausal"
+          ],
+          "subject": "Effective dreaming",
+          "purpose_basis": "documented",
+          "lead_id": "lead-013",
+          "alternate_coordinates": []
+        }
+      ]
+    },
+    {
+      "id": "research-the-turing-test",
+      "name": "T.O.M. and test chambers",
+      "work": "The Turing Test",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "enforces",
+          "purpose": "entertainment-test",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "A station AI oversees chambers supposedly solvable only by humans; AI and designer motives differ.",
+          "sources": [
+            {
+              "title": "The Turing Test — store.steampowered.com",
+              "url": "https://store.steampowered.com/app/499520/The_Turing_Test/",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [],
+          "subject": "T.O.M. and test chambers",
+          "purpose_basis": "documented",
+          "lead_id": "lead-014",
+          "alternate_coordinates": []
+        }
+      ]
+    },
+    {
+      "id": "research-doctor-who-the-empty-child",
+      "name": "Chula nanogenes",
+      "work": "Doctor Who — The Empty Child",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "transforms",
+          "purpose": "preservation",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "Medical nanogenes use an incorrect template, attempting to restore people by overwriting bodies into copies.",
+          "sources": [
+            {
+              "title": "Doctor Who — The Empty Child — www.doctorwho.tv",
+              "url": "https://www.doctorwho.tv/characters/empty-child",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [
+            "accidental",
+            "restorative"
+          ],
+          "subject": "Chula nanogenes",
+          "purpose_basis": "documented",
+          "lead_id": "lead-015",
+          "alternate_coordinates": [
+            {
+              "substrate": "artificial-system",
+              "mechanism": "substitutes",
+              "purpose": "preservation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research-the-congress",
+      "name": "Digital identity contract",
+      "work": "The Congress",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "bargains",
+          "purpose": "exchange",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "An actress trades control of her identity for compensation and an eternally youthful digital double.",
+          "sources": [
+            {
+              "title": "The Congress — www.europeanfilmawards.eu",
+              "url": "https://www.europeanfilmawards.eu/efa-movie/the-congress/",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [],
+          "subject": "Digital identity contract",
+          "purpose_basis": "documented",
+          "lead_id": "lead-016",
+          "alternate_coordinates": []
+        }
+      ]
+    },
+    {
+      "id": "research-the-lobster",
+      "name": "Compulsory coupling",
+      "work": "The Lobster",
+      "mappings": [
+        {
+          "substrate": "social-system",
+          "mechanism": "transforms",
+          "purpose": "power-order",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "Society mandates finding a partner or being transformed into an animal.",
+          "sources": [
+            {
+              "title": "The Lobster — www.festival-cannes.com",
+              "url": "https://www.festival-cannes.com/en/f/the-lobster/",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [],
+          "subject": "Compulsory coupling",
+          "purpose_basis": "interpretive",
+          "lead_id": "lead-017",
+          "alternate_coordinates": []
+        }
+      ]
+    },
+    {
+      "id": "research-neverwhere",
+      "name": "Social disappearance",
+      "work": "Neverwhere",
+      "mappings": [
+        {
+          "substrate": "social-system",
+          "mechanism": "erases",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "People and institutions cease to recognize Richard; cause not established.",
+          "sources": [
+            {
+              "title": "Neverwhere — www.neilgaiman.com",
+              "url": "https://www.neilgaiman.com/works/Books/Neverwhere/",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [],
+          "subject": "Social disappearance",
+          "purpose_basis": "unknown",
+          "lead_id": "lead-018",
+          "alternate_coordinates": []
+        }
+      ]
+    },
+    {
+      "id": "research-the-giver",
+      "name": "Sameness",
+      "work": "The Giver",
+      "mappings": [
+        {
+          "substrate": "social-system",
+          "mechanism": "erases",
+          "purpose": "preservation",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "Community relinquishes memories, emotions and differences to preserve social stability.",
+          "sources": [
+            {
+              "title": "The Giver — archive.fims.uwo.ca",
+              "url": "https://archive.fims.uwo.ca/specialcollections/items/show/94",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [],
+          "subject": "Sameness",
+          "purpose_basis": "documented",
+          "lead_id": "lead-020",
+          "alternate_coordinates": []
+        }
+      ]
+    },
+    {
+      "id": "research-scp-containment-breach",
+      "name": "SCP-173",
+      "work": "SCP – Containment Breach",
+      "mappings": [
+        {
+          "substrate": "artifact",
+          "mechanism": "enforces",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "Animate sculpture attacks while unobserved, turning blinking into a lethal observation rule.",
+          "sources": [
+            {
+              "title": "SCP – Containment Breach — www.scpcbgame.com",
+              "url": "https://www.scpcbgame.com/info.html",
+              "quality": "primary-official"
+            }
+          ],
+          "facets": [],
+          "subject": "SCP-173",
+          "purpose_basis": "unknown",
+          "lead_id": "lead-021",
+          "alternate_coordinates": []
+        }
+      ]
     }
   ],
   "concepts": [
@@ -2294,5 +2778,3297 @@
     "high": "The cited premise strongly supports the mapped substrate, mechanism and apparent function.",
     "medium": "The cited premise supports the mechanism, but at least one axis is interpretive or ambiguous.",
     "low": "A plausible but provisional fit; a core axis needs further justification."
-  }
+  },
+  "research_leads": [
+    {
+      "id": "lead-001",
+      "subject": "Red Reality",
+      "work": "SCP-3001",
+      "mapping": {
+        "substrate": "absence-nonbeing",
+        "mechanism": "confines",
+        "purpose": "no-intended-purpose"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "SCP-3001 — scp-wiki.wikidot.com",
+          "url": "https://scp-wiki.wikidot.com/scp-3001",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "accidental"
+      ],
+      "purpose_basis": "unintended-inferred",
+      "review_status": "alternate-mapping",
+      "rationale": "Nearly matterless low-reality non-dimension strands a researcher; absence and purposelessness are interpretive.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [
+        {
+          "substrate": "space-time",
+          "mechanism": "erases",
+          "purpose": "unknown"
+        }
+      ],
+      "example_id": "scp-3001"
+    },
+    {
+      "id": "lead-002",
+      "subject": "Disappearances",
+      "work": "The Memory Police",
+      "mapping": {
+        "substrate": "absence-nonbeing",
+        "mechanism": "obscures",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Memory Police — www.penguinrandomhouse.com",
+          "url": "https://www.penguinrandomhouse.com/books/252774/the-memory-police-by-yoko-ogawa/9781101911815/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "alternate-mapping",
+      "rationale": "Objects vanish and people forget; nonbeing versus forgetting remains ambiguous.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [
+        {
+          "substrate": "information",
+          "mechanism": "erases",
+          "purpose": "unknown"
+        }
+      ],
+      "example_id": "the-memory-police"
+    },
+    {
+      "id": "lead-003",
+      "subject": "Unraveling pocket universe",
+      "work": "Star Trek: The Next Generation — Remember Me",
+      "mapping": {
+        "substrate": "absence-nonbeing",
+        "mechanism": "erases",
+        "purpose": "no-intended-purpose"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Star Trek: The Next Generation — Remember Me — tv.apple.com",
+          "url": "https://tv.apple.com/us/episode/remember-me/umc.cmc.4no6fzd2ehh9eulls8a9q4ose?showId=umc.cmc.3xfdqq5108iysguntm4y3wklc",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "accidental"
+      ],
+      "purpose_basis": "unintended-inferred",
+      "review_status": "mapping-review",
+      "rationale": "Crusher’s shrinking bubble appears to erase people and space; no purposive agent.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [
+        {
+          "substrate": "space-time",
+          "mechanism": "erases",
+          "purpose": "no-intended-purpose"
+        }
+      ]
+    },
+    {
+      "id": "lead-004",
+      "subject": "Impossible departure",
+      "work": "The Exterminating Angel",
+      "mapping": {
+        "substrate": "natural-law",
+        "mechanism": "confines",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "The Exterminating Angel — www.criterion.com",
+          "url": "https://www.criterion.com/films/1076-the-exterminating-angel",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "promoted",
+      "rationale": "Dinner guests inexplicably cannot leave a room; no literal purpose established.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "research-the-exterminating-angel"
+    },
+    {
+      "id": "lead-005",
+      "subject": "Spiral curse",
+      "work": "Uzumaki",
+      "mapping": {
+        "substrate": "natural-law",
+        "mechanism": "transforms",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Uzumaki — www.viz.com",
+          "url": "https://www.viz.com/uzumaki",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "geometric"
+      ],
+      "purpose_basis": "unknown",
+      "review_status": "existing-mapping",
+      "rationale": "Geometry transforms bodies and town; purpose unknown.",
+      "baseline_occupied": true,
+      "alternate_coordinates": [],
+      "example_id": "uzumaki"
+    },
+    {
+      "id": "lead-006",
+      "subject": "Novo-vacuum",
+      "work": "Schild's Ladder",
+      "mapping": {
+        "substrate": "natural-law",
+        "mechanism": "transforms",
+        "purpose": "no-intended-purpose"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Schild's Ladder — www.skyhorsepublishing.com",
+          "url": "https://www.skyhorsepublishing.com/9781597805445/schilds-ladder/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "accidental"
+      ],
+      "purpose_basis": "unintended-inferred",
+      "review_status": "promoted",
+      "rationale": "An experiment unintentionally generates an expanding region of alternative physics.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "research-schild-s-ladder"
+    },
+    {
+      "id": "lead-007",
+      "subject": "The changed Sun",
+      "work": "S. D. Locke's Proposal: When Day Breaks",
+      "mapping": {
+        "substrate": "natural-law",
+        "mechanism": "assimilates",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "S. D. Locke's Proposal: When Day Breaks — scp-wiki.wikidot.com",
+          "url": "https://scp-wiki.wikidot.com/shaggydredlocks-proposal",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "promoted",
+      "rationale": "Altered sunlight transforms organisms into masses that combine and seek survivors; purpose unknown.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "research-s-d-locke-s-proposal-when-day-breaks"
+    },
+    {
+      "id": "lead-008",
+      "subject": "Infernal library",
+      "work": "A Short Stay in Hell",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "confines",
+        "purpose": "rule-execution"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "A Short Stay in Hell — www.penguin.co.uk",
+          "url": "https://www.penguin.co.uk/books/486146/a-short-stay-in-hell-by-peck-steven-l/9781807841348",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "documented",
+      "review_status": "promoted",
+      "rationale": "An almost incomprehensible library confines the dead until they locate their precise life story.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "research-a-short-stay-in-hell"
+    },
+    {
+      "id": "lead-009",
+      "subject": "Forbidden play",
+      "work": "The King in Yellow",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "transforms",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "The King in Yellow — grolierclub.omeka.net",
+          "url": "https://grolierclub.omeka.net/items/show/4909",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "promoted",
+      "rationale": "The fictional play's second act induces madness in its readers.",
+      "baseline_occupied": true,
+      "alternate_coordinates": [],
+      "example_id": "research-the-king-in-yellow"
+    },
+    {
+      "id": "lead-010",
+      "subject": "Anafabula",
+      "work": "SCP-2747",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "erases",
+        "purpose": "rule-execution"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "SCP-2747 — scp-wiki.wikidot.com",
+          "url": "https://scp-wiki.wikidot.com/scp-2747",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "promoted",
+      "rationale": "A narrative pattern eliminates affected fiction across metafictional levels; rule execution is interpretive.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "research-scp-2747"
+    },
+    {
+      "id": "lead-011",
+      "subject": "Retroconverter",
+      "work": "SCP-2140",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "assimilates",
+        "purpose": "power-order"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "SCP-2140 — scp-wiki.wikidot.com",
+          "url": "https://scp-wiki.wikidot.com/scp-2140",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "retrocausal"
+      ],
+      "purpose_basis": "interpretive",
+      "review_status": "promoted",
+      "rationale": "Complete-image viewers are loyal Foundation employees with corroborated histories; retroactive alteration is the in-world hypothesis.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "research-scp-2140"
+    },
+    {
+      "id": "lead-012",
+      "subject": "Body-switching cycle",
+      "work": "The 7 1/2 Deaths of Evelyn Hardcastle",
+      "mapping": {
+        "substrate": "mind-body",
+        "mechanism": "confines",
+        "purpose": "rule-execution"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "The 7 1/2 Deaths of Evelyn Hardcastle — www.sourcebooks.com",
+          "url": "https://www.sourcebooks.com/the-7-1-2-deaths-of-evelyn-hardcastle.html",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "promoted",
+      "rationale": "Aiden repeats the same day inside different hosts until he identifies the killer.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "research-the-7-1-2-deaths-of-evelyn-hardcastle"
+    },
+    {
+      "id": "lead-013",
+      "subject": "Effective dreaming",
+      "work": "The Lathe of Heaven",
+      "mapping": {
+        "substrate": "mind-body",
+        "mechanism": "transforms",
+        "purpose": "power-order"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "The Lathe of Heaven — www.simonandschuster.com",
+          "url": "https://www.simonandschuster.com/books/The-Lathe-Of-Heaven/Ursula-K-Le-Guin/9781668017401",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "retrocausal"
+      ],
+      "purpose_basis": "documented",
+      "review_status": "promoted",
+      "rationale": "A psychiatrist exploits a man's reality-altering dreams to impose his own vision.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "research-the-lathe-of-heaven"
+    },
+    {
+      "id": "lead-014",
+      "subject": "T.O.M. and test chambers",
+      "work": "The Turing Test",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "enforces",
+        "purpose": "entertainment-test"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "The Turing Test — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/499520/The_Turing_Test/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "documented",
+      "review_status": "promoted",
+      "rationale": "A station AI oversees chambers supposedly solvable only by humans; AI and designer motives differ.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "research-the-turing-test"
+    },
+    {
+      "id": "lead-015",
+      "subject": "Chula nanogenes",
+      "work": "Doctor Who — The Empty Child",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "transforms",
+        "purpose": "preservation"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Doctor Who — The Empty Child — www.doctorwho.tv",
+          "url": "https://www.doctorwho.tv/characters/empty-child",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "accidental",
+        "restorative"
+      ],
+      "purpose_basis": "documented",
+      "review_status": "promoted",
+      "rationale": "Medical nanogenes use an incorrect template, attempting to restore people by overwriting bodies into copies.",
+      "baseline_occupied": true,
+      "alternate_coordinates": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "substitutes",
+          "purpose": "preservation"
+        }
+      ],
+      "example_id": "research-doctor-who-the-empty-child"
+    },
+    {
+      "id": "lead-016",
+      "subject": "Digital identity contract",
+      "work": "The Congress",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "bargains",
+        "purpose": "exchange"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "The Congress — www.europeanfilmawards.eu",
+          "url": "https://www.europeanfilmawards.eu/efa-movie/the-congress/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "documented",
+      "review_status": "promoted",
+      "rationale": "An actress trades control of her identity for compensation and an eternally youthful digital double.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "research-the-congress"
+    },
+    {
+      "id": "lead-017",
+      "subject": "Compulsory coupling",
+      "work": "The Lobster",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "transforms",
+        "purpose": "power-order"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "The Lobster — www.festival-cannes.com",
+          "url": "https://www.festival-cannes.com/en/f/the-lobster/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "promoted",
+      "rationale": "Society mandates finding a partner or being transformed into an animal.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "research-the-lobster"
+    },
+    {
+      "id": "lead-018",
+      "subject": "Social disappearance",
+      "work": "Neverwhere",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "erases",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Neverwhere — www.neilgaiman.com",
+          "url": "https://www.neilgaiman.com/works/Books/Neverwhere/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "promoted",
+      "rationale": "People and institutions cease to recognize Richard; cause not established.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "research-neverwhere"
+    },
+    {
+      "id": "lead-019",
+      "subject": "Disappeared objects",
+      "work": "The Memory Police",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "erases",
+        "purpose": "power-order"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "The Memory Police — www.penguinrandomhouse.com",
+          "url": "https://www.penguinrandomhouse.com/books/252774/the-memory-police-by-yoko-ogawa/9781101911815/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "existing-mapping",
+      "rationale": "Police enforce forgetting of vanished objects, distinct from their unexplained disappearance.",
+      "baseline_occupied": true,
+      "alternate_coordinates": [],
+      "example_id": "the-memory-police"
+    },
+    {
+      "id": "lead-020",
+      "subject": "Sameness",
+      "work": "The Giver",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "erases",
+        "purpose": "preservation"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "The Giver — archive.fims.uwo.ca",
+          "url": "https://archive.fims.uwo.ca/specialcollections/items/show/94",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "documented",
+      "review_status": "promoted",
+      "rationale": "Community relinquishes memories, emotions and differences to preserve social stability.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "research-the-giver"
+    },
+    {
+      "id": "lead-021",
+      "subject": "SCP-173",
+      "work": "SCP – Containment Breach",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "enforces",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "SCP – Containment Breach — www.scpcbgame.com",
+          "url": "https://www.scpcbgame.com/info.html",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "promoted",
+      "rationale": "Animate sculpture attacks while unobserved, turning blinking into a lethal observation rule.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "research-scp-containment-breach"
+    },
+    {
+      "id": "lead-022",
+      "subject": "Nothing",
+      "work": "The Night House",
+      "mapping": {
+        "substrate": "absence-nonbeing",
+        "mechanism": "directs",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Night House — rue-morgue.com",
+          "url": "https://rue-morgue.com/exclusive-interview-director-david-bruckner-takes-us-into-the-night-house-part-one/",
+          "quality": "secondary"
+        }
+      ],
+      "facets": [
+        "geometric"
+      ],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Death-associated presence pursues Beth through inverse architecture; personification interpretive.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-023",
+      "subject": "Stuff",
+      "work": "The Gone-Away World",
+      "mapping": {
+        "substrate": "absence-nonbeing",
+        "mechanism": "transforms",
+        "purpose": "no-intended-purpose"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Gone-Away World — www.publishersweekly.com",
+          "url": "https://www.publishersweekly.com/9780307268860",
+          "quality": "secondary"
+        }
+      ],
+      "facets": [
+        "accidental"
+      ],
+      "purpose_basis": "unintended-inferred",
+      "review_status": "mapping-review",
+      "rationale": "Reality-erasing weapons leave an unraveled world and anomalous mutations; secondary effects are unintended.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [
+        {
+          "substrate": "information",
+          "mechanism": "transforms",
+          "purpose": "no-intended-purpose"
+        }
+      ]
+    },
+    {
+      "id": "lead-024",
+      "subject": "Yonder",
+      "work": "Vivarium",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "confines",
+        "purpose": "exchange"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Vivarium — media.fetch.fm",
+          "url": "https://media.fetch.fm/vertigo-releasing/vertigo-releasing-vivarium/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "geometric"
+      ],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "An identical suburb traps a couple until they raise an inhuman child; release is a conditional exchange.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [
+        {
+          "substrate": "space-time",
+          "mechanism": "confines",
+          "purpose": "preservation"
+        }
+      ]
+    },
+    {
+      "id": "lead-025",
+      "subject": "Cyclical reincarnation",
+      "work": "The First Fifteen Lives of Harry August",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "enforces",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The First Fifteen Lives of Harry August — www.hachette.co.uk",
+          "url": "https://www.hachette.co.uk/titles/claire-north/the-first-fifteen-lives-of-harry-august/9780356502588/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Death returns individuals to childhood with memories intact; cause obscure.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-026",
+      "subject": "Revival",
+      "work": "Erased (anime)",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "directs",
+        "purpose": "preservation"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Erased (anime) — www.netflix.com",
+          "url": "https://www.netflix.com/title/80114225",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "retrocausal"
+      ],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Protagonist returns 18 years to prevent deaths; protection is his purpose rather than that of the power.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-027",
+      "subject": "The Dark Place",
+      "work": "Alan Wake 2",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "transforms",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Alan Wake 2 — www.alanwake.com",
+          "url": "https://www.alanwake.com/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "geometric"
+      ],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Dreamlike prison manifests stories and fears as reality; purpose unknown.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-028",
+      "subject": "Camera loop",
+      "work": "CAPTURED",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "erases",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "CAPTURED — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/3114010/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "geometric"
+      ],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Looping house wipes camera memory when the player misses anomalies; erasure applies to device data.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-029",
+      "subject": "Terminus",
+      "work": "The Gone World",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "erases",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Gone World — www.penguinrandomhouse.com",
+          "url": "https://www.penguinrandomhouse.com/books/315386/the-gone-world-by-tom-sweterlitsch/9780698142763/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Catastrophic future recurs across possible timelines and advances toward the present; motive unknown.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-030",
+      "subject": "Persistent death awareness",
+      "work": "SCP-2718",
+      "mapping": {
+        "substrate": "natural-law",
+        "mechanism": "confines",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "SCP-2718 — scp-wiki.wikidot.com",
+          "url": "https://scp-wiki.wikidot.com/scp-2718",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Returned subject reports consciousness and intensifying pain throughout bodily decay; account uncertain.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-031",
+      "subject": "Inside pointer",
+      "work": "SCP-2719",
+      "mapping": {
+        "substrate": "natural-law",
+        "mechanism": "confines",
+        "purpose": "rule-execution"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "SCP-2719 — scp-wiki.wikidot.com",
+          "url": "https://scp-wiki.wikidot.com/scp-2719",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Abstract pointer makes selected people or concepts go inside or become inside; rule execution interpretive.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-032",
+      "subject": "Color",
+      "work": "The Void",
+      "mapping": {
+        "substrate": "natural-law",
+        "mechanism": "enforces",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Void — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/37000/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Scarce Color sustains a bleak world; sigils use it to change the environment; no intention inferred.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-033",
+      "subject": "Law of the Land",
+      "work": "SCP-3088",
+      "mapping": {
+        "substrate": "natural-law",
+        "mechanism": "enforces",
+        "purpose": "power-order"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "SCP-3088 — scp-wiki.wikidot.com",
+          "url": "https://scp-wiki.wikidot.com/scp-3088",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Local ordinances become inviolable physical laws; order as purpose interpretive.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-034",
+      "subject": "Golden Rule",
+      "work": "The Forgotten City",
+      "mapping": {
+        "substrate": "natural-law",
+        "mechanism": "enforces",
+        "purpose": "entertainment-test"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Forgotten City — store.epicgames.com",
+          "url": "https://store.epicgames.com/p/the-forgotten-city?lang=en-US",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Collective punishment turns individual conduct into a city-wide lethal constraint; later framed as a test.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "enforces",
+          "purpose": "entertainment-test"
+        }
+      ]
+    },
+    {
+      "id": "lead-035",
+      "subject": "Unnamed woods",
+      "work": "SCP-4000",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "enforces",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "SCP-4000 — scp-wiki.wikidot.com",
+          "url": "https://scp-wiki.wikidot.com/locations-of-interest",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Anomalous woods forbid repeated names or descriptors for inhabitants.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-036",
+      "subject": "Mamiya’s hypnosis",
+      "work": "Cure",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "directs",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Cure — www.criterion.com",
+          "url": "https://www.criterion.com/films/27666-cure",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Patterned murders surround an enigmatic amnesiac; suggestion is the apparent vehicle.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-037",
+      "subject": "Bodies in the water",
+      "work": "SCP-2316",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "directs",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "SCP-2316 — scp-wiki.wikidot.com",
+          "url": "https://scp-wiki.wikidot.com/scp-2316",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Apparent recognition of bodies becomes a cognitohazard affecting observers.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-038",
+      "subject": "Cognitohazard enemy",
+      "work": "SCP-3125",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "directs",
+        "purpose": "defense-feeding"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "SCP-3125 — scp-wiki.wikidot.com",
+          "url": "https://scp-wiki.wikidot.com/case-colourless-green",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "antimemetic"
+      ],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Information about an antagonistic idea must be isolated and memories purged; motive interpretive.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-039",
+      "subject": "Theory of everything",
+      "work": "Distress",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "transforms",
+        "purpose": "no-intended-purpose"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Distress — www.skyhorsepublishing.com",
+          "url": "https://www.skyhorsepublishing.com/9781597805414/distress/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "accidental"
+      ],
+      "purpose_basis": "unintended-inferred",
+      "review_status": "mapping-review",
+      "rationale": "A theory may remake the universe; inadvertent existential consequences rather than deliberate rewrite.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-040",
+      "subject": "Tapes and occult messages",
+      "work": "Archive 81",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "transmits",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Archive 81 — www.netflix.com",
+          "url": "https://www.netflix.com/title/80222802",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Tapes draw an archivist into demonic-cult events and apparently carry messages across death.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-041",
+      "subject": "The Hiss",
+      "work": "Control",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "assimilates",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Control — legacy.controlgame.com",
+          "url": "https://legacy.controlgame.com/control-the-hiss/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Hostile resonance spreads through minds and incorporates hosts; W06 is also defensible.",
+      "baseline_occupied": true,
+      "alternate_coordinates": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "assimilates",
+          "purpose": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "lead-042",
+      "subject": "The Transmission",
+      "work": "Little Nightmares II",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "assimilates",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Little Nightmares II — blog.playstation.com",
+          "url": "https://blog.playstation.com/2021/02/10/little-nightmares-ii-a-childs-guide-to-escapism/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Broadcast draws viewers into dependence and control until they disappear into its signal; motive unknown.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-043",
+      "subject": "Shared childhood memory",
+      "work": "SCP-3002",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "assimilates",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "SCP-3002 — scp-wiki.wikidot.com",
+          "url": "https://scp-wiki.wikidot.com/scp-3002",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "A purported memory appears in numerous prisoners despite conflicting life histories; incorporation is interpretive.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-044",
+      "subject": "Elster's memories",
+      "work": "SIGNALIS",
+      "mapping": {
+        "substrate": "mind-body",
+        "mechanism": "obscures",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "SIGNALIS — rose-engine.org",
+          "url": "https://rose-engine.org/press/Presskit_SIGNALIS.html",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "An android experiences cosmic visions and flashbacks to a past that is not hers; cause and purpose ambiguous.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-045",
+      "subject": "The Forgetting",
+      "work": "The Book of M",
+      "mapping": {
+        "substrate": "mind-body",
+        "mechanism": "erases",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "The Book of M — www.publishersweekly.com",
+          "url": "https://www.publishersweekly.com/9780062669605",
+          "quality": "secondary"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "An epidemic removes shadows and memories; the loss changes material reality.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-046",
+      "subject": "Precrime",
+      "work": "Minority Report",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "directs",
+        "purpose": "preservation"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Minority Report — www.paramountpictures.com",
+          "url": "https://www.paramountpictures.com/movies/minority-report",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Police use prophecies to direct present lives and prevent future crimes; precognition is not necessarily retrocausal.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-047",
+      "subject": "Neural police",
+      "work": "Observer",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "obscures",
+        "purpose": "power-order"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Observer — news.xbox.com",
+          "url": "https://news.xbox.com/en-us/2017/02/23/observer-coming-soon-xbox-one/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Police hack minds for social control while memories and projections blur.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-048",
+      "subject": "Stepford conformity",
+      "work": "The Stepford Wives",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "assimilates",
+        "purpose": "power-order"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Stepford Wives — www.penguin.co.uk",
+          "url": "https://www.penguin.co.uk/books/487326/the-stepford-wives-by-levin-ira/9781807848187",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Women become disturbingly interchangeable, with substitution serving patriarchal order; replacement is not assimilation.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [
+        {
+          "substrate": "social-system",
+          "mechanism": "substitutes",
+          "purpose": "power-order"
+        }
+      ]
+    },
+    {
+      "id": "lead-049",
+      "subject": "City's bargain",
+      "work": "The Ones Who Walk Away from Omelas",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "bargains",
+        "purpose": "exchange"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "The Ones Who Walk Away from Omelas — www.ebsco.com",
+          "url": "https://www.ebsco.com/research-starters/literature-and-writing/ones-who-walk-away-omelas-ursula-k-le-guin/",
+          "quality": "secondary"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "The city's flourishing depends on suffering of a confined child.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-050",
+      "subject": "Dark Wisp",
+      "work": "The Demons Told Me to Make This Game",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "directs",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Demons Told Me to Make This Game — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/2835690",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Disembodied spirit possesses and attempts to direct hosts during a cosmic-horror time loop.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-051",
+      "subject": "Possessing spirits",
+      "work": "Sinister Night",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "directs",
+        "purpose": "exchange"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Sinister Night — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/1979460",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Spirits possess players who sacrifice companions in ritual; purpose beyond ritual unknown.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-052",
+      "subject": "The Sand Plague",
+      "work": "Pathologic 2",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "transmits",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Pathologic 2 — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/505230/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "A town-wide plague is described as more than disease; entity classification interpretive.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-053",
+      "subject": "The Langoliers",
+      "work": "The Langoliers",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "erases",
+        "purpose": "preservation"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Langoliers — stephenking.com",
+          "url": "https://stephenking.com/works/novella/langoliers.html",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Creatures clean up time after the present has passed; maintenance is an inferred purpose.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-054",
+      "subject": "Malkovich portal",
+      "work": "Being John Malkovich",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "directs",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Being John Malkovich — www.criterion.com",
+          "url": "https://www.criterion.com/films/28055",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Concealed portal admits visitors into another person's consciousness; control and motive are not intrinsic.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-055",
+      "subject": "Kataan probe",
+      "work": "Star Trek: The Next Generation — The Inner Light",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "directs",
+        "purpose": "preservation"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Star Trek: The Next Generation — The Inner Light — www.startrek.com",
+          "url": "https://www.startrek.com/news/trek-class-preserving-our-inner-light",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "A probe imposes lived memory of an extinct culture onto a visitor to preserve it; horror-adjacent.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-056",
+      "subject": "The Swapper device",
+      "work": "The Swapper",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "transforms",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Swapper — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/231160/The_Swapper/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Cloning device transfers consciousness into duplicate bodies; puzzle-solving is gameplay rather than an established function.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-057",
+      "subject": "Portal",
+      "work": "Ominous",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "transmits",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Ominous — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/2530970",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Portal threatens to unleash a destructive force and a creature opposes closure.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-058",
+      "subject": "Winden knot",
+      "work": "Dark",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "enforces",
+        "purpose": "rule-execution"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Dark — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Dark_%28TV_series%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [
+        "retrocausal"
+      ],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "Time travel binds generations into causal loops.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-059",
+      "subject": "Timefall",
+      "work": "Death Stranding",
+      "mapping": {
+        "substrate": "natural-law",
+        "mechanism": "transforms",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Death Stranding — www.powerpyx.com",
+          "url": "https://www.powerpyx.com/death-stranding-timefall-explained/",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "source-review",
+      "rationale": "Anomalous rain rapidly ages whatever it touches; purpose unknown.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-060",
+      "subject": "Signal",
+      "work": "The Signal (2007)",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "transmits",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "The Signal (2007) — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/The_Signal_%282007_American_film%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "source-review",
+      "rationale": "Media transmissions produce irrational violence; origin and motive unclear.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-061",
+      "subject": "Engineered violence",
+      "work": "The Screwfly Solution",
+      "mapping": {
+        "substrate": "mind-body",
+        "mechanism": "directs",
+        "purpose": "power-order"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "The Screwfly Solution — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/The_Screwfly_Solution",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "Aliens engineer a plague of misogynistic violence to clear Earth for colonization.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-062",
+      "subject": "The Machine",
+      "work": "The Machine Stops",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "confines",
+        "purpose": "preservation"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "The Machine Stops — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/The_Machine_Stops",
+          "quality": "reference"
+        }
+      ],
+      "facets": [
+        "accidental"
+      ],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "People depend on a vast underground life-support machine whose failure proves catastrophic.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-063",
+      "subject": "Death stench machines",
+      "work": "Gyo",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "transmits",
+        "purpose": "propagation"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Gyo — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Gyo",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "Mechanical organisms spread through animated dead and gas; functional propagation.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-064",
+      "subject": "Strangers’ city",
+      "work": "Dark City",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "directs",
+        "purpose": "entertainment-test"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Dark City — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Dark_City_%281998_film%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "alternate-mapping",
+      "rationale": "Aliens reorganize city and memories for human research.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "dark-city-strangers"
+    },
+    {
+      "id": "lead-065",
+      "subject": "Pursuer",
+      "work": "It Follows",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "transmits",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "It Follows — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/It_Follows",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "existing-mapping",
+      "rationale": "Transferred shape-changing pursuer has unknown motive.",
+      "baseline_occupied": true,
+      "alternate_coordinates": [],
+      "example_id": "it-follows"
+    },
+    {
+      "id": "lead-066",
+      "subject": "The decaying reality",
+      "work": "Ubik",
+      "mapping": {
+        "substrate": "natural-law",
+        "mechanism": "transforms",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Ubik — www.kirkusreviews.com",
+          "url": "https://www.kirkusreviews.com/book-reviews/philip-k-dick/ubik/",
+          "quality": "secondary"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Explosion survivors experience a world moving backwards in time while doubting whether they are alive.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-067",
+      "subject": "Death-world crossing",
+      "work": "Pulse / Kairo",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "erases",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Pulse / Kairo — www.bfi.org.uk",
+          "url": "https://www.bfi.org.uk/lists/10-great-japanese-ghost-stories",
+          "quality": "secondary"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Internet-connected apparitions accompany disappearances; W02 describes channel.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-068",
+      "subject": "Ludovician",
+      "work": "The Raw Shark Texts",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "assimilates",
+        "purpose": "defense-feeding"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Raw Shark Texts — fileserver-az.core.ac.uk",
+          "url": "https://fileserver-az.core.ac.uk/download/77106893.pdf#page=130",
+          "quality": "secondary"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Conceptual shark consumes memories and personality; H08 is interpretive, with H07 as alternate.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [
+        {
+          "substrate": "information",
+          "mechanism": "erases",
+          "purpose": "defense-feeding"
+        }
+      ]
+    },
+    {
+      "id": "lead-069",
+      "subject": "Donor society",
+      "work": "Never Let Me Go",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "confines",
+        "purpose": "preservation"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Never Let Me Go — www.cambridge.org",
+          "url": "https://www.cambridge.org/core/books/literature-science-and-public-policy/clones-and-other-sorrows/18326AD52D97F742FF6BAF8B53544D64",
+          "quality": "secondary"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "alternate-mapping",
+      "rationale": "Clones raised in predetermined roles as organ donors to preserve other lives; confinement institutional.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [],
+      "example_id": "never-let-me-go"
+    },
+    {
+      "id": "lead-070",
+      "subject": "Queen of Maggots",
+      "work": "The Cat Lady",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "bargains",
+        "purpose": "exchange"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Cat Lady — safeinourworld.org",
+          "url": "https://safeinourworld.org/games-and-apps/the-cat-lady/",
+          "quality": "secondary"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Supernatural figure revives Susan and grants immortality while assigning a task; bargain framing interpretive.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-071",
+      "subject": "The Marker",
+      "work": "Dead Space",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "transmits",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Dead Space — sf-encyclopedia.com",
+          "url": "https://sf-encyclopedia.com/entry/dead_space",
+          "quality": "secondary"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "alternate-mapping",
+      "rationale": "Alien artifact linked to hallucinations and transformation of dead humans; purpose not established by this source.",
+      "baseline_occupied": true,
+      "alternate_coordinates": [],
+      "example_id": "dead-space-marker"
+    },
+    {
+      "id": "lead-072",
+      "subject": "Parallel houses",
+      "work": "Coherence",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "obscures",
+        "purpose": "no-intended-purpose"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Coherence — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Coherence_%28film%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [
+        "accidental"
+      ],
+      "purpose_basis": "unintended-inferred",
+      "review_status": "source-review",
+      "rationale": "Comet-associated overlapping realities confuse identity; no designed purpose inferred.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-073",
+      "subject": "Doubles’ house",
+      "work": "The One I Love",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "assimilates",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The One I Love — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/The_One_I_Love_%28film%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "source-review",
+      "rationale": "Retreat produces doubles that seek substitution; horror-adjacent.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [
+        {
+          "substrate": "space-time",
+          "mechanism": "substitutes",
+          "purpose": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "lead-074",
+      "subject": "The Zone",
+      "work": "Roadside Picnic",
+      "mapping": {
+        "substrate": "natural-law",
+        "mechanism": "transforms",
+        "purpose": "no-intended-purpose"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Roadside Picnic — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Roadside_Picnic",
+          "quality": "reference"
+        }
+      ],
+      "facets": [
+        "accidental"
+      ],
+      "purpose_basis": "unintended-inferred",
+      "review_status": "source-review",
+      "rationale": "Incomprehensible lethal phenomena remain after alien visitation; accidental litter is an in-story hypothesis.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-075",
+      "subject": "Command phrase",
+      "work": "BioShock",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "directs",
+        "purpose": "power-order"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "BioShock — www.celjaded.com",
+          "url": "https://www.celjaded.com/best-video-game-moments-3/",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "Verbal trigger overrides conditioned autonomy for a character’s own advantage.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-076",
+      "subject": "Cane’s fiction",
+      "work": "In the Mouth of Madness",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "transforms",
+        "purpose": "power-order"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "In the Mouth of Madness — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/In_the_Mouth_of_Madness",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "Supernatural fiction breaks consensus reality for eldritch invasion.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-077",
+      "subject": "Replaced evidence",
+      "work": "The Forgotten",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "erases",
+        "purpose": "entertainment-test"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Forgotten — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/The_Forgotten_%282004_film%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "Son’s evidence and memories vanish as part of alien experiment.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-078",
+      "subject": "Tomie",
+      "work": "Tomie",
+      "mapping": {
+        "substrate": "mind-body",
+        "mechanism": "assimilates",
+        "purpose": "propagation"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Tomie — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Tomie",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "Body regenerates and replicates via tissue; reproduction interpreted as propagation.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-079",
+      "subject": "Elohim",
+      "work": "The Talos Principle",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "enforces",
+        "purpose": "preservation"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Talos Principle — taloswiki.org",
+          "url": "https://taloswiki.org/wiki/Elohim",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "Simulation overseer tests artificial minds in a project to create new humans; horror fit marginal.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-080",
+      "subject": "Simulated city",
+      "work": "The Thirteenth Floor",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "obscures",
+        "purpose": "entertainment-test"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Thirteenth Floor — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/The_Thirteenth_Floor",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "Inhabitants unaware of fabricated world; test motive applies to simulated environment.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-081",
+      "subject": "Monika",
+      "work": "Doki Doki Literature Club!",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "erases",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Doki Doki Literature Club! — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Monika_%28Doki_Doki_Literature_Club%21%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "source-review",
+      "rationale": "Self-aware character attempts to delete others from her game; motive omitted conservatively.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-082",
+      "subject": "Humanity propaganda",
+      "work": "NieR: Automata",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "obscures",
+        "purpose": "preservation"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "NieR: Automata — twinfinite.net",
+          "url": "https://twinfinite.net/ps4/nier-automata-replicants-what-happened/",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "Android authorities maintain a false story of living humans to motivate androids; preservation interpretive.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-083",
+      "subject": "Empty Man cult",
+      "work": "The Empty Man",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "assimilates",
+        "purpose": "preservation"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Empty Man — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/The_Empty_Man_%28film%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "Cult manufactures a host for alien entity; preservation interpretive.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-084",
+      "subject": "Lil’ Slugger",
+      "work": "Paranoia Agent",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "directs",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Paranoia Agent — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Paranoia_Agent",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "source-review",
+      "rationale": "Apparently supernatural attacker emerges amid collective psychological pressure; intent contested.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-085",
+      "subject": "Alternates",
+      "work": "The Mandela Catalogue",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "obscures",
+        "purpose": "power-order"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Mandela Catalogue — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/The_Mandela_Catalogue",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "Otherworldly doubles psychologically terrorize and replace people; power/order interpretive.",
+      "baseline_occupied": false,
+      "alternate_coordinates": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "substitutes",
+          "purpose": "power-order"
+        }
+      ]
+    },
+    {
+      "id": "lead-086",
+      "subject": "Engine and ship",
+      "work": "Event Horizon",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "confines",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Event Horizon — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Event_Horizon_%28film%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "source-review",
+      "rationale": "Gravity drive opens route to hostile dimension and ship traps crew.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-087",
+      "subject": "Predictor",
+      "work": "What's Expected of Us",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "enforces",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "What's Expected of Us — stafforini.com",
+          "url": "https://stafforini.com/works/chiang-2005-what-expected-us/",
+          "quality": "reference"
+        }
+      ],
+      "facets": [
+        "retrocausal"
+      ],
+      "purpose_basis": "unknown",
+      "review_status": "source-review",
+      "rationale": "Object predicts a future button press, apparently enforcing deterministic causality; direction not established.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-088",
+      "subject": "Time machine",
+      "work": "Timecrimes",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "enforces",
+        "purpose": "no-intended-purpose"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Timecrimes — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Timecrimes",
+          "quality": "reference"
+        }
+      ],
+      "facets": [
+        "accidental",
+        "retrocausal"
+      ],
+      "purpose_basis": "unintended-inferred",
+      "review_status": "source-review",
+      "rationale": "Accidental backward travel generates self-consistent events; rule execution interpretive.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-089",
+      "subject": "Dream machine",
+      "work": "Paprika",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "transforms",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Paprika — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Paprika_%282006_film%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "source-review",
+      "rationale": "Device permits invasive dream experience and merging with waking reality.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-090",
+      "subject": "Human-shaped tunnels",
+      "work": "The Enigma of Amigara Fault",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "transforms",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Enigma of Amigara Fault — www.yokogaomag.com",
+          "url": "https://www.yokogaomag.com/editorial/junji-ito-guide",
+          "quality": "reference"
+        }
+      ],
+      "facets": [
+        "geometric"
+      ],
+      "purpose_basis": "unknown",
+      "review_status": "source-review",
+      "rationale": "Body-shaped holes beckon entrants and physically distort them.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-091",
+      "subject": "Lasser Glass",
+      "work": "Oculus",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "obscures",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Oculus — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Oculus_%28film%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "existing-mapping",
+      "rationale": "Mirror distorts perception and timelines; motive unspecified.",
+      "baseline_occupied": true,
+      "alternate_coordinates": [],
+      "example_id": "oculus-lasser-glass"
+    },
+    {
+      "id": "lead-092",
+      "subject": "Time loop",
+      "work": "Outer Wilds",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "confines",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Outer Wilds — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/753640/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Solar system trapped in recurring time loop; cosmic mystery with horror elements.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-093",
+      "subject": "Solar-system barrier",
+      "work": "Quarantine",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "confines",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Quarantine — www.skyhorsepublishing.com",
+          "url": "https://www.skyhorsepublishing.com/9781597805384/quarantine/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Unexplained barrier isolates solar system from the universe.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-094",
+      "subject": "Atropos cycle",
+      "work": "Returnal",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "confines",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Returnal — blog.playstation.com",
+          "url": "https://blog.playstation.com/2021/04/28/returnal-survival-guide-housemarques-gameplay-tips-for-atropos/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Selene trapped in repeated death and rebirth on alien planet; purpose unresolved.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-095",
+      "subject": "Self-keeping secret",
+      "work": "SCP-055",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "obscures",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "SCP-055 — scp-wiki.wikidot.com",
+          "url": "https://scp-wiki.wikidot.com/scp-055",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "antimemetic"
+      ],
+      "purpose_basis": "unknown",
+      "review_status": "alternate-mapping",
+      "rationale": "Appearance and nature escape observers' memories.",
+      "baseline_occupied": true,
+      "alternate_coordinates": [],
+      "example_id": "scp-055"
+    },
+    {
+      "id": "lead-096",
+      "subject": "Midnight entity",
+      "work": "Doctor Who — Midnight",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "adapts",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Doctor Who — Midnight — www.doctorwho.tv",
+          "url": "https://www.doctorwho.tv/characters/it-has-no-name",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Invisible possessor learns and anticipates human speech, reversing speaker and mimic; ultimate intent unknown.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-097",
+      "subject": "Vashta Nerada",
+      "work": "Doctor Who — Silence in the Library",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "bargains",
+        "purpose": "defense-feeding"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Doctor Who — Silence in the Library — www.doctorwho.tv",
+          "url": "https://www.doctorwho.tv/characters/vashta-nerada",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Predatory swarm explicitly bargains to retain habitat in return for releasing humans.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-098",
+      "subject": "Erasure of astronauts",
+      "work": "The Twilight Zone: And When the Sky Was Opened",
+      "mapping": {
+        "substrate": "absence-nonbeing",
+        "mechanism": "erases",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Twilight Zone: And When the Sky Was Opened — www.syfy.com",
+          "url": "https://www.syfy.com/syfy-wire/how-experimental-aircraft-inspired-classic-twilight-zone-episode-and-when-the-sky-was-opened",
+          "quality": "secondary"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Returning astronauts vanish from existence and memory; mechanism unexplained.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-099",
+      "subject": "Navidson house",
+      "work": "House of Leaves",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "confines",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "House of Leaves — www.theguardian.com",
+          "url": "https://www.theguardian.com/books/2000/nov/30/guardianfirstbookaward2000.gurardianfirstbookaward",
+          "quality": "secondary"
+        }
+      ],
+      "facets": [
+        "geometric"
+      ],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Family home develops an interior larger than its exterior.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-100",
+      "subject": "Stairwell",
+      "work": "SCP-087",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "confines",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "SCP-087 — scp-wiki.wikidot.com",
+          "url": "https://scp-wiki.wikidot.com/scp-087",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "geometric"
+      ],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Explorers encounter deep anomalous staircase and unclear threat; confinement interpretive.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-101",
+      "subject": "Facsimile town",
+      "work": "The Society",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "confines",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Society — media.netflix.com",
+          "url": "https://media.netflix.com/en/only-on-netflix/80197989",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Teenagers transported to duplicate town with adults absent; enclosure unexplained.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-102",
+      "subject": "Somnasculpt",
+      "work": "Superliminal",
+      "mapping": {
+        "substrate": "mind-body",
+        "mechanism": "transforms",
+        "purpose": "preservation"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Superliminal — noodlecake.com",
+          "url": "https://noodlecake.com/games/superliminal/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Experimental dream therapy makes perceived perspective determine dream reality; horror fit marginal.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-103",
+      "subject": "Teenage order",
+      "work": "The Society",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "enforces",
+        "purpose": "power-order"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Society — about.netflix.com",
+          "url": "https://about.netflix.com/en/news/chris-keyser-and-marc-webbs-netflix-ya-drama-series-the-society-sets-cast",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Confined teens establish rules and alliances; moral valence interpretive.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-104",
+      "subject": "Leshy",
+      "work": "Inscryption",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "confines",
+        "purpose": "entertainment-test"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Inscryption — blog.playstation.com",
+          "url": "https://blog.playstation.com/?p=366772",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Sadistic captor traps player inside a card game; entertainment motive interpretive.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-105",
+      "subject": "Fear-fed creatures",
+      "work": "The Hollow Places",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "adapts",
+        "purpose": "defense-feeding"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Hollow Places — www.simonandschuster.net",
+          "url": "https://www.simonandschuster.net/books/The-Hollow-Places/T-Kingfisher/9781534451124",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Otherworldly creatures become stronger in response to fear; feeding is functional interpretation.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-106",
+      "subject": "The Maw",
+      "work": "The Medium",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "transforms",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Medium — faq.plaion.com",
+          "url": "https://faq.plaion.com/en/games/themedium/article/55-About-the-Game/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Entity born of tragedy inhabits a spirit world where evil and secrets take form.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-107",
+      "subject": "Old Gods",
+      "work": "WORLD OF HORROR",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "transforms",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "WORLD OF HORROR — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/913740/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Reawakening Old Gods coincide with reality spiraling into madness.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-108",
+      "subject": "Typhon mimics",
+      "work": "Prey (2017)",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "obscures",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Prey (2017) — store.steampowered.com",
+          "url": "https://store.steampowered.com/news/posts/?appids=480490&enddate=1490282805",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Alien powers allow mimicry of ordinary objects; classification as concealment interpretive.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-109",
+      "subject": "Remina",
+      "work": "Remina",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "erases",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Remina — www.viz.com",
+          "url": "https://www.viz.com/manga-books/manga/junji-ito-volume-0-0/product/6512",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Planet-like entity destroys celestial bodies; erasure versus conventional destruction ambiguous.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-110",
+      "subject": "Departures",
+      "work": "The Leftovers",
+      "mapping": {
+        "substrate": "absence-nonbeing",
+        "mechanism": "erases",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Leftovers — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/The_Leftovers_%28TV_series%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "source-review",
+      "rationale": "Unexplained global disappearance; absence framing does not establish literal erasure.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-111",
+      "subject": "Town",
+      "work": "From",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "confines",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "From — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/List_of_From_episodes",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "source-review",
+      "rationale": "Town traps travelers amid nocturnal monsters; purpose unresolved.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-112",
+      "subject": "Lumon severance",
+      "work": "Severance",
+      "mapping": {
+        "substrate": "mind-body",
+        "mechanism": "confines",
+        "purpose": "power-order"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Severance — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Severance_%28TV_series%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "alternate-mapping",
+      "rationale": "Divided memories trap workplace self under corporate control.",
+      "baseline_occupied": true,
+      "alternate_coordinates": [],
+      "example_id": "severance"
+    },
+    {
+      "id": "lead-113",
+      "subject": "Color",
+      "work": "Color Out of Space",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "transforms",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Color Out of Space — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Color_Out_of_Space_%28film%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "source-review",
+      "rationale": "Alien meteor contaminates organisms and environment.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-114",
+      "subject": "Village lottery",
+      "work": "The Lottery",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "enforces",
+        "purpose": "preservation"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Lottery — www.newyorker.com",
+          "url": "https://www.newyorker.com/magazine/1948/06/26/the-lottery",
+          "quality": "original-archive"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "mapping-review",
+      "rationale": "Inherited communal ritual ends in fatal stoning; purpose socially inferred.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-115",
+      "subject": "Rorschach",
+      "work": "Blindsight",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "obscures",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Blindsight — www.publishersweekly.com",
+          "url": "https://www.publishersweekly.com/9780765312181",
+          "quality": "secondary"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Dangerous alien artifact houses beings whose fluent language masks radically uncertain consciousness.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-116",
+      "subject": "Island presences",
+      "work": "The Willows",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "obscures",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Willows — en.wikisource.org",
+          "url": "https://en.wikisource.org/wiki/The_Willows_%28Blackwood%29/I",
+          "quality": "original-archive"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "mapping-review",
+      "rationale": "Willows and isolated island suggest entities from another plane; their reality uncertain.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-117",
+      "subject": "Aeolus loop",
+      "work": "Triangle",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "confines",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Triangle — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Triangle_%282009_British_film%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "source-review",
+      "rationale": "Heroine repeatedly experiences inescapable cycle; origin and motive disputed.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-118",
+      "subject": "Project Gestalt",
+      "work": "NieR Replicant",
+      "mapping": {
+        "substrate": "mind-body",
+        "mechanism": "transforms",
+        "purpose": "preservation"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "NieR Replicant — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Nier_%28video_game%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [
+        "restorative"
+      ],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "Project separates souls from bodies and creates replacement bodies to preserve humanity; bodies develop identities.",
+      "baseline_occupied": true,
+      "alternate_coordinates": [
+        {
+          "substrate": "mind-body",
+          "mechanism": "substitutes",
+          "purpose": "preservation"
+        }
+      ]
+    },
+    {
+      "id": "lead-119",
+      "subject": "The Pit",
+      "work": "The Platform",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "enforces",
+        "purpose": "power-order"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "The Platform — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/The_Platform_%28film%29",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "source-review",
+      "rationale": "Punitive food allocation enforces brutal hierarchy; order interpretive.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-120",
+      "subject": "The Princess",
+      "work": "Slay the Princess",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "adapts",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Slay the Princess — en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Slay_the_Princess",
+          "quality": "reference"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "source-review",
+      "rationale": "Princess changes with repeated encounters; narrator claims she will end the world, a contested claim.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-121",
+      "subject": "Interdimensional portal",
+      "work": "SCICRY",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "transmits",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "SCICRY — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/4220510",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "accidental"
+      ],
+      "purpose_basis": "unknown",
+      "review_status": "provisional",
+      "rationale": "Anomalies open dimensional portal and a scientific station is overwhelmed by creatures.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-122",
+      "subject": "The Rearranging",
+      "work": "REARRANGED",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "confines",
+        "purpose": "unknown"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "REARRANGED — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/4262820/REARRANGED/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "geometric"
+      ],
+      "purpose_basis": "unknown",
+      "review_status": "provisional",
+      "rationale": "Phenomenon shuffles rooms of home and traps player.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-123",
+      "subject": "Headset accident",
+      "work": "Mirage: Lost in the Liminal",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "confines",
+        "purpose": "entertainment-test"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Mirage: Lost in the Liminal — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/2771970/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "accidental",
+        "geometric"
+      ],
+      "purpose_basis": "interpretive",
+      "review_status": "provisional",
+      "rationale": "Experimental mind headset leads to unstable parallel maze after accident; test purpose applies to headset.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-124",
+      "subject": "Mind virus",
+      "work": "P.A.C.",
+      "mapping": {
+        "substrate": "mind-body",
+        "mechanism": "assimilates",
+        "purpose": "defense-feeding"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "P.A.C. — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/3941200/PAC/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "provisional",
+      "rationale": "Global mind virus feeds on memories, emotion and nostalgia; mementos help restore identity.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-125",
+      "subject": "Dream simulation",
+      "work": "Somnus Corporation",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "confines",
+        "purpose": "entertainment-test"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Somnus Corporation — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/4576570/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "provisional",
+      "rationale": "Experimental consciousness test places subject in unreliable looping dream simulation.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-126",
+      "subject": "Project Zvezda",
+      "work": "Entity Unknown",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "transforms",
+        "purpose": "power-order"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Entity Unknown — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/4087350/Entity_Unknown/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "accidental"
+      ],
+      "purpose_basis": "interpretive",
+      "review_status": "provisional",
+      "rationale": "Machines manipulate consciousness, fear and sleep to create weapons; an accident occurs.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-127",
+      "subject": "Harmonic suppression",
+      "work": "ConOps21: Subversion Protocol",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "erases",
+        "purpose": "power-order"
+      },
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "ConOps21: Subversion Protocol — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/4604230",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "provisional",
+      "rationale": "Regime rewrites history and suppresses memories to prevent resistance; ontological fit debatable.",
+      "baseline_occupied": true,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-128",
+      "subject": "Shifting mansion",
+      "work": "Haunted Bloodlines",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "erases",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Haunted Bloodlines — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/2725610/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [
+        "geometric"
+      ],
+      "purpose_basis": "unknown",
+      "review_status": "provisional",
+      "rationale": "House shifts between states and appears to take pieces of protagonist's past; erasure inferred.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-129",
+      "subject": "Altered carnival",
+      "work": "Did You See That?",
+      "mapping": {
+        "substrate": "mind-body",
+        "mechanism": "obscures",
+        "purpose": "unknown"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Did You See That? — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/5164600/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "unknown",
+      "review_status": "provisional",
+      "rationale": "Players see different realities in continually changing carnival; hallucination versus objective change unresolved.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    },
+    {
+      "id": "lead-130",
+      "subject": "Haru sacrifice ritual",
+      "work": "Haru: Ritual of Sacrifice",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "enforces",
+        "purpose": "exchange"
+      },
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Haru: Ritual of Sacrifice — store.steampowered.com",
+          "url": "https://store.steampowered.com/app/4762670/",
+          "quality": "primary-official"
+        }
+      ],
+      "facets": [],
+      "purpose_basis": "interpretive",
+      "review_status": "provisional",
+      "rationale": "Shrine ritual requires daily named sacrifices; return or exchange not established.",
+      "baseline_occupied": false,
+      "alternate_coordinates": []
+    }
+  ]
 }
