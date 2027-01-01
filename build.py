@@ -78,6 +78,53 @@ assert primary_categories == set(categories)
 for concept in data['concepts']:
     coordinate(concept['mapping'])
     assert concept['title'] and concept['description']
+
+# Research leads are hypotheses unless explicitly promoted. Never inflate coverage.
+source_qualities = {'primary-official', 'secondary', 'reference', 'original-archive'}
+review_statuses = {'promoted', 'existing-mapping', 'alternate-mapping', 'mapping-review', 'source-review', 'provisional'}
+purpose_bases = {'unknown', 'unintended-inferred', 'documented', 'interpretive'}
+examples_by_id = {e['id']: e for e in data['examples']}
+leads = data.get('research_leads', [])
+unique_ids(leads)
+assert len({(l['work'], l['subject']) for l in leads}) == len(leads)
+lead_by_id = {l['id']: l for l in leads}
+def validate_assessment(m):
+    if 'purpose_basis' in m:
+        assert m['purpose_basis'] in purpose_bases
+        if m['purpose_basis'] == 'unknown':
+            assert m.get('purpose', m.get('mapping', {}).get('purpose')) == 'unknown'
+        if m['purpose_basis'] == 'unintended-inferred':
+            assert m.get('purpose', m.get('mapping', {}).get('purpose')) == 'no-intended-purpose'
+    for axis, confidence in m.get('axis_confidence', {}).items():
+        assert axis in keys and confidence in confidence_levels
+    alternatives = [coordinate(a) for a in m.get('alternate_coordinates', [])]
+    assert len(alternatives) == len(set(alternatives))
+    if alternatives:
+        assert coordinate(m.get('mapping', m)) not in alternatives
+    for source in m.get('sources', []):
+        url = urlparse(source['url'])
+        assert source['title'] and url.scheme == 'https' and url.hostname and not url.username and not url.password
+        if 'quality' in source: assert source['quality'] in source_qualities
+for lead in leads:
+    assert lead['subject'] and lead['work'] and lead['rationale'] and lead['sources']
+    assert lead['review_status'] in review_statuses and lead['confidence'] in confidence_levels
+    assert isinstance(lead['baseline_occupied'], bool)
+    assert all(s.get('quality') in source_qualities for s in lead['sources'])
+    assert len(lead['facets']) == len(set(lead['facets'])) and set(lead['facets']) <= facet_ids
+    lead_coord = coordinate(lead['mapping'])
+    validate_assessment(lead)
+    if 'example_id' in lead: assert lead['example_id'] in examples_by_id
+    if lead['review_status'] in {'promoted', 'existing-mapping'}:
+        assert any(coordinate(m) == lead_coord for m in examples_by_id[lead['example_id']]['mappings'])
+    if lead['review_status'] == 'promoted':
+        assert any(m.get('lead_id') == lead['id'] and m['kind'] == 'researched' for m in examples_by_id[lead['example_id']]['mappings'])
+for example in data['examples']:
+    for m in example['mappings']:
+        validate_assessment(m)
+        if 'lead_id' in m:
+            assert lead_by_id[m['lead_id']]['review_status'] == 'promoted' and lead_by_id[m['lead_id']]['example_id'] == example['id']
+            assert coordinate(m) == coordinate(lead_by_id[m['lead_id']]['mapping'])
+
 combos = list(itertools.product(*(dims[k] for k in keys)))
 addresses = {'.'.join(v['code'] for v in row) for row in combos}
 semantic = {'.'.join(prefixes[k] + ':' + v['id'] for k, v in zip(keys, row)) for row in combos}
