@@ -128,5 +128,6 @@
   el('prev').addEventListener('click',()=>{page--;render()});el('next').addEventListener('click',()=>{page++;render()});
   el('clear').addEventListener('click',()=>{filters={};page=0;el('query').value='';el('tag').value='';el('type').value='';el('search').value='';el('coverage').value='all';el('error').textContent='';fillFilters();render()});
   el('sample').addEventListener('click',()=>sample(false));el('sample-empty').addEventListener('click',()=>sample(true));el('export').addEventListener('click',download);
+  document.addEventListener('atlas:record',e=>{const r=C.records.find(r=>r.id===e.detail);if(r)showRecord(r)});
   el('export').disabled=true;fillFilters();render();
 })();
