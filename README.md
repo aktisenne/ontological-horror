@@ -1,4 +1,4 @@
-# Ontological Horror Atlas v0.2.2
+# Ontological Horror Atlas v0.2.3
 
 An experimental taxonomy of fictional horror in which reality itself threatens or destabilizes its inhabitants. [Explore the atlas](https://aktisenne.github.io/ontological-horror/) or open `index.html` offline.
 
@@ -9,7 +9,7 @@ An experimental taxonomy of fictional horror in which reality itself threatens o
 - **P — Why:** apparent function (not proof of conscious intention).
 - **A — Activation:** optional, example-specific profile from 0 to 4. Unknown is omitted, never assigned a default.
 
-24 categories, 9 substrates, 10 mechanisms and 9 purposes form 810 theoretical core coordinates. A category is an interpretive label, not a single exclusive definition. Each fictional example has its own stable ID and can have many mappings; each coordinate can hold many examples. The dataset includes 77 example records, 103 mappings, and 5 original concepts. Related mappings are analogies, not canonical or independently verified facts.
+24 categories, 9 substrates, 11 mechanisms and 9 purposes form 891 theoretical core coordinates. A category is an interpretive label, not a single exclusive definition. Each fictional example has its own stable ID and can have many mappings; each coordinate can hold many examples. The dataset includes 93 example records, 120 mappings, and 5 original concepts. Related mappings are analogies, not canonical or independently verified facts.
 
 ## Stable composite addressing
 
@@ -52,4 +52,14 @@ v0.2.1 coverage: 21 primary, 22 sourced-only, 8 related-only, 5 original-only, 6
 
 Twenty-two previously proposed examples occupy distinct formerly empty coordinates. W08 / `absence-nonbeing` represents privation or nonexistence as the operative substrate, distinct from H07 (erasure as a mechanism) and P00 (unknown purpose). SCP-3930 is the first sourced W08 example. The 23 new mappings have 14 high and 9 medium confidence ratings; sources support fictional premises, while the assignments are interpretive. Appending W08 preserves all existing addresses and creates 90 new coordinates.
 
-Current coverage: 21 primary, 45 sourced-only, 8 related-only, 5 original-only, 731 unmapped (79 of 810 occupied). Try `W08.H*.P*` to explore absence-based horror and `W08.H07.P00` for the first researched example.
+v0.2.2 coverage: 21 primary, 45 sourced-only, 8 related-only, 5 original-only, 731 unmapped (79 of 810 occupied). Try `W08.H*.P*` to explore absence-based horror and `W08.H07.P00` for the first researched example.
+
+## Research backlog and substitution (v0.2.3)
+
+H10 / `substitutes` distinguishes replacement of a subject by a separate counterpart or reconstruction from H08 assimilation and H04 transformation. SCP-2000 receives an additional H10 mapping; the previous mapping is preserved. Appending H10 adds 81 core coordinates.
+
+The research registry retains 120 reviewed candidate phenomena and 10 provisional leads from three Terra research tracks and follow-up investigation. Sixteen strong, officially sourced candidates are promoted to researched examples; four leads match existing mappings, seven are alternatives for existing examples, 61 need mapping review, 32 need source review, and ten remain provisional. Lead records include subject, work, rationale, source provenance, mapping confidence, purpose basis, optional per-axis confidence, alternate coordinates, facets, and review status. A source supports a premise, not necessarily every axis. Per-axis confidence is left unrated unless separately assigned. Source quality is independent of mapping confidence.
+
+The possibility explorer overlays leads separately from accepted coverage and exposes a frontier filter for empty cells with reviewed lead proposals. The research panel supports search by work, subject, code or rationale, review status, source type, pagination and coordinate inspection. Provisional leads and alternate coordinates never count as accepted mappings unless explicitly promoted. Baseline-occupied records describe v0.2.2 before promotion.
+
+Current coverage: 21 primary, 60 sourced-only, 8 related-only, 5 original-only, 797 unmapped (94 of 891 occupied); 53 empty cells have at least one reviewed lead or alternate proposal. All 130 leads are retained, including 10 with release status or source detail still unverified.
