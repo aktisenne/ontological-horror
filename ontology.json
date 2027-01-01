@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "title": "Ontological Horror Atlas",
   "dimensions": {
     "substrate": [
@@ -136,6 +136,11 @@
         "id": "exchange",
         "code": "P07",
         "label": "Exchange / sacrifice"
+      },
+      {
+        "id": "no-intended-purpose",
+        "code": "P08",
+        "label": "No intended purpose"
       }
     ]
   },
@@ -1137,6 +1142,503 @@
           "rationale": "The artifact changes reality in response to wishes at an unintended cost."
         }
       ]
+    },
+    {
+      "id": "scp-3001",
+      "name": "SCP-3001 — Red Reality",
+      "work": "SCP Foundation",
+      "mappings": [
+        {
+          "substrate": "space-time",
+          "mechanism": "erases",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "low",
+          "rationale": "A nearly empty dimension gradually degrades matter. Erasure is an interpretive extension of physical disintegration; the dimension’s purpose is not established.",
+          "sources": [
+            {
+              "title": "SCP Wiki — SCP-3001",
+              "url": "https://scp-wiki.wikidot.com/scp-3001"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uzumaki",
+      "name": "Uzumaki",
+      "work": "Junji Ito, manga",
+      "mappings": [
+        {
+          "substrate": "natural-law",
+          "mechanism": "transforms",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "The spiral curse reshapes people and the town. Reading a hostile pattern as a natural law is interpretive; no ultimate function is established.",
+          "sources": [
+            {
+              "title": "VIZ — Uzumaki",
+              "url": "https://www.viz.com/uzumaki"
+            },
+            {
+              "title": "VIZ — manga edition",
+              "url": "https://www.viz.com/manga-books/manga/uzumaki-3-in-1-deluxe-edition/product/3382"
+            }
+          ],
+          "facets": [
+            "geometric"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "videodrome",
+      "name": "Videodrome",
+      "work": "1983 film",
+      "mappings": [
+        {
+          "substrate": "information",
+          "mechanism": "transforms",
+          "purpose": "power-order",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "A broadcast signal changes perception and bodies as part of a conspiracy intended to control people.",
+          "sources": [
+            {
+              "title": "TIFF Canadian Film Encyclopedia — Videodrome",
+              "url": "https://cfe.tiff.net/content/films/videodrome"
+            },
+            {
+              "title": "Criterion — Videodrome",
+              "url": "https://www.criterion.com/films/240-videodrome"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scp-055",
+      "name": "SCP-055",
+      "work": "SCP Foundation",
+      "mappings": [
+        {
+          "substrate": "information",
+          "mechanism": "erases",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "Information about the anomaly is repeatedly lost from memory. Information is the affected substrate; the actual nature and purpose of the anomaly are unknown.",
+          "sources": [
+            {
+              "title": "SCP Wiki — SCP-055",
+              "url": "https://scp-wiki.wikidot.com/scp-055"
+            }
+          ],
+          "facets": [
+            "antimemetic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-thing",
+      "name": "The Thing",
+      "work": "1982 film",
+      "mappings": [
+        {
+          "substrate": "mind-body",
+          "mechanism": "assimilates",
+          "purpose": "propagation",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "The shape-shifting organism imitates living hosts. Propagation describes its apparent replication behavior rather than a proven conscious aim.",
+          "sources": [
+            {
+              "title": "Universal Pictures — The Thing",
+              "url": "https://www.universalpicturesathome.com/movies/the-thing-1982"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scp-217",
+      "name": "SCP-217 — Clockwork Virus",
+      "work": "SCP Foundation",
+      "mappings": [
+        {
+          "substrate": "mind-body",
+          "mechanism": "transforms",
+          "purpose": "propagation",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "An infectious anomaly converts biological structures into mechanical ones; the infection spreads between hosts.",
+          "sources": [
+            {
+              "title": "SCP Wiki — SCP-217",
+              "url": "https://scp-wiki.wikidot.com/scp-217"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "severance",
+      "name": "Severance",
+      "work": "Apple TV series",
+      "mappings": [
+        {
+          "substrate": "mind-body",
+          "mechanism": "obscures",
+          "purpose": "power-order",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "Workers’ memories are divided between work and personal lives. Institutional control is an interpretation of the resulting partition.",
+          "sources": [
+            {
+              "title": "Apple TV — Severance",
+              "url": "https://tv.apple.com/nl/show/severance/umc.cmc.1srk2goyh2q2zdxcx605w8vtx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-matrix",
+      "name": "The Matrix",
+      "work": "1999 film",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "confines",
+          "purpose": "defense-feeding",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "A machine-maintained simulation confines human minds while the machines exploit human bodies as an energy source.",
+          "sources": [
+            {
+              "title": "BFI — The Matrix and rubber reality",
+              "url": "https://www.bfi.org.uk/sight-and-sound/features/matrix-rubber-reality"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "portal",
+      "name": "Portal — GLaDOS test facility",
+      "work": "Valve, 2007 game",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "confines",
+          "purpose": "entertainment-test",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "The automated facility holds a human test subject inside experimental chambers.",
+          "sources": [
+            {
+              "title": "Valve — Portal",
+              "url": "https://store.steampowered.com/app/400/Portal/"
+            },
+            {
+              "title": "GDC Vault — Portal player-character discussion",
+              "url": "https://media.gdcvault.com/gdc2010/GNR/Kwan%20Perng_2010.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snowpiercer",
+      "name": "Snowpiercer",
+      "work": "2013 film",
+      "mappings": [
+        {
+          "substrate": "social-system",
+          "mechanism": "confines",
+          "purpose": "power-order",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "Physical segregation and social hierarchy keep passengers in assigned sections of the train; the apparent function is maintaining order.",
+          "sources": [
+            {
+              "title": "CJ ENM — Snowpiercer",
+              "url": "https://front-org.cjenm.com/en/featured-contents/snowpiercer/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-memory-police",
+      "name": "The Memory Police",
+      "work": "Yoko Ogawa, novel",
+      "mappings": [
+        {
+          "substrate": "social-system",
+          "mechanism": "erases",
+          "purpose": "power-order",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "Authorities enforce forgetting after objects disappear. The police are the enforcing social system, not necessarily the source of the disappearances.",
+          "sources": [
+            {
+              "title": "Penguin Random House — The Memory Police",
+              "url": "https://www.penguinrandomhouse.com/books/252774/the-memory-police-by-yoko-ogawa/9781101911815/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-city-and-the-city",
+      "name": "The City & the City",
+      "work": "China Miéville, novel",
+      "mappings": [
+        {
+          "substrate": "social-system",
+          "mechanism": "obscures",
+          "purpose": "rule-execution",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "Citizens are trained to disregard a second city sharing their physical space; the separation is enforced by rules.",
+          "sources": [
+            {
+              "title": "Kirkus — The City & the City",
+              "url": "https://www.kirkusreviews.com/book-reviews/china-mieville/the-city-the-city/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "never-let-me-go",
+      "name": "Never Let Me Go",
+      "work": "Kazuo Ishiguro, novel / 2010 adaptation",
+      "mappings": [
+        {
+          "substrate": "social-system",
+          "mechanism": "directs",
+          "purpose": "preservation",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "Society raises and conditions clones for organ donation, preserving the lives of other people at their expense.",
+          "sources": [
+            {
+              "title": "BFI — Never Let Me Go programme notes",
+              "url": "https://bfidatadigipres.github.io/member%20exclusives/2023/03/31/never-let-me-go/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dark-city-strangers",
+      "name": "The Strangers",
+      "work": "Dark City (1998)",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "transforms",
+          "purpose": "entertainment-test",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "The Strangers alter reality and memories to investigate human individuality; testing is a documented apparent function.",
+          "sources": [
+            {
+              "title": "Berlinale — Dark City",
+              "url": "https://www.berlinale.de/en/2017/programme/201702288.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "it-follows",
+      "name": "It Follows",
+      "work": "2014 film",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "transmits",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "The supernatural pursuit is transferable between people; the curse, rather than a known entity motive, is the transmission mechanism.",
+          "sources": [
+            {
+              "title": "American Film Festival — It Follows",
+              "url": "https://www.americanfilmfestival.pl/opis.do?id=7640&idCyklu=528&ind=typ&lang=en"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "death-note",
+      "name": "Death Note — notebook",
+      "work": "Tsugumi Ohba and Takeshi Obata, manga",
+      "mappings": [
+        {
+          "substrate": "artifact",
+          "mechanism": "enforces",
+          "purpose": "rule-execution",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "The notebook applies supernatural consequences according to explicit conditions; its rule function is distinct from the user’s ambitions.",
+          "sources": [
+            {
+              "title": "VIZ — Death Note",
+              "url": "https://www.viz.com/death-note"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dead-space-marker",
+      "name": "Marker",
+      "work": "Dead Space",
+      "mappings": [
+        {
+          "substrate": "artifact",
+          "mechanism": "transmits",
+          "purpose": "propagation",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "A signal influences nearby minds, transforms tissue and facilitates the Necromorph cycle; propagation is the apparent function.",
+          "sources": [
+            {
+              "title": "GamesRadar+ — What is the Marker in Dead Space?",
+              "url": "https://www.gamesradar.com/dead-space-marker/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oculus-lasser-glass",
+      "name": "Lasser Glass",
+      "work": "Oculus (2013 film)",
+      "mappings": [
+        {
+          "substrate": "artifact",
+          "mechanism": "obscures",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "The supernatural mirror distorts perception; ultimate motivation is not established by the documented effects.",
+          "sources": [
+            {
+              "title": "RogerEbert.com — Oculus review",
+              "url": "https://www.rogerebert.com/reviews/oculus-2014"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scp-914",
+      "name": "SCP-914 — The Clockworks",
+      "work": "SCP Foundation",
+      "mappings": [
+        {
+          "substrate": "artifact",
+          "mechanism": "transforms",
+          "purpose": "rule-execution",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "The device changes input objects according to a selected refinement setting. Rule execution is its apparent function, not an asserted motive.",
+          "sources": [
+            {
+              "title": "SCP Wiki — SCP-914",
+              "url": "https://scp-wiki.wikidot.com/scp-914/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scp-140",
+      "name": "SCP-140 — A Chronicle of the Daevas",
+      "work": "SCP Foundation",
+      "mappings": [
+        {
+          "substrate": "artifact",
+          "mechanism": "transforms",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "The book extends its account of a civilization and changes historical evidence accordingly. An intent to restore the Daevas is plausible but not assigned here.",
+          "sources": [
+            {
+              "title": "SCP Wiki — SCP-140",
+              "url": "https://scp-wiki.wikidot.com/scp-140"
+            },
+            {
+              "title": "SCP Wiki — Project Isorropía",
+              "url": "https://scp-wiki.wikidot.com/project-isorropia"
+            }
+          ],
+          "facets": [
+            "retrocausal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-fly-telepod",
+      "name": "The Fly — telepod accident",
+      "work": "1986 film",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "transforms",
+          "purpose": "no-intended-purpose",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "A teleportation experiment accidentally fuses a scientist and a fly. No purpose is assigned to the harmful transformation itself.",
+          "sources": [
+            {
+              "title": "20th Century Studios — The Fly",
+              "url": "https://www.20thcenturystudios.com/movies/the-fly"
+            },
+            {
+              "title": "Sitges Film Festival — The Fly",
+              "url": "https://sitgesfilmfestival.com/en/film/1986/fly"
+            }
+          ],
+          "facets": [
+            "accidental"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scp-2000",
+      "name": "SCP-2000 — Deus Ex Machina",
+      "work": "SCP Foundation",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "transforms",
+          "purpose": "preservation",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "A recovery system restores civilization using human clones and implanted memories. Transformation is a broader reading of the system’s replacement-based restoration.",
+          "sources": [
+            {
+              "title": "SCP Wiki — Incident Zero, Part 2",
+              "url": "https://scp-wiki.wikidot.com/incident-zero-part-2"
+            }
+          ],
+          "facets": [
+            "restorative"
+          ]
+        }
+      ]
     }
   ],
   "concepts": [
@@ -1227,5 +1729,45 @@
         }
       ]
     }
+  },
+  "facets": {
+    "prefix": "D",
+    "values": [
+      {
+        "id": "antimemetic",
+        "code": "D00",
+        "label": "Antimemetic",
+        "description": "Information prevents its own acquisition or retention."
+      },
+      {
+        "id": "retrocausal",
+        "code": "D01",
+        "label": "Retrocausal",
+        "description": "Present reality is altered by rewriting the past."
+      },
+      {
+        "id": "geometric",
+        "code": "D02",
+        "label": "Geometric",
+        "description": "Spatial or mathematical patterns act as hostile laws."
+      },
+      {
+        "id": "accidental",
+        "code": "D03",
+        "label": "Accidental",
+        "description": "Reality is destabilized by unintended consequences rather than a deliberate purpose."
+      },
+      {
+        "id": "restorative",
+        "code": "D04",
+        "label": "Restorative",
+        "description": "A world is preserved or restored through replacement of its inhabitants."
+      }
+    ]
+  },
+  "confidence_levels": {
+    "high": "The cited premise strongly supports the mapped substrate, mechanism and apparent function.",
+    "medium": "The cited premise supports the mechanism, but at least one axis is interpretive or ambiguous.",
+    "low": "A plausible but provisional fit; a core axis needs further justification."
   }
 }
