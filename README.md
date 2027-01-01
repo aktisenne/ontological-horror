@@ -1,4 +1,4 @@
-# Ontological Horror Atlas v0.2.1
+# Ontological Horror Atlas v0.2.2
 
 An experimental taxonomy of fictional horror in which reality itself threatens or destabilizes its inhabitants. [Explore the atlas](https://aktisenne.github.io/ontological-horror/) or open `index.html` offline.
 
@@ -9,7 +9,7 @@ An experimental taxonomy of fictional horror in which reality itself threatens o
 - **P — Why:** apparent function (not proof of conscious intention).
 - **A — Activation:** optional, example-specific profile from 0 to 4. Unknown is omitted, never assigned a default.
 
-24 categories, 8 substrates, 10 mechanisms and 9 purposes form 720 theoretical core coordinates. A category is an interpretive label, not a single exclusive definition. Each fictional example has its own stable ID and can have many mappings; each coordinate can hold many examples. The dataset includes 54 example records, 80 mappings, and 5 original concepts. Related mappings are analogies, not canonical or independently verified facts.
+24 categories, 9 substrates, 10 mechanisms and 9 purposes form 810 theoretical core coordinates. A category is an interpretive label, not a single exclusive definition. Each fictional example has its own stable ID and can have many mappings; each coordinate can hold many examples. The dataset includes 77 example records, 103 mappings, and 5 original concepts. Related mappings are analogies, not canonical or independently verified facts.
 
 ## Stable composite addressing
 
@@ -46,4 +46,10 @@ P08 / `no-intended-purpose` distinguishes an accidental outcome with no intended
 
 The optional multivalued D namespace identifies cross-cutting distinctions: D00 / antimemetic, D01 / retrocausal, D02 / geometric, D03 / accidental, D04 / restorative. D facets can be appended to mapping addresses or queried (e.g. `D:retrocausal`, `W07.D01`, `P08.D03`). Multiple D segments require all named facets on the same mapping. They do not multiply the core product; untagged means not yet classified. Confidence and facet filters operate on example mappings, independently from core coordinates.
 
-Current coverage: 21 primary, 22 sourced-only, 8 related-only, 5 original-only, 664 unmapped coordinates. The 22 new mappings have 12 high, 9 medium and 1 low confidence rating.
+v0.2.1 coverage: 21 primary, 22 sourced-only, 8 related-only, 5 original-only, 664 unmapped coordinates. The 22 new mappings have 12 high, 9 medium and 1 low confidence rating.
+
+## Research expansion (v0.2.2)
+
+Twenty-two previously proposed examples occupy distinct formerly empty coordinates. W08 / `absence-nonbeing` represents privation or nonexistence as the operative substrate, distinct from H07 (erasure as a mechanism) and P00 (unknown purpose). SCP-3930 is the first sourced W08 example. The 23 new mappings have 14 high and 9 medium confidence ratings; sources support fictional premises, while the assignments are interpretive. Appending W08 preserves all existing addresses and creates 90 new coordinates.
+
+Current coverage: 21 primary, 45 sourced-only, 8 related-only, 5 original-only, 731 unmapped (79 of 810 occupied). Try `W08.H*.P*` to explore absence-based horror and `W08.H07.P00` for the first researched example.

@@ -1,5 +1,5 @@
 {
-  "version": "0.2.1",
+  "version": "0.2.2",
   "title": "Ontological Horror Atlas",
   "dimensions": {
     "substrate": [
@@ -42,6 +42,11 @@
         "id": "artifact",
         "code": "W07",
         "label": "Artifact / gateway"
+      },
+      {
+        "id": "absence-nonbeing",
+        "code": "W08",
+        "label": "Absence / nonbeing"
       }
     ],
     "mechanism": [
@@ -1636,6 +1641,526 @@
           ],
           "facets": [
             "restorative"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scp-682",
+      "name": "SCP-682",
+      "work": "SCP Foundation",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "adapts",
+          "purpose": "defense-feeding",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "A hostile organism adapts to hazardous conditions and resists destruction.",
+          "sources": [
+            {
+              "title": "SCP-682",
+              "url": "https://scp-wiki.wikidot.com/scp-682"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scp-2006",
+      "name": "SCP-2006",
+      "work": "SCP Foundation",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "adapts",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "A shapeshifting entity adapts its frightening forms; the ultimate purpose of frightening people is unclear.",
+          "sources": [
+            {
+              "title": "SCP-2006",
+              "url": "https://scp-wiki.wikidot.com/scp-2006"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-sound-of-thunder",
+      "name": "A Sound of Thunder",
+      "work": "Ray Bradbury (1952)",
+      "mappings": [
+        {
+          "substrate": "space-time",
+          "mechanism": "transforms",
+          "purpose": "no-intended-purpose",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "An accidental disturbance in the past rewrites the present.",
+          "sources": [
+            {
+              "title": "Story overview",
+              "url": "https://www.enotes.com/topics/a-sound-of-thunder"
+            },
+            {
+              "title": "Story analysis",
+              "url": "https://www.sparknotes.com/short-stories/a-sound-of-thunder/main-ideas/"
+            }
+          ],
+          "facets": [
+            "retrocausal",
+            "accidental"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-jaunt",
+      "name": "The Jaunt",
+      "work": "Stephen King (1981)",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "confines",
+          "purpose": "no-intended-purpose",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "A teleportation technology can trap conscious travelers in a subjectively immense duration, without an intended harmful function.",
+          "sources": [
+            {
+              "title": "Publisher edition",
+              "url": "https://conversationtreepress.com/pages/jaunt-stephen-king"
+            },
+            {
+              "title": "Plot overview",
+              "url": "https://en.wikipedia.org/wiki/The_Jaunt"
+            }
+          ],
+          "facets": [
+            "accidental"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-mist",
+      "name": "The Mist",
+      "work": "Frank Darabont (2007)",
+      "mappings": [
+        {
+          "substrate": "artifact",
+          "mechanism": "transmits",
+          "purpose": "no-intended-purpose",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "An inferred experimental gateway admits extradimensional organisms; the breach is unintended, although the finished film leaves its origin uncertain.",
+          "sources": [
+            {
+              "title": "Director on the original opening",
+              "url": "https://www.syfy.com/syfy-wire/frank-darabont-the-mist-original-opening-revealed"
+            }
+          ],
+          "facets": [
+            "accidental"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kyubey",
+      "name": "Kyubey",
+      "work": "Puella Magi Madoka Magica",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "bargains",
+          "purpose": "preservation",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "An entity offers contracts that convert the cost of wishes into energy intended to preserve the universe.",
+          "sources": [
+            {
+              "title": "Aniplex film announcement",
+              "url": "https://aniplexusa.com/pdf/PRMadokaMovie3Announce.pdf"
+            },
+            {
+              "title": "Episode 9 synopsis",
+              "url": "https://wiki.puella-magi.net/Episode_9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-mother",
+      "name": "Other Mother",
+      "work": "Coraline",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "bargains",
+          "purpose": "defense-feeding",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "A predatory entity offers an attractive alternate life conditional on surrendering bodily autonomy.",
+          "sources": [
+            {
+              "title": "AFI film catalog",
+              "url": "https://catalog.afi.com/Catalog/moviedetails/55792"
+            },
+            {
+              "title": "Coraline overview",
+              "url": "https://www.audible.com/blog/summary-coraline-by-neil-gaiman"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dorian-gray-portrait",
+      "name": "Dorian Gray’s portrait",
+      "work": "The Picture of Dorian Gray",
+      "mappings": [
+        {
+          "substrate": "artifact",
+          "mechanism": "transforms",
+          "purpose": "preservation",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "The portrait bears the transformations that would ordinarily age or mark Dorian, preserving his outward youth.",
+          "sources": [
+            {
+              "title": "Literature study guide",
+              "url": "https://www.education.gov.za/Portals/0/Documents/Manuals/MTG%20Literature/english-hl-novel-the-picture-of-dorian-gray-978_1_4315_3371_8.pdf?ver=2023-11-20-095609-970#page=35"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-substance",
+      "name": "The Substance",
+      "work": "Coralie Fargeat (2024)",
+      "mappings": [
+        {
+          "substrate": "mind-body",
+          "mechanism": "bargains",
+          "purpose": "preservation",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "The body is the site of a conditional exchange of time between versions of the self, intended to preserve youth and relevance.",
+          "sources": [
+            {
+              "title": "European Film Awards",
+              "url": "https://www.europeanfilmawards.eu/efa-movie/the-substance/"
+            },
+            {
+              "title": "Distributor announcement",
+              "url": "https://www.cineart.nl/nieuws/mubi-en-cineart-kondigen-de-nederlandse-bioscooprelease-aan-van-the-substance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faro-plague",
+      "name": "Faro Plague",
+      "work": "Horizon Zero Dawn",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "assimilates",
+          "purpose": "defense-feeding",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "Self-replicating machines consume biomass as fuel; assimilation is ecological and material rather than identity-based.",
+          "sources": [
+            {
+              "title": "PlayStation story overview",
+              "url": "https://www.playstation.com/en-us/editorial/horizon-zero-dawn-the-story-so-far/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uss-callister",
+      "name": "USS Callister",
+      "work": "Black Mirror",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "confines",
+          "purpose": "power-order",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "Digital copies are confined inside a simulated universe to enforce the creator’s power.",
+          "sources": [
+            {
+              "title": "Netflix Tudum",
+              "url": "https://www.netflix.com/tudum/articles/black-mirror-uss-callister?inapp=true%2F"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "white-christmas",
+      "name": "White Christmas",
+      "work": "Black Mirror",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "confines",
+          "purpose": "rule-execution",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "Digital copies are confined in artificial environments under imposed rules; punishment and coercion complicate a rule-execution reading.",
+          "sources": [
+            {
+              "title": "Reactor: digital copies and rights",
+              "url": "https://reactormag.com/black-mirror-shared-universe-cookies-human-rights-copies/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "white-bear",
+      "name": "White Bear",
+      "work": "Black Mirror",
+      "mappings": [
+        {
+          "substrate": "social-system",
+          "mechanism": "confines",
+          "purpose": "entertainment-test",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "A social institution confines a subject in a recurring punishment spectacle for spectators.",
+          "sources": [
+            {
+              "title": "Episode analysis",
+              "url": "https://www.denofgeek.com/tv/black-mirror-series-2-episode-2-white-bear-spoiler-filled-review/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-implant",
+      "name": "MASS",
+      "work": "Black Mirror: Men Against Fire",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "obscures",
+          "purpose": "power-order",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "An implant obscures perceived reality to sustain an institution’s ideological control.",
+          "sources": [
+            {
+              "title": "Vanity Fair episode analysis",
+              "url": "https://www.vanityfair.com/hollywood/2016/10/black-mirror-season-3-review-men-against-fire-annabel-jones-michael-kelly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adjustment-bureau",
+      "name": "The Adjustment Bureau",
+      "work": "The Adjustment Bureau (2011)",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "enforces",
+          "purpose": "rule-execution",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "Agents enforce a pre-existing plan governing human events and choices.",
+          "sources": [
+            {
+              "title": "Universal film page",
+              "url": "https://www.universalpicturesathome.com/movies/the-adjustment-bureau"
+            },
+            {
+              "title": "AFI film page",
+              "url": "https://watch.afi.com/movie/the-adjustment-bureau"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "library-of-babel",
+      "name": "The Library of Babel",
+      "work": "Jorge Luis Borges (1941)",
+      "mappings": [
+        {
+          "substrate": "information",
+          "mechanism": "obscures",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "An informational totality obscures meaningful knowledge amid combinatorial noise; no hostile intent is established.",
+          "sources": [
+            {
+              "title": "Research overview",
+              "url": "https://www.ebsco.com/research-starters/literature-and-writing/library-babel-jorge-luis-borges/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-silence",
+      "name": "The Silence",
+      "work": "Doctor Who",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "erases",
+          "purpose": "power-order",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "Entities erase recollection of their presence when unobserved, enabling hidden influence.",
+          "sources": [
+            {
+              "title": "Doctor Who character page",
+              "url": "https://www.doctorwho.tv/characters/the-silence"
+            }
+          ],
+          "facets": [
+            "antimemetic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solaris",
+      "name": "Solaris ocean",
+      "work": "Solaris",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "transforms",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "An enigmatic intelligence manifests material versions of remembered people; its motive remains opaque.",
+          "sources": [
+            {
+              "title": "BFI: Solaris and Stalker",
+              "url": "https://www.bfi.org.uk/features/andrei-tarkovsky-solaris-stalker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scp-106",
+      "name": "SCP-106",
+      "work": "SCP Foundation",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "confines",
+          "purpose": "entertainment-test",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "An anomalous entity captures prey within a pocket dimension; apparent play with prey supports, but does not prove, entertainment as a function.",
+          "sources": [
+            {
+              "title": "SCP-106",
+              "url": "https://scp-wiki.wikidot.com/scp-106"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scp-096",
+      "name": "SCP-096",
+      "work": "SCP Foundation",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "enforces",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "An entity compels a consequence whenever its face is viewed; the underlying purpose is unknown.",
+          "sources": [
+            {
+              "title": "SCP-096",
+              "url": "https://scp-wiki.wikidot.com/scp-096"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scp-426",
+      "name": "SCP-426",
+      "work": "SCP Foundation",
+      "mappings": [
+        {
+          "substrate": "artifact",
+          "mechanism": "assimilates",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "An object compels people to identify with it; assimilation here means identity rather than literal physical incorporation.",
+          "sources": [
+            {
+              "title": "SCP-426",
+              "url": "https://scp-wiki.wikidot.com/scp-426"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jumanji",
+      "name": "Jumanji",
+      "work": "Jumanji (1995)",
+      "mappings": [
+        {
+          "substrate": "artifact",
+          "mechanism": "confines",
+          "purpose": "rule-execution",
+          "kind": "researched",
+          "confidence": "high",
+          "rationale": "A game object traps a participant and enforces the conditions of play until completion.",
+          "sources": [
+            {
+              "title": "Sony Pictures film page",
+              "url": "https://www.sonypictures.com/movies/jumanji"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scp-3930",
+      "name": "SCP-3930",
+      "work": "SCP Foundation",
+      "mappings": [
+        {
+          "substrate": "absence-nonbeing",
+          "mechanism": "erases",
+          "purpose": "unknown",
+          "kind": "researched",
+          "confidence": "medium",
+          "rationale": "A purported region of nonexistence makes absence the operative substrate; crossing its apparent boundary ceases existence, with no established purpose. W08 models the absence without asserting that nonbeing is a physical object.",
+          "sources": [
+            {
+              "title": "SCP-3930",
+              "url": "https://scp-wiki.wikidot.com/scp-3930"
+            }
           ]
         }
       ]
