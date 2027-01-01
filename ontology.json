@@ -1,5 +1,5 @@
 {
-  "version": "0.2.3",
+  "version": "0.3.0",
   "title": "Ontological Horror Atlas",
   "dimensions": {
     "substrate": [
@@ -6070,5 +6070,4360 @@
       "baseline_occupied": false,
       "alternate_coordinates": []
     }
-  ]
+  ],
+  "creative": {
+    "schema_version": "0.3.0",
+    "axis_order": [
+      "K",
+      "W",
+      "V",
+      "H",
+      "P",
+      "E",
+      "I",
+      "L"
+    ],
+    "dimensions": {
+      "K": [
+        {
+          "id": "agent",
+          "code": "K00",
+          "label": "Agent",
+          "description": "An individual acting entity, including AI and nonhuman organisms.",
+          "creative": true
+        },
+        {
+          "id": "collective",
+          "code": "K01",
+          "label": "Collective",
+          "description": "Multiple actors functioning together as a distributed or coordinated actor.",
+          "creative": true
+        },
+        {
+          "id": "system",
+          "code": "K02",
+          "label": "System",
+          "description": "An organized non-agent mechanism, technology or network.",
+          "creative": true
+        },
+        {
+          "id": "institution",
+          "code": "K03",
+          "label": "Institution",
+          "description": "An organized social rule system or organization.",
+          "creative": true
+        },
+        {
+          "id": "place",
+          "code": "K04",
+          "label": "Place",
+          "description": "A location or environment that directly implements the phenomenon.",
+          "creative": true
+        },
+        {
+          "id": "law",
+          "code": "K05",
+          "label": "Law",
+          "description": "A rule or constraint operating on events.",
+          "creative": true
+        },
+        {
+          "id": "process",
+          "code": "K06",
+          "label": "Process",
+          "description": "An unfolding event or dynamic phenomenon, such as a curse, infection or accident.",
+          "creative": true
+        },
+        {
+          "id": "pattern",
+          "code": "K07",
+          "label": "Pattern",
+          "description": "An informational, linguistic, mathematical or narrative pattern as the operative source.",
+          "creative": true
+        },
+        {
+          "id": "artifact",
+          "code": "K08",
+          "label": "Artifact",
+          "description": "A bounded object or device acting as source or carrier.",
+          "creative": true
+        },
+        {
+          "id": "absence",
+          "code": "K09",
+          "label": "Absence",
+          "description": "A privation or nonbeing condition; not a claim that absence is an object.",
+          "creative": true
+        },
+        {
+          "id": "unknown",
+          "code": "K10",
+          "label": "Unknown",
+          "description": "Source kind is unresolved; not a substantive kind.",
+          "creative": false
+        }
+      ],
+      "V": [
+        {
+          "id": "agency",
+          "code": "V00",
+          "label": "Agency",
+          "description": "Ability to act, decide or control one’s own situation.",
+          "creative": true
+        },
+        {
+          "id": "identity",
+          "code": "V01",
+          "label": "Identity",
+          "description": "Continuity, individuality or recognition of self.",
+          "creative": true
+        },
+        {
+          "id": "body",
+          "code": "V02",
+          "label": "Body",
+          "description": "Bodily or material form and integrity.",
+          "creative": true
+        },
+        {
+          "id": "knowledge",
+          "code": "V03",
+          "label": "Knowledge",
+          "description": "Reliable access to, retention of or interpretation of facts.",
+          "creative": true
+        },
+        {
+          "id": "space",
+          "code": "V04",
+          "label": "Space",
+          "description": "Stable geometry, spatial relations or ability to navigate.",
+          "creative": true
+        },
+        {
+          "id": "reality",
+          "code": "V05",
+          "label": "Reality",
+          "description": "Boundary or consistency between worlds, frames or simulations.",
+          "creative": true
+        },
+        {
+          "id": "time",
+          "code": "V06",
+          "label": "Time",
+          "description": "Temporal continuity, duration or order of history.",
+          "creative": true
+        },
+        {
+          "id": "causality",
+          "code": "V07",
+          "label": "Causality",
+          "description": "Expected connection between causes and consequences.",
+          "creative": true
+        },
+        {
+          "id": "existence",
+          "code": "V08",
+          "label": "Existence",
+          "description": "Continued being or literal presence; ordinary destruction is a weaker fit.",
+          "creative": true
+        },
+        {
+          "id": "social-status",
+          "code": "V09",
+          "label": "Social status",
+          "description": "Social recognition, standing or institutional personhood.",
+          "creative": true
+        },
+        {
+          "id": "meaning",
+          "code": "V10",
+          "label": "Meaning",
+          "description": "Stable semantics or interpretation of signs.",
+          "creative": true
+        }
+      ],
+      "E": [
+        {
+          "id": "observable",
+          "code": "E00",
+          "label": "Observable",
+          "description": "Directly perceptible effects.",
+          "creative": true
+        },
+        {
+          "id": "concealed",
+          "code": "E01",
+          "label": "Concealed",
+          "description": "Relevant facts are hidden.",
+          "creative": true
+        },
+        {
+          "id": "misleading",
+          "code": "E02",
+          "label": "Misleading",
+          "description": "Perception or evidence produces false beliefs.",
+          "creative": true
+        },
+        {
+          "id": "antimemetic",
+          "code": "E03",
+          "label": "Antimemetic",
+          "description": "Information cannot be retained.",
+          "creative": true
+        },
+        {
+          "id": "incomprehensible",
+          "code": "E04",
+          "label": "Incomprehensible",
+          "description": "Understanding exceeds the subject’s capacities.",
+          "creative": true
+        },
+        {
+          "id": "performative",
+          "code": "E05",
+          "label": "Performative",
+          "description": "Knowing or perceiving changes what occurs.",
+          "creative": true
+        },
+        {
+          "id": "recursive",
+          "code": "E06",
+          "label": "Recursive",
+          "description": "Knowing changes the conditions of knowing.",
+          "creative": true
+        }
+      ],
+      "I": [
+        {
+          "id": "intentional",
+          "code": "I00",
+          "label": "Intentional",
+          "description": "A responsible source deliberately acts.",
+          "creative": true
+        },
+        {
+          "id": "emergent",
+          "code": "I01",
+          "label": "Emergent",
+          "description": "Behavior arises from distributed or emergent activity.",
+          "creative": true
+        },
+        {
+          "id": "accidental",
+          "code": "I02",
+          "label": "Accidental",
+          "description": "Harm is an unintended outcome.",
+          "creative": true
+        },
+        {
+          "id": "impersonal",
+          "code": "I03",
+          "label": "Impersonal",
+          "description": "An impersonal rule or process operates without a personal motive.",
+          "creative": true
+        },
+        {
+          "id": "unknown",
+          "code": "I04",
+          "label": "Unknown",
+          "description": "Intentionality is unresolved.",
+          "creative": false
+        }
+      ],
+      "L": [
+        {
+          "id": "in-world",
+          "code": "L00",
+          "label": "In world",
+          "description": "Operates within the affected world.",
+          "creative": true
+        },
+        {
+          "id": "adjacent",
+          "code": "L01",
+          "label": "Adjacent",
+          "description": "Crosses or involves a neighboring world.",
+          "creative": true
+        },
+        {
+          "id": "simulated",
+          "code": "L02",
+          "label": "Simulated",
+          "description": "Acts within or through a computed world.",
+          "creative": true
+        },
+        {
+          "id": "nested",
+          "code": "L03",
+          "label": "Nested",
+          "description": "Acts across embedded experiential worlds.",
+          "creative": true
+        },
+        {
+          "id": "meta-narrative",
+          "code": "L04",
+          "label": "Meta narrative",
+          "description": "Acts across narrative levels.",
+          "creative": true
+        },
+        {
+          "id": "unknown",
+          "code": "L05",
+          "label": "Unknown",
+          "description": "World relationship is unresolved.",
+          "creative": false
+        }
+      ]
+    },
+    "tag_registry": {
+      "prefix": "D",
+      "values": [
+        {
+          "id": "antimemetic",
+          "code": "D00",
+          "label": "Antimemetic",
+          "description": "Information prevents its own acquisition or retention.",
+          "family": "distinction"
+        },
+        {
+          "id": "retrocausal",
+          "code": "D01",
+          "label": "Retrocausal",
+          "description": "Present reality is altered by rewriting the past.",
+          "family": "distinction"
+        },
+        {
+          "id": "geometric",
+          "code": "D02",
+          "label": "Geometric",
+          "description": "Spatial or mathematical patterns act as hostile laws.",
+          "family": "distinction"
+        },
+        {
+          "id": "accidental",
+          "code": "D03",
+          "label": "Accidental",
+          "description": "Reality is destabilized by unintended consequences rather than a deliberate purpose.",
+          "family": "distinction"
+        },
+        {
+          "id": "restorative",
+          "code": "D04",
+          "label": "Restorative",
+          "description": "A world is preserved or restored through replacement of its inhabitants.",
+          "family": "distinction"
+        },
+        {
+          "id": "nested",
+          "code": "D05",
+          "label": "Nested",
+          "family": "structural",
+          "description": "Interpretive structural tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "recursive",
+          "code": "D06",
+          "label": "Recursive",
+          "family": "structural",
+          "description": "Interpretive structural tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "fractal",
+          "code": "D07",
+          "label": "Fractal",
+          "family": "structural",
+          "description": "Interpretive structural tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "distributed",
+          "code": "D08",
+          "label": "Distributed",
+          "family": "structural",
+          "description": "Interpretive structural tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "infinite",
+          "code": "D09",
+          "label": "Infinite",
+          "family": "structural",
+          "description": "Interpretive structural tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "non-euclidean",
+          "code": "D10",
+          "label": "Non euclidean",
+          "family": "structural",
+          "description": "Interpretive structural tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "deterministic",
+          "code": "D11",
+          "label": "Deterministic",
+          "family": "causal",
+          "description": "Interpretive causal tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "conditional",
+          "code": "D12",
+          "label": "Conditional",
+          "family": "causal",
+          "description": "Interpretive causal tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "stochastic",
+          "code": "D13",
+          "label": "Stochastic",
+          "family": "causal",
+          "description": "Interpretive causal tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "automatic",
+          "code": "D14",
+          "label": "Automatic",
+          "family": "causal",
+          "description": "Interpretive causal tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "unknowable",
+          "code": "D15",
+          "label": "Unknowable",
+          "family": "epistemic",
+          "description": "Interpretive epistemic tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "paradoxical",
+          "code": "D16",
+          "label": "Paradoxical",
+          "family": "epistemic",
+          "description": "Interpretive epistemic tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "self-referential",
+          "code": "D17",
+          "label": "Self referential",
+          "family": "epistemic",
+          "description": "Interpretive epistemic tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "opaque",
+          "code": "D18",
+          "label": "Opaque",
+          "family": "epistemic",
+          "description": "Interpretive epistemic tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "adaptive",
+          "code": "D19",
+          "label": "Adaptive",
+          "family": "behavioral",
+          "description": "Interpretive behavioral tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "predictive",
+          "code": "D20",
+          "label": "Predictive",
+          "family": "behavioral",
+          "description": "Interpretive behavioral tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "parasitic",
+          "code": "D21",
+          "label": "Parasitic",
+          "family": "behavioral",
+          "description": "Interpretive behavioral tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "self-replicating",
+          "code": "D22",
+          "label": "Self replicating",
+          "family": "behavioral",
+          "description": "Interpretive behavioral tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "mimetic",
+          "code": "D23",
+          "label": "Mimetic",
+          "family": "behavioral",
+          "description": "Interpretive behavioral tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "feedback-driven",
+          "code": "D24",
+          "label": "Feedback driven",
+          "family": "behavioral",
+          "description": "Interpretive behavioral tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "liminal",
+          "code": "D25",
+          "label": "Liminal",
+          "family": "aesthetic",
+          "description": "Interpretive aesthetic tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "surreal",
+          "code": "D26",
+          "label": "Surreal",
+          "family": "aesthetic",
+          "description": "Interpretive aesthetic tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "cosmic",
+          "code": "D27",
+          "label": "Cosmic",
+          "family": "aesthetic",
+          "description": "Interpretive aesthetic tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "uncanny",
+          "code": "D28",
+          "label": "Uncanny",
+          "family": "aesthetic",
+          "description": "Interpretive aesthetic tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "bureaucratic",
+          "code": "D29",
+          "label": "Bureaucratic",
+          "family": "aesthetic",
+          "description": "Interpretive aesthetic tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "nihilistic",
+          "code": "D30",
+          "label": "Nihilistic",
+          "family": "existential",
+          "description": "Interpretive existential tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "fatalistic",
+          "code": "D31",
+          "label": "Fatalistic",
+          "family": "existential",
+          "description": "Interpretive existential tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "absurdist",
+          "code": "D32",
+          "label": "Absurdist",
+          "family": "existential",
+          "description": "Interpretive existential tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "posthuman",
+          "code": "D33",
+          "label": "Posthuman",
+          "family": "existential",
+          "description": "Interpretive existential tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "indifferent",
+          "code": "D34",
+          "label": "Indifferent",
+          "family": "intentional",
+          "description": "Interpretive intentional tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "deceptive",
+          "code": "D35",
+          "label": "Deceptive",
+          "family": "intentional",
+          "description": "Interpretive intentional tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "isolation",
+          "code": "D36",
+          "label": "Isolation",
+          "family": "experiential",
+          "description": "Interpretive experiential tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "helplessness",
+          "code": "D37",
+          "label": "Helplessness",
+          "family": "experiential",
+          "description": "Interpretive experiential tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "disorientation",
+          "code": "D38",
+          "label": "Disorientation",
+          "family": "experiential",
+          "description": "Interpretive experiential tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "identity-loss",
+          "code": "D39",
+          "label": "Identity loss",
+          "family": "experiential",
+          "description": "Interpretive experiential tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "coercive",
+          "code": "D40",
+          "label": "Coercive",
+          "family": "experiential",
+          "description": "Interpretive experiential tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "ritualistic",
+          "code": "D41",
+          "label": "Ritualistic",
+          "family": "experiential",
+          "description": "Interpretive experiential tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "sacrificial",
+          "code": "D42",
+          "label": "Sacrificial",
+          "family": "experiential",
+          "description": "Interpretive experiential tag; not an independent Cartesian axis."
+        },
+        {
+          "id": "transcendent",
+          "code": "D43",
+          "label": "Transcendent",
+          "family": "experiential",
+          "description": "Interpretive experiential tag; not an independent Cartesian axis."
+        }
+      ]
+    },
+    "records": [
+      {
+        "id": "backrooms:0",
+        "example_id": "backrooms",
+        "legacy_index": 0,
+        "legacy_coordinate": "W00.H00.P00",
+        "name": "Backrooms",
+        "type": "primary",
+        "axes": {
+          "K": "place",
+          "W": "space-time",
+          "V": "space",
+          "H": "confines",
+          "P": "unknown",
+          "E": "observable",
+          "L": "adjacent"
+        },
+        "relation": {
+          "source": "Anomalous rooms",
+          "operation": "confines",
+          "affected_subject": "Travelers",
+          "threatened_principle": "space",
+          "consequence": "Normal navigation and exit fail"
+        },
+        "tags": [
+          "isolation",
+          "liminal",
+          "non-euclidean"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Abnormal space traps its inhabitants."
+      },
+      {
+        "id": "wonder-of-u:0",
+        "example_id": "wonder-of-u",
+        "legacy_index": 0,
+        "legacy_coordinate": "W01.H01.P03",
+        "name": "Wonder of U",
+        "type": "primary",
+        "axes": {
+          "K": "law",
+          "W": "natural-law",
+          "V": "causality",
+          "H": "enforces",
+          "P": "defense-feeding",
+          "E": "performative",
+          "L": "in-world"
+        },
+        "relation": {
+          "source": "Calamity rule",
+          "operation": "enforces",
+          "affected_subject": "Pursuers",
+          "threatened_principle": "causality",
+          "consequence": "Pursuit produces disproportionate calamity"
+        },
+        "tags": [
+          "automatic",
+          "conditional",
+          "deterministic",
+          "fatalistic"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Calamity punishes pursuit as an automatic defense."
+      },
+      {
+        "id": "the-endless:0",
+        "example_id": "the-endless",
+        "legacy_index": 0,
+        "legacy_coordinate": "W00.H00.P00",
+        "name": "The Endless",
+        "type": "primary",
+        "axes": {
+          "K": "law",
+          "W": "space-time",
+          "V": "time",
+          "H": "confines",
+          "P": "unknown",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Repeating time cycle",
+          "operation": "confines",
+          "affected_subject": "Inhabitants",
+          "threatened_principle": "time",
+          "consequence": "Temporal escape fails"
+        },
+        "tags": [
+          "isolation",
+          "recursive"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Temporal repetition confines its inhabitants."
+      },
+      {
+        "id": "echo:0",
+        "example_id": "echo",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H02.P00",
+        "name": "ECHO",
+        "type": "primary",
+        "axes": {
+          "K": "system",
+          "W": "artificial-system",
+          "V": "agency",
+          "H": "adapts",
+          "P": "unknown",
+          "E": "recursive",
+          "L": "in-world"
+        },
+        "relation": {
+          "source": "Palace learning system",
+          "operation": "adapts",
+          "affected_subject": "Visitor",
+          "threatened_principle": "agency",
+          "consequence": "Actions become adversarial training data"
+        },
+        "tags": [
+          "adaptive",
+          "feedback-driven",
+          "mimetic"
+        ],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "A palace learns and reproduces the player’s behavior; the ultimate motive is distinct from its learning mechanism."
+      },
+      {
+        "id": "the-stanley-parable:0",
+        "example_id": "the-stanley-parable",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H03.P04",
+        "name": "The Stanley Parable",
+        "type": "primary",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "directs",
+          "P": "power-order",
+          "E": "recursive",
+          "I": "intentional",
+          "L": "meta-narrative"
+        },
+        "relation": {
+          "source": "Narrator",
+          "operation": "directs",
+          "affected_subject": "Stanley",
+          "threatened_principle": "agency",
+          "consequence": "Choices are subordinated to narrative authority"
+        },
+        "tags": [
+          "absurdist",
+          "self-referential"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "The Narrator attempts to maintain narrative authority."
+      },
+      {
+        "id": "caine:0",
+        "example_id": "caine",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H03.P06",
+        "name": "Caine",
+        "type": "primary",
+        "axes": {
+          "K": "agent",
+          "W": "artificial-system",
+          "V": "reality",
+          "H": "directs",
+          "P": "entertainment-test",
+          "E": "observable",
+          "I": "intentional",
+          "L": "simulated"
+        },
+        "relation": {
+          "source": "AI host",
+          "operation": "directs",
+          "affected_subject": "Digital inhabitants",
+          "threatened_principle": "reality",
+          "consequence": "Their experienced world is authored and managed"
+        },
+        "tags": [
+          "helplessness",
+          "surreal"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A simulation host creates adventures and directs their conditions."
+      },
+      {
+        "id": "soma:0",
+        "example_id": "soma",
+        "legacy_index": 0,
+        "legacy_coordinate": "W03.H04.P05",
+        "name": "SOMA",
+        "type": "primary",
+        "axes": {
+          "K": "system",
+          "W": "mind-body",
+          "V": "identity",
+          "H": "transforms",
+          "P": "preservation",
+          "E": "observable",
+          "L": "simulated"
+        },
+        "relation": {
+          "source": "Consciousness copying technology",
+          "operation": "transforms",
+          "affected_subject": "Human minds",
+          "threatened_principle": "identity",
+          "consequence": "Personal continuity becomes uncertain"
+        },
+        "tags": [
+          "identity-loss",
+          "posthuman"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "The continuity and preservation of consciousness become uncertain."
+      },
+      {
+        "id": "the-ring:0",
+        "example_id": "the-ring",
+        "legacy_index": 0,
+        "legacy_coordinate": "W02.H05.P02",
+        "name": "The Ring",
+        "type": "primary",
+        "axes": {
+          "K": "pattern",
+          "W": "information",
+          "V": "existence",
+          "H": "transmits",
+          "P": "propagation",
+          "E": "concealed"
+        },
+        "relation": {
+          "source": "Cursed recording",
+          "operation": "transmits",
+          "affected_subject": "Viewers",
+          "threatened_principle": "existence",
+          "consequence": "Exposure spreads a lethal supernatural curse"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A supernatural curse propagates through information."
+      },
+      {
+        "id": "the-truman-show:0",
+        "example_id": "the-truman-show",
+        "legacy_index": 0,
+        "legacy_coordinate": "W05.H06.P06",
+        "name": "The Truman Show",
+        "type": "primary",
+        "axes": {
+          "K": "institution",
+          "W": "social-system",
+          "V": "knowledge",
+          "H": "obscures",
+          "P": "entertainment-test",
+          "E": "misleading",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Production organization",
+          "operation": "obscures",
+          "affected_subject": "Truman",
+          "threatened_principle": "knowledge",
+          "consequence": "Manufactured evidence conceals his world"
+        },
+        "tags": [
+          "deceptive"
+        ],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "A constructed worldview is maintained as entertainment."
+      },
+      {
+        "id": "inception:0",
+        "example_id": "inception",
+        "legacy_index": 0,
+        "legacy_coordinate": "W03.H00.P04",
+        "name": "Inception",
+        "type": "primary",
+        "axes": {
+          "K": "place",
+          "W": "mind-body",
+          "V": "reality",
+          "H": "confines",
+          "P": "power-order",
+          "E": "misleading",
+          "L": "nested"
+        },
+        "relation": {
+          "source": "Nested dream environments",
+          "operation": "confines",
+          "affected_subject": "Dreamers",
+          "threatened_principle": "reality",
+          "consequence": "Dream and waking reality become difficult to distinguish"
+        },
+        "tags": [
+          "disorientation",
+          "nested"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Nested realities make orientation and control uncertain."
+      },
+      {
+        "id": "annihilation:0",
+        "example_id": "annihilation",
+        "legacy_index": 0,
+        "legacy_coordinate": "W03.H04.P00",
+        "name": "Annihilation",
+        "type": "primary",
+        "axes": {
+          "K": "process",
+          "W": "mind-body",
+          "V": "body",
+          "H": "transforms",
+          "P": "unknown",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Shimmer",
+          "operation": "transforms",
+          "affected_subject": "Organisms",
+          "threatened_principle": "body",
+          "consequence": "Biological boundaries are recombined"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Boundaries between organisms and environment are recombined."
+      },
+      {
+        "id": "lovecraftian-entities:0",
+        "example_id": "lovecraftian-entities",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H06.P00",
+        "name": "Lovecraftian entities",
+        "type": "primary",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "knowledge",
+          "H": "obscures",
+          "P": "unknown",
+          "E": "incomprehensible"
+        },
+        "relation": {
+          "source": "Higher-order beings",
+          "operation": "obscures",
+          "affected_subject": "Human observers",
+          "threatened_principle": "knowledge",
+          "consequence": "Ordinary understanding fails"
+        },
+        "tags": [
+          "cosmic",
+          "unknowable"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Higher-order existence exceeds human understanding."
+      },
+      {
+        "id": "doctor-doom:0",
+        "example_id": "doctor-doom",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H03.P04",
+        "name": "Doctor Doom",
+        "type": "primary",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "directs",
+          "P": "power-order",
+          "E": "observable",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Doom",
+          "operation": "directs",
+          "affected_subject": "Subjects",
+          "threatened_principle": "agency",
+          "consequence": "Individual authority is overridden"
+        },
+        "tags": [],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "A dominant intelligence imposes its authority."
+      },
+      {
+        "id": "the-borg:0",
+        "example_id": "the-borg",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H08.P02",
+        "name": "The Borg",
+        "type": "primary",
+        "axes": {
+          "K": "collective",
+          "W": "artificial-system",
+          "V": "identity",
+          "H": "assimilates",
+          "P": "propagation",
+          "E": "observable",
+          "I": "intentional",
+          "L": "in-world"
+        },
+        "relation": {
+          "source": "Borg collective",
+          "operation": "assimilates",
+          "affected_subject": "Individuals",
+          "threatened_principle": "identity",
+          "consequence": "Individuals become collective components"
+        },
+        "tags": [
+          "distributed",
+          "identity-loss",
+          "posthuman",
+          "self-replicating"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A collective absorbs individuals in pursuit of expansion and perfection."
+      },
+      {
+        "id": "cube-1997:0",
+        "example_id": "cube-1997",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H01.P01",
+        "name": "Cube (1997)",
+        "type": "primary",
+        "axes": {
+          "K": "system",
+          "W": "artificial-system",
+          "V": "agency",
+          "H": "enforces",
+          "P": "rule-execution",
+          "E": "observable",
+          "L": "in-world"
+        },
+        "relation": {
+          "source": "Trap system",
+          "operation": "enforces",
+          "affected_subject": "Captives",
+          "threatened_principle": "agency",
+          "consequence": "Movement is governed by lethal procedures"
+        },
+        "tags": [
+          "conditional",
+          "helplessness"
+        ],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "A formal system executes its rules regardless of human suffering; ultimate purpose is not established by that function."
+      },
+      {
+        "id": "brazil:0",
+        "example_id": "brazil",
+        "legacy_index": 0,
+        "legacy_coordinate": "W05.H01.P04",
+        "name": "Brazil",
+        "type": "primary",
+        "axes": {
+          "K": "institution",
+          "W": "social-system",
+          "V": "agency",
+          "H": "enforces",
+          "P": "power-order",
+          "E": "observable",
+          "I": "intentional",
+          "L": "in-world"
+        },
+        "relation": {
+          "source": "Bureaucracy",
+          "operation": "enforces",
+          "affected_subject": "Citizens",
+          "threatened_principle": "agency",
+          "consequence": "Administrative rules override individual freedom"
+        },
+        "tags": [
+          "absurdist",
+          "bureaucratic"
+        ],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "Distributed administration maintains institutional order."
+      },
+      {
+        "id": "pontypool:0",
+        "example_id": "pontypool",
+        "legacy_index": 0,
+        "legacy_coordinate": "W02.H05.P02",
+        "name": "Pontypool",
+        "type": "primary",
+        "axes": {
+          "K": "pattern",
+          "W": "information",
+          "V": "meaning",
+          "H": "transmits",
+          "P": "propagation",
+          "E": "performative",
+          "L": "in-world"
+        },
+        "relation": {
+          "source": "Infectious language",
+          "operation": "transmits",
+          "affected_subject": "Listeners",
+          "threatened_principle": "meaning",
+          "consequence": "Meaning carries infection"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Danger propagates through language and meaning."
+      },
+      {
+        "id": "weeping-angels:0",
+        "example_id": "weeping-angels",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H01.P03",
+        "name": "Weeping Angels",
+        "type": "primary",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "space",
+          "H": "enforces",
+          "P": "defense-feeding",
+          "E": "performative"
+        },
+        "relation": {
+          "source": "Angels",
+          "operation": "enforces",
+          "affected_subject": "Observers",
+          "threatened_principle": "space",
+          "consequence": "Movement depends on observation"
+        },
+        "tags": [
+          "conditional"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Predation is constrained by observation-dependent rules."
+      },
+      {
+        "id": "the-nothing:0",
+        "example_id": "the-nothing",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H07.P00",
+        "name": "The Nothing",
+        "type": "primary",
+        "axes": {
+          "K": "absence",
+          "W": "entity-force",
+          "V": "existence",
+          "H": "erases",
+          "P": "unknown",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Encroaching Nothing",
+          "operation": "erases",
+          "affected_subject": "Fantastica",
+          "threatened_principle": "existence",
+          "consequence": "Places and inhabitants cease to be"
+        },
+        "tags": [
+          "nihilistic"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Existence is removed rather than conventionally destroyed."
+      },
+      {
+        "id": "nosedive:0",
+        "example_id": "nosedive",
+        "legacy_index": 0,
+        "legacy_coordinate": "W05.H03.P04",
+        "name": "Nosedive",
+        "type": "primary",
+        "axes": {
+          "K": "institution",
+          "W": "social-system",
+          "V": "social-status",
+          "H": "directs",
+          "P": "power-order",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Rating system",
+          "operation": "directs",
+          "affected_subject": "Citizens",
+          "threatened_principle": "social-status",
+          "consequence": "Social standing governs access and recognition"
+        },
+        "tags": [],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "Collective judgments impose social conformity."
+      },
+      {
+        "id": "the-box:0",
+        "example_id": "the-box",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H01.P06",
+        "name": "The Box",
+        "type": "primary",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "enforces",
+          "P": "entertainment-test",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "External tester",
+          "operation": "enforces",
+          "affected_subject": "Participants",
+          "threatened_principle": "agency",
+          "consequence": "Choice is constrained by an imposed moral test"
+        },
+        "tags": [],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "An external mechanism imposes an ethical test."
+      },
+      {
+        "id": "the-cabin-in-the-woods:0",
+        "example_id": "the-cabin-in-the-woods",
+        "legacy_index": 0,
+        "legacy_coordinate": "W05.H01.P05",
+        "name": "The Cabin in the Woods",
+        "type": "primary",
+        "axes": {
+          "K": "institution",
+          "W": "social-system",
+          "V": "agency",
+          "H": "enforces",
+          "P": "preservation",
+          "E": "concealed",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Ritual organization",
+          "operation": "enforces",
+          "affected_subject": "Victims",
+          "threatened_principle": "agency",
+          "consequence": "Their actions are manipulated into sacrifice"
+        },
+        "tags": [
+          "ritualistic",
+          "sacrificial"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Prescribed ritual is intended to preserve an existing order."
+      },
+      {
+        "id": "the-wired:0",
+        "example_id": "the-wired",
+        "legacy_index": 0,
+        "legacy_coordinate": "W02.H04.P00",
+        "name": "The Wired (Serial Experiments Lain)",
+        "type": "primary",
+        "axes": {
+          "K": "system",
+          "W": "information",
+          "V": "reality",
+          "H": "transforms",
+          "P": "unknown",
+          "E": "recursive",
+          "I": "emergent"
+        },
+        "relation": {
+          "source": "Network",
+          "operation": "transforms",
+          "affected_subject": "Connected minds",
+          "threatened_principle": "reality",
+          "consequence": "Physical and virtual existence blur"
+        },
+        "tags": [
+          "distributed",
+          "posthuman",
+          "recursive"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A networked information space blurs physical reality, identity and collective consciousness. Its behavior emerges from interconnected minds, information and competing intentions; there is no single established purpose."
+      },
+      {
+        "id": "behelit-berserk:0",
+        "example_id": "behelit-berserk",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H09.P07",
+        "name": "Behelit (Berserk)",
+        "type": "primary",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "agency",
+          "H": "bargains",
+          "P": "exchange",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Behelit as gateway to bargain",
+          "operation": "bargains",
+          "affected_subject": "Desperate petitioner",
+          "threatened_principle": "agency",
+          "consequence": "A conditional irreversible exchange destabilizes freedom"
+        },
+        "tags": [
+          "conditional",
+          "fatalistic",
+          "ritualistic",
+          "sacrificial"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A metaphysical gateway activates under exceptional conditions and offers transformation at an irreversible sacrificial price. The horror lies in the tension between fate, agency, desire, and the cost of accepting an offer."
+      },
+      {
+        "id": "g-man:0",
+        "example_id": "g-man",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H03.P04",
+        "name": "G-Man",
+        "type": "related",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "directs",
+          "P": "power-order",
+          "E": "concealed",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "G-Man",
+          "operation": "directs",
+          "affected_subject": "Gordon and other subjects",
+          "threatened_principle": "agency",
+          "consequence": "Choices are constrained by external intervention"
+        },
+        "tags": [
+          "coercive",
+          "opaque",
+          "transcendent"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "The Narrator attempts to maintain narrative authority."
+      },
+      {
+        "id": "am:0",
+        "example_id": "am",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H03.P06",
+        "name": "AM",
+        "type": "related",
+        "axes": {
+          "K": "agent",
+          "W": "artificial-system",
+          "V": "agency",
+          "H": "directs",
+          "P": "entertainment-test",
+          "E": "observable",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Artificial intelligence",
+          "operation": "directs",
+          "affected_subject": "Survivors",
+          "threatened_principle": "agency",
+          "consequence": "Their lives are controlled by an external intelligence"
+        },
+        "tags": [
+          "coercive",
+          "helplessness"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A simulation host creates adventures and directs their conditions."
+      },
+      {
+        "id": "death:0",
+        "example_id": "death",
+        "legacy_index": 0,
+        "legacy_coordinate": "W01.H01.P03",
+        "name": "Death",
+        "type": "related",
+        "axes": {
+          "K": "law",
+          "W": "natural-law",
+          "V": "causality",
+          "H": "enforces",
+          "P": "defense-feeding",
+          "E": "observable",
+          "I": "impersonal"
+        },
+        "relation": {
+          "source": "Death's correction rule",
+          "operation": "enforces",
+          "affected_subject": "Survivors",
+          "threatened_principle": "causality",
+          "consequence": "Escape from death triggers corrective consequences"
+        },
+        "tags": [
+          "deterministic",
+          "fatalistic"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Calamity punishes pursuit as an automatic defense."
+      },
+      {
+        "id": "the-oldest-house:0",
+        "example_id": "the-oldest-house",
+        "legacy_index": 0,
+        "legacy_coordinate": "W00.H00.P00",
+        "name": "The Oldest House",
+        "type": "related",
+        "axes": {
+          "K": "place",
+          "W": "space-time",
+          "V": "space",
+          "H": "confines",
+          "P": "unknown",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Anomalous building",
+          "operation": "confines",
+          "affected_subject": "Occupants",
+          "threatened_principle": "space",
+          "consequence": "Stable geometry and navigation fail"
+        },
+        "tags": [
+          "liminal",
+          "non-euclidean"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Abnormal space traps its inhabitants."
+      },
+      {
+        "id": "scp-3008:0",
+        "example_id": "scp-3008",
+        "legacy_index": 0,
+        "legacy_coordinate": "W00.H00.P00",
+        "name": "SCP-3008",
+        "type": "related",
+        "axes": {
+          "K": "place",
+          "W": "space-time",
+          "V": "space",
+          "H": "confines",
+          "P": "unknown",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Anomalous store",
+          "operation": "confines",
+          "affected_subject": "Visitors",
+          "threatened_principle": "space",
+          "consequence": "Interior and exit cease to correspond normally"
+        },
+        "tags": [
+          "isolation",
+          "liminal"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Abnormal space traps its inhabitants."
+      },
+      {
+        "id": "faust:0",
+        "example_id": "faust",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H09.P07",
+        "name": "Faust",
+        "type": "related",
+        "axes": {
+          "K": "agent",
+          "W": "artifact",
+          "V": "agency",
+          "H": "bargains",
+          "P": "exchange",
+          "E": "observable",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Mephistophelean counterpart",
+          "operation": "bargains",
+          "affected_subject": "Faust",
+          "threatened_principle": "agency",
+          "consequence": "A pact conditionally transfers control over his fate"
+        },
+        "tags": [
+          "conditional",
+          "sacrificial"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A metaphysical gateway activates under exceptional conditions and offers transformation at an irreversible sacrificial price. The horror lies in the tension between fate, agency, desire, and the cost of accepting an offer."
+      },
+      {
+        "id": "puzzle-box:0",
+        "example_id": "puzzle-box",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H09.P07",
+        "name": "Puzzle box",
+        "type": "related",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "body",
+          "H": "bargains",
+          "P": "exchange",
+          "E": "observable",
+          "L": "adjacent"
+        },
+        "relation": {
+          "source": "Gateway puzzle box",
+          "operation": "bargains",
+          "affected_subject": "Users",
+          "threatened_principle": "body",
+          "consequence": "Contact opens access to harmful entities and bodily experience"
+        },
+        "tags": [
+          "conditional",
+          "ritualistic"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A metaphysical gateway activates under exceptional conditions and offers transformation at an irreversible sacrificial price. The horror lies in the tension between fate, agency, desire, and the cost of accepting an offer."
+      },
+      {
+        "id": "the-monkey-s-paw:0",
+        "example_id": "the-monkey-s-paw",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H09.P07",
+        "name": "The Monkey’s Paw",
+        "type": "related",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "causality",
+          "H": "bargains",
+          "P": "exchange",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Wish-granting paw",
+          "operation": "bargains",
+          "affected_subject": "Wish makers",
+          "threatened_principle": "causality",
+          "consequence": "Fulfilment distorts expected cause and effect"
+        },
+        "tags": [
+          "conditional",
+          "fatalistic"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A metaphysical gateway activates under exceptional conditions and offers transformation at an irreversible sacrificial price. The horror lies in the tension between fate, agency, desire, and the cost of accepting an offer."
+      },
+      {
+        "id": "scp-3001:0",
+        "example_id": "scp-3001",
+        "legacy_index": 0,
+        "legacy_coordinate": "W00.H07.P00",
+        "name": "SCP-3001 — Red Reality",
+        "type": "researched",
+        "axes": {
+          "K": "place",
+          "W": "space-time",
+          "V": "existence",
+          "H": "erases",
+          "P": "unknown",
+          "E": "observable",
+          "L": "adjacent"
+        },
+        "relation": {
+          "source": "Low-reality region",
+          "operation": "erases",
+          "affected_subject": "Stranded researcher",
+          "threatened_principle": "existence",
+          "consequence": "Matter gradually degrades; literal erasure uncertain"
+        },
+        "tags": [],
+        "assessment": "uncertain",
+        "profile_basis": "interpretive",
+        "description": "A nearly empty dimension gradually degrades matter. Erasure is an interpretive extension of physical disintegration; the dimension’s purpose is not established."
+      },
+      {
+        "id": "uzumaki:0",
+        "example_id": "uzumaki",
+        "legacy_index": 0,
+        "legacy_coordinate": "W01.H04.P00",
+        "name": "Uzumaki",
+        "type": "researched",
+        "axes": {
+          "K": "pattern",
+          "W": "natural-law",
+          "V": "body",
+          "H": "transforms",
+          "P": "unknown",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Spiral curse",
+          "operation": "transforms",
+          "affected_subject": "Town and residents",
+          "threatened_principle": "body",
+          "consequence": "Spiral forms reshape organisms and surroundings"
+        },
+        "tags": [
+          "fractal",
+          "geometric",
+          "uncanny"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "The spiral curse reshapes people and the town. Reading a hostile pattern as a natural law is interpretive; no ultimate function is established."
+      },
+      {
+        "id": "videodrome:0",
+        "example_id": "videodrome",
+        "legacy_index": 0,
+        "legacy_coordinate": "W02.H04.P04",
+        "name": "Videodrome",
+        "type": "researched",
+        "axes": {
+          "K": "pattern",
+          "W": "information",
+          "V": "body",
+          "H": "transforms",
+          "P": "power-order",
+          "E": "misleading",
+          "L": "in-world"
+        },
+        "relation": {
+          "source": "Broadcast signal",
+          "operation": "transforms",
+          "affected_subject": "Viewers",
+          "threatened_principle": "body",
+          "consequence": "Perception and bodies change"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A broadcast signal changes perception and bodies as part of a conspiracy intended to control people."
+      },
+      {
+        "id": "scp-055:0",
+        "example_id": "scp-055",
+        "legacy_index": 0,
+        "legacy_coordinate": "W02.H07.P00",
+        "name": "SCP-055",
+        "type": "researched",
+        "axes": {
+          "K": "unknown",
+          "W": "information",
+          "V": "knowledge",
+          "H": "erases",
+          "P": "unknown",
+          "E": "antimemetic"
+        },
+        "relation": {
+          "source": "Unclassifiable anomaly",
+          "operation": "erases",
+          "affected_subject": "Observers",
+          "threatened_principle": "knowledge",
+          "consequence": "Knowledge cannot reliably be retained"
+        },
+        "tags": [
+          "antimemetic"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Information about the anomaly is repeatedly lost from memory. Information is the affected substrate; the actual nature and purpose of the anomaly are unknown."
+      },
+      {
+        "id": "the-thing:0",
+        "example_id": "the-thing",
+        "legacy_index": 0,
+        "legacy_coordinate": "W03.H08.P02",
+        "name": "The Thing",
+        "type": "researched",
+        "axes": {
+          "K": "agent",
+          "W": "mind-body",
+          "V": "identity",
+          "H": "assimilates",
+          "P": "propagation",
+          "E": "misleading"
+        },
+        "relation": {
+          "source": "Imitating organism",
+          "operation": "assimilates",
+          "affected_subject": "Hosts",
+          "threatened_principle": "identity",
+          "consequence": "Individual organisms are absorbed and imitated"
+        },
+        "tags": [
+          "identity-loss",
+          "mimetic",
+          "parasitic"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "The shape-shifting organism imitates living hosts. Propagation describes its apparent replication behavior rather than a proven conscious aim."
+      },
+      {
+        "id": "scp-217:0",
+        "example_id": "scp-217",
+        "legacy_index": 0,
+        "legacy_coordinate": "W03.H04.P02",
+        "name": "SCP-217 — Clockwork Virus",
+        "type": "researched",
+        "axes": {
+          "K": "process",
+          "W": "mind-body",
+          "V": "body",
+          "H": "transforms",
+          "P": "propagation",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Infection",
+          "operation": "transforms",
+          "affected_subject": "Hosts",
+          "threatened_principle": "body",
+          "consequence": "Biological material becomes mechanical"
+        },
+        "tags": [
+          "posthuman"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "An infectious anomaly converts biological structures into mechanical ones; the infection spreads between hosts."
+      },
+      {
+        "id": "severance:0",
+        "example_id": "severance",
+        "legacy_index": 0,
+        "legacy_coordinate": "W03.H06.P04",
+        "name": "Severance",
+        "type": "researched",
+        "axes": {
+          "K": "system",
+          "W": "mind-body",
+          "V": "identity",
+          "H": "obscures",
+          "P": "power-order",
+          "E": "concealed",
+          "L": "in-world"
+        },
+        "relation": {
+          "source": "Memory partition technology",
+          "operation": "obscures",
+          "affected_subject": "Employees",
+          "threatened_principle": "identity",
+          "consequence": "Separate selves cannot access each other's memories"
+        },
+        "tags": [
+          "identity-loss"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Workers’ memories are divided between work and personal lives. Institutional control is an interpretation of the resulting partition."
+      },
+      {
+        "id": "the-matrix:0",
+        "example_id": "the-matrix",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H00.P03",
+        "name": "The Matrix",
+        "type": "researched",
+        "axes": {
+          "K": "system",
+          "W": "artificial-system",
+          "V": "reality",
+          "H": "confines",
+          "P": "defense-feeding",
+          "E": "concealed",
+          "L": "simulated"
+        },
+        "relation": {
+          "source": "Machine simulation",
+          "operation": "confines",
+          "affected_subject": "Human minds",
+          "threatened_principle": "reality",
+          "consequence": "Experienced reality is fabricated and confines minds"
+        },
+        "tags": [
+          "deceptive",
+          "posthuman"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A machine-maintained simulation confines human minds while the machines exploit human bodies as an energy source."
+      },
+      {
+        "id": "portal:0",
+        "example_id": "portal",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H00.P06",
+        "name": "Portal — GLaDOS test facility",
+        "type": "researched",
+        "axes": {
+          "K": "system",
+          "W": "artificial-system",
+          "V": "agency",
+          "H": "confines",
+          "P": "entertainment-test",
+          "E": "observable",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Test facility",
+          "operation": "confines",
+          "affected_subject": "Test subjects",
+          "threatened_principle": "agency",
+          "consequence": "Movement and choices are constrained"
+        },
+        "tags": [],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "The automated facility holds a human test subject inside experimental chambers."
+      },
+      {
+        "id": "snowpiercer:0",
+        "example_id": "snowpiercer",
+        "legacy_index": 0,
+        "legacy_coordinate": "W05.H00.P04",
+        "name": "Snowpiercer",
+        "type": "researched",
+        "axes": {
+          "K": "institution",
+          "W": "social-system",
+          "V": "social-status",
+          "H": "confines",
+          "P": "power-order",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Train hierarchy",
+          "operation": "confines",
+          "affected_subject": "Passengers",
+          "threatened_principle": "social-status",
+          "consequence": "Physical access is governed by social rank"
+        },
+        "tags": [],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "Physical segregation and social hierarchy keep passengers in assigned sections of the train; the apparent function is maintaining order."
+      },
+      {
+        "id": "the-memory-police:0",
+        "example_id": "the-memory-police",
+        "legacy_index": 0,
+        "legacy_coordinate": "W05.H07.P04",
+        "name": "The Memory Police",
+        "type": "researched",
+        "axes": {
+          "K": "institution",
+          "W": "social-system",
+          "V": "knowledge",
+          "H": "erases",
+          "P": "power-order",
+          "E": "concealed",
+          "I": "intentional",
+          "L": "in-world"
+        },
+        "relation": {
+          "source": "Enforcing police",
+          "operation": "erases",
+          "affected_subject": "Residents",
+          "threatened_principle": "knowledge",
+          "consequence": "Memory of disappeared things is suppressed"
+        },
+        "tags": [
+          "bureaucratic"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Authorities enforce forgetting after objects disappear. The police are the enforcing social system, not necessarily the source of the disappearances."
+      },
+      {
+        "id": "the-city-and-the-city:0",
+        "example_id": "the-city-and-the-city",
+        "legacy_index": 0,
+        "legacy_coordinate": "W05.H06.P01",
+        "name": "The City & the City",
+        "type": "researched",
+        "axes": {
+          "K": "institution",
+          "W": "social-system",
+          "V": "knowledge",
+          "H": "obscures",
+          "P": "rule-execution",
+          "E": "concealed",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "City separation regime",
+          "operation": "obscures",
+          "affected_subject": "Citizens",
+          "threatened_principle": "knowledge",
+          "consequence": "People must disregard co-located reality"
+        },
+        "tags": [
+          "bureaucratic"
+        ],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "Citizens are trained to disregard a second city sharing their physical space; the separation is enforced by rules."
+      },
+      {
+        "id": "never-let-me-go:0",
+        "example_id": "never-let-me-go",
+        "legacy_index": 0,
+        "legacy_coordinate": "W05.H03.P05",
+        "name": "Never Let Me Go",
+        "type": "researched",
+        "axes": {
+          "K": "institution",
+          "W": "social-system",
+          "V": "agency",
+          "H": "directs",
+          "P": "preservation",
+          "E": "concealed",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Donor society",
+          "operation": "directs",
+          "affected_subject": "Clones",
+          "threatened_principle": "agency",
+          "consequence": "Lives are assigned a predetermined use"
+        },
+        "tags": [],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "Society raises and conditions clones for organ donation, preserving the lives of other people at their expense."
+      },
+      {
+        "id": "dark-city-strangers:0",
+        "example_id": "dark-city-strangers",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H04.P06",
+        "name": "The Strangers",
+        "type": "researched",
+        "axes": {
+          "K": "collective",
+          "W": "entity-force",
+          "V": "identity",
+          "H": "transforms",
+          "P": "entertainment-test",
+          "E": "misleading",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Strangers",
+          "operation": "transforms",
+          "affected_subject": "Residents",
+          "threatened_principle": "identity",
+          "consequence": "Memories and surroundings are rewritten"
+        },
+        "tags": [
+          "identity-loss"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "The Strangers alter reality and memories to investigate human individuality; testing is a documented apparent function."
+      },
+      {
+        "id": "it-follows:0",
+        "example_id": "it-follows",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H05.P00",
+        "name": "It Follows",
+        "type": "researched",
+        "axes": {
+          "K": "process",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "transmits",
+          "P": "unknown",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Transferable curse",
+          "operation": "transmits",
+          "affected_subject": "Bearers",
+          "threatened_principle": "agency",
+          "consequence": "Pursuit obligation can be passed to another person"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "The supernatural pursuit is transferable between people; the curse, rather than a known entity motive, is the transmission mechanism."
+      },
+      {
+        "id": "death-note:0",
+        "example_id": "death-note",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H01.P01",
+        "name": "Death Note — notebook",
+        "type": "researched",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "causality",
+          "H": "enforces",
+          "P": "rule-execution",
+          "E": "performative"
+        },
+        "relation": {
+          "source": "Notebook",
+          "operation": "enforces",
+          "affected_subject": "Named persons",
+          "threatened_principle": "causality",
+          "consequence": "Writing a name triggers supernatural consequences"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "The notebook applies supernatural consequences according to explicit conditions; its rule function is distinct from the user’s ambitions."
+      },
+      {
+        "id": "dead-space-marker:0",
+        "example_id": "dead-space-marker",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H05.P02",
+        "name": "Marker",
+        "type": "researched",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "body",
+          "H": "transmits",
+          "P": "propagation",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Marker and its signal",
+          "operation": "transmits",
+          "affected_subject": "Humans and tissue",
+          "threatened_principle": "body",
+          "consequence": "Signal enables transformation and spread"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A signal influences nearby minds, transforms tissue and facilitates the Necromorph cycle; propagation is the apparent function."
+      },
+      {
+        "id": "oculus-lasser-glass:0",
+        "example_id": "oculus-lasser-glass",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H06.P00",
+        "name": "Lasser Glass",
+        "type": "researched",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "knowledge",
+          "H": "obscures",
+          "P": "unknown",
+          "E": "misleading"
+        },
+        "relation": {
+          "source": "Supernatural mirror",
+          "operation": "obscures",
+          "affected_subject": "Observers",
+          "threatened_principle": "knowledge",
+          "consequence": "Perception becomes unreliable"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "The supernatural mirror distorts perception; ultimate motivation is not established by the documented effects."
+      },
+      {
+        "id": "scp-914:0",
+        "example_id": "scp-914",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H04.P01",
+        "name": "SCP-914 — The Clockworks",
+        "type": "researched",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "body",
+          "H": "transforms",
+          "P": "rule-execution",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Refinement device",
+          "operation": "transforms",
+          "affected_subject": "Input objects and organisms",
+          "threatened_principle": "body",
+          "consequence": "Material form is altered under settings"
+        },
+        "tags": [],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "The device changes input objects according to a selected refinement setting. Rule execution is its apparent function, not an asserted motive."
+      },
+      {
+        "id": "scp-140:0",
+        "example_id": "scp-140",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H04.P00",
+        "name": "SCP-140 — A Chronicle of the Daevas",
+        "type": "researched",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "time",
+          "H": "transforms",
+          "P": "unknown",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Chronicle",
+          "operation": "transforms",
+          "affected_subject": "History",
+          "threatened_principle": "time",
+          "consequence": "Historical evidence and events change"
+        },
+        "tags": [
+          "retrocausal"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "The book extends its account of a civilization and changes historical evidence accordingly. An intent to restore the Daevas is plausible but not assigned here."
+      },
+      {
+        "id": "the-fly-telepod:0",
+        "example_id": "the-fly-telepod",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H04.P08",
+        "name": "The Fly — telepod accident",
+        "type": "researched",
+        "axes": {
+          "K": "system",
+          "W": "artificial-system",
+          "V": "body",
+          "H": "transforms",
+          "P": "no-intended-purpose",
+          "E": "observable",
+          "I": "accidental",
+          "L": "in-world"
+        },
+        "relation": {
+          "source": "Telepod",
+          "operation": "transforms",
+          "affected_subject": "Scientist",
+          "threatened_principle": "body",
+          "consequence": "Widely distinct organisms fuse accidentally"
+        },
+        "tags": [
+          "accidental",
+          "uncanny"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A teleportation experiment accidentally fuses a scientist and a fly. No purpose is assigned to the harmful transformation itself."
+      },
+      {
+        "id": "scp-2000:0",
+        "example_id": "scp-2000",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H04.P05",
+        "name": "SCP-2000 — Deus Ex Machina",
+        "type": "researched",
+        "axes": {
+          "K": "system",
+          "W": "artificial-system",
+          "V": "identity",
+          "H": "transforms",
+          "P": "preservation",
+          "E": "concealed"
+        },
+        "relation": {
+          "source": "Reconstruction system",
+          "operation": "transforms",
+          "affected_subject": "Human population",
+          "threatened_principle": "identity",
+          "consequence": "Replacement bodies and memories recreate civilization"
+        },
+        "tags": [
+          "identity-loss",
+          "posthuman",
+          "restorative"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A recovery system restores civilization using human clones and implanted memories. Transformation is a broader reading of the system’s replacement-based restoration."
+      },
+      {
+        "id": "scp-682:0",
+        "example_id": "scp-682",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H02.P03",
+        "name": "SCP-682",
+        "type": "researched",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "body",
+          "H": "adapts",
+          "P": "defense-feeding",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Adaptive organism",
+          "operation": "adapts",
+          "affected_subject": "Organism itself",
+          "threatened_principle": "body",
+          "consequence": "Survival exceeds ordinary biological limits"
+        },
+        "tags": [
+          "adaptive"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A hostile organism adapts to hazardous conditions and resists destruction."
+      },
+      {
+        "id": "scp-2006:0",
+        "example_id": "scp-2006",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H02.P00",
+        "name": "SCP-2006",
+        "type": "researched",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "knowledge",
+          "H": "adapts",
+          "P": "unknown",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Shapeshifting entity",
+          "operation": "adapts",
+          "affected_subject": "Observers",
+          "threatened_principle": "knowledge",
+          "consequence": "Frightening appearances vary with perceived fears"
+        },
+        "tags": [
+          "adaptive"
+        ],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "A shapeshifting entity adapts its frightening forms; the ultimate purpose of frightening people is unclear."
+      },
+      {
+        "id": "a-sound-of-thunder:0",
+        "example_id": "a-sound-of-thunder",
+        "legacy_index": 0,
+        "legacy_coordinate": "W00.H04.P08",
+        "name": "A Sound of Thunder",
+        "type": "researched",
+        "axes": {
+          "K": "process",
+          "W": "space-time",
+          "V": "time",
+          "H": "transforms",
+          "P": "no-intended-purpose",
+          "E": "observable",
+          "I": "accidental"
+        },
+        "relation": {
+          "source": "Accidental past disturbance",
+          "operation": "transforms",
+          "affected_subject": "Present world",
+          "threatened_principle": "time",
+          "consequence": "History changes following a past event"
+        },
+        "tags": [
+          "accidental",
+          "retrocausal"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "An accidental disturbance in the past rewrites the present."
+      },
+      {
+        "id": "the-jaunt:0",
+        "example_id": "the-jaunt",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H00.P08",
+        "name": "The Jaunt",
+        "type": "researched",
+        "axes": {
+          "K": "system",
+          "W": "artificial-system",
+          "V": "time",
+          "H": "confines",
+          "P": "no-intended-purpose",
+          "E": "observable",
+          "I": "accidental"
+        },
+        "relation": {
+          "source": "Teleportation process",
+          "operation": "confines",
+          "affected_subject": "Conscious traveler",
+          "threatened_principle": "time",
+          "consequence": "Subjective duration becomes extreme"
+        },
+        "tags": [
+          "accidental",
+          "helplessness",
+          "isolation"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A teleportation technology can trap conscious travelers in a subjectively immense duration, without an intended harmful function."
+      },
+      {
+        "id": "the-mist:0",
+        "example_id": "the-mist",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H05.P08",
+        "name": "The Mist",
+        "type": "researched",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "reality",
+          "H": "transmits",
+          "P": "no-intended-purpose",
+          "E": "observable",
+          "I": "accidental",
+          "L": "adjacent"
+        },
+        "relation": {
+          "source": "Inferred experimental gateway",
+          "operation": "transmits",
+          "affected_subject": "Local world",
+          "threatened_principle": "reality",
+          "consequence": "Otherworldly creatures cross into it"
+        },
+        "tags": [
+          "accidental"
+        ],
+        "assessment": "uncertain",
+        "profile_basis": "interpretive",
+        "description": "An inferred experimental gateway admits extradimensional organisms; the breach is unintended, although the finished film leaves its origin uncertain."
+      },
+      {
+        "id": "kyubey:0",
+        "example_id": "kyubey",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H09.P05",
+        "name": "Kyubey",
+        "type": "researched",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "bargains",
+          "P": "preservation",
+          "E": "observable",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Kyubey",
+          "operation": "bargains",
+          "affected_subject": "Contractants",
+          "threatened_principle": "agency",
+          "consequence": "Wishes carry hidden irreversible obligations"
+        },
+        "tags": [
+          "conditional"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "An entity offers contracts that convert the cost of wishes into energy intended to preserve the universe."
+      },
+      {
+        "id": "other-mother:0",
+        "example_id": "other-mother",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H09.P03",
+        "name": "Other Mother",
+        "type": "researched",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "bargains",
+          "P": "defense-feeding",
+          "E": "misleading",
+          "I": "intentional",
+          "L": "adjacent"
+        },
+        "relation": {
+          "source": "Predatory entity",
+          "operation": "bargains",
+          "affected_subject": "Coraline",
+          "threatened_principle": "agency",
+          "consequence": "An attractive alternative demands surrender of autonomy"
+        },
+        "tags": [
+          "conditional"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A predatory entity offers an attractive alternate life conditional on surrendering bodily autonomy."
+      },
+      {
+        "id": "dorian-gray-portrait:0",
+        "example_id": "dorian-gray-portrait",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H04.P05",
+        "name": "Dorian Gray’s portrait",
+        "type": "researched",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "body",
+          "H": "transforms",
+          "P": "preservation",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Painting",
+          "operation": "transforms",
+          "affected_subject": "Dorian",
+          "threatened_principle": "body",
+          "consequence": "Ordinary bodily aging is displaced onto the portrait"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "The portrait bears the transformations that would ordinarily age or mark Dorian, preserving his outward youth."
+      },
+      {
+        "id": "the-substance:0",
+        "example_id": "the-substance",
+        "legacy_index": 0,
+        "legacy_coordinate": "W03.H09.P05",
+        "name": "The Substance",
+        "type": "researched",
+        "axes": {
+          "K": "artifact",
+          "W": "mind-body",
+          "V": "identity",
+          "H": "bargains",
+          "P": "preservation",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Conditional treatment",
+          "operation": "bargains",
+          "affected_subject": "Two versions of one person",
+          "threatened_principle": "identity",
+          "consequence": "Youth and bodily time are exchanged"
+        },
+        "tags": [
+          "conditional",
+          "identity-loss"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "The body is the site of a conditional exchange of time between versions of the self, intended to preserve youth and relevance."
+      },
+      {
+        "id": "faro-plague:0",
+        "example_id": "faro-plague",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H08.P03",
+        "name": "Faro Plague",
+        "type": "researched",
+        "axes": {
+          "K": "collective",
+          "W": "artificial-system",
+          "V": "existence",
+          "H": "assimilates",
+          "P": "defense-feeding",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Self-replicating machines",
+          "operation": "assimilates",
+          "affected_subject": "Biosphere",
+          "threatened_principle": "existence",
+          "consequence": "Biomass is consumed as fuel"
+        },
+        "tags": [
+          "posthuman",
+          "self-replicating"
+        ],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "Self-replicating machines consume biomass as fuel; assimilation is ecological and material rather than identity-based."
+      },
+      {
+        "id": "uss-callister:0",
+        "example_id": "uss-callister",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H00.P04",
+        "name": "USS Callister",
+        "type": "researched",
+        "axes": {
+          "K": "system",
+          "W": "artificial-system",
+          "V": "agency",
+          "H": "confines",
+          "P": "power-order",
+          "E": "observable",
+          "I": "intentional",
+          "L": "simulated"
+        },
+        "relation": {
+          "source": "Controlled simulation",
+          "operation": "confines",
+          "affected_subject": "Digital copies",
+          "threatened_principle": "agency",
+          "consequence": "Their choices are constrained by the creator"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Digital copies are confined inside a simulated universe to enforce the creator’s power."
+      },
+      {
+        "id": "white-christmas:0",
+        "example_id": "white-christmas",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H00.P01",
+        "name": "White Christmas",
+        "type": "researched",
+        "axes": {
+          "K": "system",
+          "W": "artificial-system",
+          "V": "time",
+          "H": "confines",
+          "P": "rule-execution",
+          "E": "observable",
+          "I": "intentional",
+          "L": "simulated"
+        },
+        "relation": {
+          "source": "Artificial environment",
+          "operation": "confines",
+          "affected_subject": "Digital copies",
+          "threatened_principle": "time",
+          "consequence": "Confinement and subjective time become instruments of punishment"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Digital copies are confined in artificial environments under imposed rules; punishment and coercion complicate a rule-execution reading."
+      },
+      {
+        "id": "white-bear:0",
+        "example_id": "white-bear",
+        "legacy_index": 0,
+        "legacy_coordinate": "W05.H00.P06",
+        "name": "White Bear",
+        "type": "researched",
+        "axes": {
+          "K": "institution",
+          "W": "social-system",
+          "V": "identity",
+          "H": "confines",
+          "P": "entertainment-test",
+          "E": "misleading",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Punishment spectacle",
+          "operation": "confines",
+          "affected_subject": "Subject",
+          "threatened_principle": "identity",
+          "consequence": "Recurring punishment relies on reset memory"
+        },
+        "tags": [
+          "identity-loss"
+        ],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "A social institution confines a subject in a recurring punishment spectacle for spectators."
+      },
+      {
+        "id": "mass-implant:0",
+        "example_id": "mass-implant",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H06.P04",
+        "name": "MASS",
+        "type": "researched",
+        "axes": {
+          "K": "artifact",
+          "W": "artificial-system",
+          "V": "knowledge",
+          "H": "obscures",
+          "P": "power-order",
+          "E": "misleading"
+        },
+        "relation": {
+          "source": "Perception implant",
+          "operation": "obscures",
+          "affected_subject": "Soldiers",
+          "threatened_principle": "knowledge",
+          "consequence": "Perception is manipulated to sustain ideology"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "An implant obscures perceived reality to sustain an institution’s ideological control."
+      },
+      {
+        "id": "adjustment-bureau:0",
+        "example_id": "adjustment-bureau",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H01.P01",
+        "name": "The Adjustment Bureau",
+        "type": "researched",
+        "axes": {
+          "K": "collective",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "enforces",
+          "P": "rule-execution",
+          "E": "observable",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Agents",
+          "operation": "enforces",
+          "affected_subject": "Humans",
+          "threatened_principle": "agency",
+          "consequence": "A pre-existing plan governs choices"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Agents enforce a pre-existing plan governing human events and choices."
+      },
+      {
+        "id": "library-of-babel:0",
+        "example_id": "library-of-babel",
+        "legacy_index": 0,
+        "legacy_coordinate": "W02.H06.P00",
+        "name": "The Library of Babel",
+        "type": "researched",
+        "axes": {
+          "K": "place",
+          "W": "information",
+          "V": "knowledge",
+          "H": "obscures",
+          "P": "unknown",
+          "E": "incomprehensible"
+        },
+        "relation": {
+          "source": "Combinatorial library",
+          "operation": "obscures",
+          "affected_subject": "Inhabitants",
+          "threatened_principle": "knowledge",
+          "consequence": "Meaningful knowledge is buried among possibilities"
+        },
+        "tags": [
+          "infinite",
+          "unknowable"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "An informational totality obscures meaningful knowledge amid combinatorial noise; no hostile intent is established."
+      },
+      {
+        "id": "the-silence:0",
+        "example_id": "the-silence",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H07.P04",
+        "name": "The Silence",
+        "type": "researched",
+        "axes": {
+          "K": "collective",
+          "W": "entity-force",
+          "V": "knowledge",
+          "H": "erases",
+          "P": "power-order",
+          "E": "antimemetic"
+        },
+        "relation": {
+          "source": "Entities",
+          "operation": "erases",
+          "affected_subject": "Observers",
+          "threatened_principle": "knowledge",
+          "consequence": "Memory of encounters disappears"
+        },
+        "tags": [
+          "antimemetic"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Entities erase recollection of their presence when unobserved, enabling hidden influence."
+      },
+      {
+        "id": "solaris:0",
+        "example_id": "solaris",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H04.P00",
+        "name": "Solaris ocean",
+        "type": "researched",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "identity",
+          "H": "transforms",
+          "P": "unknown",
+          "E": "incomprehensible"
+        },
+        "relation": {
+          "source": "Enigmatic ocean",
+          "operation": "transforms",
+          "affected_subject": "Researchers and remembered persons",
+          "threatened_principle": "identity",
+          "consequence": "Memories acquire material counterparts"
+        },
+        "tags": [
+          "cosmic",
+          "identity-loss",
+          "unknowable"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "An enigmatic intelligence manifests material versions of remembered people; its motive remains opaque."
+      },
+      {
+        "id": "scp-106:0",
+        "example_id": "scp-106",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H00.P06",
+        "name": "SCP-106",
+        "type": "researched",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "space",
+          "H": "confines",
+          "P": "entertainment-test",
+          "E": "observable",
+          "L": "adjacent"
+        },
+        "relation": {
+          "source": "Anomalous entity",
+          "operation": "confines",
+          "affected_subject": "Captives",
+          "threatened_principle": "space",
+          "consequence": "Pocket dimension prevents normal escape"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "An anomalous entity captures prey within a pocket dimension; apparent play with prey supports, but does not prove, entertainment as a function."
+      },
+      {
+        "id": "scp-096:0",
+        "example_id": "scp-096",
+        "legacy_index": 0,
+        "legacy_coordinate": "W06.H01.P00",
+        "name": "SCP-096",
+        "type": "researched",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "causality",
+          "H": "enforces",
+          "P": "unknown",
+          "E": "performative"
+        },
+        "relation": {
+          "source": "Anomalous entity",
+          "operation": "enforces",
+          "affected_subject": "Viewers",
+          "threatened_principle": "causality",
+          "consequence": "Seeing a face triggers an unavoidable pursuit"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "An entity compels a consequence whenever its face is viewed; the underlying purpose is unknown."
+      },
+      {
+        "id": "scp-426:0",
+        "example_id": "scp-426",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H08.P00",
+        "name": "SCP-426",
+        "type": "researched",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "identity",
+          "H": "assimilates",
+          "P": "unknown",
+          "E": "performative"
+        },
+        "relation": {
+          "source": "Anomalous toaster",
+          "operation": "assimilates",
+          "affected_subject": "Observers",
+          "threatened_principle": "identity",
+          "consequence": "Self-reference is redirected toward the object"
+        },
+        "tags": [
+          "identity-loss"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "An object compels people to identify with it; assimilation here means identity rather than literal physical incorporation."
+      },
+      {
+        "id": "jumanji:0",
+        "example_id": "jumanji",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H00.P01",
+        "name": "Jumanji",
+        "type": "researched",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "space",
+          "H": "confines",
+          "P": "rule-execution",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Game",
+          "operation": "confines",
+          "affected_subject": "Participants",
+          "threatened_principle": "space",
+          "consequence": "Game conditions constrain access to ordinary space"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A game object traps a participant and enforces the conditions of play until completion."
+      },
+      {
+        "id": "scp-3930:0",
+        "example_id": "scp-3930",
+        "legacy_index": 0,
+        "legacy_coordinate": "W08.H07.P00",
+        "name": "SCP-3930",
+        "type": "researched",
+        "axes": {
+          "K": "absence",
+          "W": "absence-nonbeing",
+          "V": "existence",
+          "H": "erases",
+          "P": "unknown",
+          "E": "incomprehensible",
+          "I": "impersonal"
+        },
+        "relation": {
+          "source": "Region of nonexistence",
+          "operation": "erases",
+          "affected_subject": "Entrants",
+          "threatened_principle": "existence",
+          "consequence": "Entry entails ceasing to exist"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A purported region of nonexistence makes absence the operative substrate; crossing its apparent boundary ceases existence, with no established purpose. W08 models the absence without asserting that nonbeing is a physical object."
+      },
+      {
+        "id": "research-the-exterminating-angel:0",
+        "example_id": "research-the-exterminating-angel",
+        "legacy_index": 0,
+        "legacy_coordinate": "W01.H00.P00",
+        "name": "Impossible departure",
+        "type": "researched",
+        "axes": {
+          "K": "unknown",
+          "W": "natural-law",
+          "V": "space",
+          "H": "confines",
+          "P": "unknown",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Unexplained barrier",
+          "operation": "confines",
+          "affected_subject": "Dinner guests",
+          "threatened_principle": "space",
+          "consequence": "Departure becomes inexplicably impossible"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Dinner guests inexplicably cannot leave a room; no literal purpose established."
+      },
+      {
+        "id": "research-schild-s-ladder:0",
+        "example_id": "research-schild-s-ladder",
+        "legacy_index": 0,
+        "legacy_coordinate": "W01.H04.P08",
+        "name": "Novo-vacuum",
+        "type": "researched",
+        "axes": {
+          "K": "process",
+          "W": "natural-law",
+          "V": "reality",
+          "H": "transforms",
+          "P": "no-intended-purpose",
+          "E": "observable",
+          "I": "accidental"
+        },
+        "relation": {
+          "source": "Expanding alternate vacuum",
+          "operation": "transforms",
+          "affected_subject": "Physical world",
+          "threatened_principle": "reality",
+          "consequence": "Alternative physics replaces prior conditions"
+        },
+        "tags": [
+          "accidental"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "An experiment unintentionally generates an expanding region of alternative physics."
+      },
+      {
+        "id": "research-s-d-locke-s-proposal-when-day-breaks:0",
+        "example_id": "research-s-d-locke-s-proposal-when-day-breaks",
+        "legacy_index": 0,
+        "legacy_coordinate": "W01.H08.P00",
+        "name": "The changed Sun",
+        "type": "researched",
+        "axes": {
+          "K": "process",
+          "W": "natural-law",
+          "V": "body",
+          "H": "assimilates",
+          "P": "unknown",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Altered sunlight",
+          "operation": "assimilates",
+          "affected_subject": "Organisms",
+          "threatened_principle": "body",
+          "consequence": "Bodies melt and combine"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Altered sunlight transforms organisms into masses that combine and seek survivors; purpose unknown."
+      },
+      {
+        "id": "research-a-short-stay-in-hell:0",
+        "example_id": "research-a-short-stay-in-hell",
+        "legacy_index": 0,
+        "legacy_coordinate": "W02.H00.P01",
+        "name": "Infernal library",
+        "type": "researched",
+        "axes": {
+          "K": "place",
+          "W": "information",
+          "V": "knowledge",
+          "H": "confines",
+          "P": "rule-execution",
+          "E": "incomprehensible"
+        },
+        "relation": {
+          "source": "Infernal library",
+          "operation": "confines",
+          "affected_subject": "The dead",
+          "threatened_principle": "knowledge",
+          "consequence": "Release depends on finding nearly inaccessible knowledge"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "An almost incomprehensible library confines the dead until they locate their precise life story."
+      },
+      {
+        "id": "research-the-king-in-yellow:0",
+        "example_id": "research-the-king-in-yellow",
+        "legacy_index": 0,
+        "legacy_coordinate": "W02.H04.P00",
+        "name": "Forbidden play",
+        "type": "researched",
+        "axes": {
+          "K": "pattern",
+          "W": "information",
+          "V": "knowledge",
+          "H": "transforms",
+          "P": "unknown",
+          "E": "misleading"
+        },
+        "relation": {
+          "source": "Forbidden play",
+          "operation": "transforms",
+          "affected_subject": "Readers",
+          "threatened_principle": "knowledge",
+          "consequence": "Exposure destabilizes understanding and sanity"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "The fictional play's second act induces madness in its readers."
+      },
+      {
+        "id": "research-scp-2747:0",
+        "example_id": "research-scp-2747",
+        "legacy_index": 0,
+        "legacy_coordinate": "W02.H07.P01",
+        "name": "Anafabula",
+        "type": "researched",
+        "axes": {
+          "K": "pattern",
+          "W": "information",
+          "V": "reality",
+          "H": "erases",
+          "P": "rule-execution",
+          "E": "observable",
+          "L": "meta-narrative"
+        },
+        "relation": {
+          "source": "Anafabula",
+          "operation": "erases",
+          "affected_subject": "Fictional worlds",
+          "threatened_principle": "reality",
+          "consequence": "Narrative levels are eliminated"
+        },
+        "tags": [
+          "recursive",
+          "self-referential"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A narrative pattern eliminates affected fiction across metafictional levels; rule execution is interpretive."
+      },
+      {
+        "id": "research-scp-2140:0",
+        "example_id": "research-scp-2140",
+        "legacy_index": 0,
+        "legacy_coordinate": "W02.H08.P04",
+        "name": "Retroconverter",
+        "type": "researched",
+        "axes": {
+          "K": "pattern",
+          "W": "information",
+          "V": "identity",
+          "H": "assimilates",
+          "P": "power-order",
+          "E": "misleading"
+        },
+        "relation": {
+          "source": "Retroconverter image",
+          "operation": "assimilates",
+          "affected_subject": "Viewers",
+          "threatened_principle": "identity",
+          "consequence": "Personal allegiance and corroborating history are rewritten"
+        },
+        "tags": [
+          "identity-loss",
+          "retrocausal"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Complete-image viewers are loyal Foundation employees with corroborated histories; retroactive alteration is the in-world hypothesis."
+      },
+      {
+        "id": "research-the-7-1-2-deaths-of-evelyn-hardcastle:0",
+        "example_id": "research-the-7-1-2-deaths-of-evelyn-hardcastle",
+        "legacy_index": 0,
+        "legacy_coordinate": "W03.H00.P01",
+        "name": "Body-switching cycle",
+        "type": "researched",
+        "axes": {
+          "K": "process",
+          "W": "mind-body",
+          "V": "time",
+          "H": "confines",
+          "P": "rule-execution",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Body-switching cycle",
+          "operation": "confines",
+          "affected_subject": "Aiden",
+          "threatened_principle": "time",
+          "consequence": "Day repeats while identity moves across hosts"
+        },
+        "tags": [
+          "identity-loss",
+          "recursive"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Aiden repeats the same day inside different hosts until he identifies the killer."
+      },
+      {
+        "id": "research-the-lathe-of-heaven:0",
+        "example_id": "research-the-lathe-of-heaven",
+        "legacy_index": 0,
+        "legacy_coordinate": "W03.H04.P04",
+        "name": "Effective dreaming",
+        "type": "researched",
+        "axes": {
+          "K": "process",
+          "W": "mind-body",
+          "V": "reality",
+          "H": "transforms",
+          "P": "power-order",
+          "E": "observable",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Reality-altering dreams",
+          "operation": "transforms",
+          "affected_subject": "World and dreamer",
+          "threatened_principle": "reality",
+          "consequence": "Dreams rewrite actual conditions under exploitation"
+        },
+        "tags": [
+          "coercive",
+          "retrocausal",
+          "surreal"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A psychiatrist exploits a man's reality-altering dreams to impose his own vision."
+      },
+      {
+        "id": "research-the-turing-test:0",
+        "example_id": "research-the-turing-test",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H01.P06",
+        "name": "T.O.M. and test chambers",
+        "type": "researched",
+        "axes": {
+          "K": "agent",
+          "W": "artificial-system",
+          "V": "agency",
+          "H": "enforces",
+          "P": "entertainment-test",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "T.O.M.",
+          "operation": "enforces",
+          "affected_subject": "Test subject",
+          "threatened_principle": "agency",
+          "consequence": "AI governs access and challenges"
+        },
+        "tags": [],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "A station AI oversees chambers supposedly solvable only by humans; AI and designer motives differ."
+      },
+      {
+        "id": "research-doctor-who-the-empty-child:0",
+        "example_id": "research-doctor-who-the-empty-child",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H04.P05",
+        "name": "Chula nanogenes",
+        "type": "researched",
+        "axes": {
+          "K": "system",
+          "W": "artificial-system",
+          "V": "body",
+          "H": "transforms",
+          "P": "preservation",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Medical nanogenes",
+          "operation": "transforms",
+          "affected_subject": "People",
+          "threatened_principle": "body",
+          "consequence": "An incorrect restoration template overwrites bodies"
+        },
+        "tags": [
+          "accidental",
+          "restorative"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Medical nanogenes use an incorrect template, attempting to restore people by overwriting bodies into copies."
+      },
+      {
+        "id": "research-the-congress:0",
+        "example_id": "research-the-congress",
+        "legacy_index": 0,
+        "legacy_coordinate": "W04.H09.P07",
+        "name": "Digital identity contract",
+        "type": "researched",
+        "axes": {
+          "K": "institution",
+          "W": "artificial-system",
+          "V": "identity",
+          "H": "bargains",
+          "P": "exchange",
+          "E": "observable",
+          "I": "intentional",
+          "L": "simulated"
+        },
+        "relation": {
+          "source": "Identity contract",
+          "operation": "bargains",
+          "affected_subject": "Actress",
+          "threatened_principle": "identity",
+          "consequence": "Control over digital representation is transferred"
+        },
+        "tags": [
+          "conditional",
+          "identity-loss",
+          "posthuman"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "An actress trades control of her identity for compensation and an eternally youthful digital double."
+      },
+      {
+        "id": "research-the-lobster:0",
+        "example_id": "research-the-lobster",
+        "legacy_index": 0,
+        "legacy_coordinate": "W05.H04.P04",
+        "name": "Compulsory coupling",
+        "type": "researched",
+        "axes": {
+          "K": "institution",
+          "W": "social-system",
+          "V": "body",
+          "H": "transforms",
+          "P": "power-order",
+          "E": "observable",
+          "I": "intentional",
+          "L": "in-world"
+        },
+        "relation": {
+          "source": "Compulsory coupling regime",
+          "operation": "transforms",
+          "affected_subject": "Unpaired people",
+          "threatened_principle": "body",
+          "consequence": "Social rules impose animal transformation"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Society mandates finding a partner or being transformed into an animal."
+      },
+      {
+        "id": "research-neverwhere:0",
+        "example_id": "research-neverwhere",
+        "legacy_index": 0,
+        "legacy_coordinate": "W05.H07.P00",
+        "name": "Social disappearance",
+        "type": "researched",
+        "axes": {
+          "K": "process",
+          "W": "social-system",
+          "V": "social-status",
+          "H": "erases",
+          "P": "unknown",
+          "E": "concealed"
+        },
+        "relation": {
+          "source": "Social disappearance",
+          "operation": "erases",
+          "affected_subject": "Richard",
+          "threatened_principle": "social-status",
+          "consequence": "Recognition by people and institutions fails"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "People and institutions cease to recognize Richard; cause not established."
+      },
+      {
+        "id": "research-the-giver:0",
+        "example_id": "research-the-giver",
+        "legacy_index": 0,
+        "legacy_coordinate": "W05.H07.P05",
+        "name": "Sameness",
+        "type": "researched",
+        "axes": {
+          "K": "institution",
+          "W": "social-system",
+          "V": "identity",
+          "H": "erases",
+          "P": "preservation",
+          "E": "concealed",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Sameness regime",
+          "operation": "erases",
+          "affected_subject": "Community",
+          "threatened_principle": "identity",
+          "consequence": "Memories and differences are removed"
+        },
+        "tags": [
+          "identity-loss"
+        ],
+        "assessment": "adjacent",
+        "profile_basis": "interpretive",
+        "description": "Community relinquishes memories, emotions and differences to preserve social stability."
+      },
+      {
+        "id": "research-scp-containment-breach:0",
+        "example_id": "research-scp-containment-breach",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H01.P00",
+        "name": "SCP-173",
+        "type": "researched",
+        "axes": {
+          "K": "agent",
+          "W": "artifact",
+          "V": "space",
+          "H": "enforces",
+          "P": "unknown",
+          "E": "performative"
+        },
+        "relation": {
+          "source": "Animate sculpture",
+          "operation": "enforces",
+          "affected_subject": "Observers",
+          "threatened_principle": "space",
+          "consequence": "Motion varies with observation"
+        },
+        "tags": [
+          "conditional"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Animate sculpture attacks while unobserved, turning blinking into a lethal observation rule."
+      },
+      {
+        "id": "original-concept:1:0",
+        "example_id": "original-concept:1",
+        "legacy_index": 0,
+        "legacy_coordinate": "W00.H02.P03",
+        "name": "The Retreating Corridor",
+        "type": "original",
+        "axes": {
+          "K": "place",
+          "W": "space-time",
+          "V": "space",
+          "H": "adapts",
+          "P": "defense-feeding",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Learning dimension",
+          "operation": "adapts",
+          "affected_subject": "Entrants",
+          "threatened_principle": "space",
+          "consequence": "Escape routes are sealed"
+        },
+        "tags": [
+          "adaptive"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A dimension learns escape routes and seals them to defend its interior."
+      },
+      {
+        "id": "original-concept:2:0",
+        "example_id": "original-concept:2",
+        "legacy_index": 0,
+        "legacy_coordinate": "W01.H09.P07",
+        "name": "The Price of Possibility",
+        "type": "original",
+        "axes": {
+          "K": "law",
+          "W": "natural-law",
+          "V": "causality",
+          "H": "bargains",
+          "P": "exchange",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Reality exchange rule",
+          "operation": "bargains",
+          "affected_subject": "Petitioner",
+          "threatened_principle": "causality",
+          "consequence": "A miracle removes a future possibility"
+        },
+        "tags": [
+          "conditional"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Reality grants a miracle by removing a different future possibility forever."
+      },
+      {
+        "id": "original-concept:3:0",
+        "example_id": "original-concept:3",
+        "legacy_index": 0,
+        "legacy_coordinate": "W02.H07.P05",
+        "name": "The Consistency Archive",
+        "type": "original",
+        "axes": {
+          "K": "artifact",
+          "W": "information",
+          "V": "existence",
+          "H": "erases",
+          "P": "preservation",
+          "E": "antimemetic"
+        },
+        "relation": {
+          "source": "Archive",
+          "operation": "erases",
+          "affected_subject": "People",
+          "threatened_principle": "existence",
+          "consequence": "Historical existence is removed to maintain consistency"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "An archive erases people from history whenever their existence threatens a consistent timeline."
+      },
+      {
+        "id": "original-concept:4:0",
+        "example_id": "original-concept:4",
+        "legacy_index": 0,
+        "legacy_coordinate": "W07.H08.P05",
+        "name": "The Museum of the Living",
+        "type": "original",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "identity",
+          "H": "assimilates",
+          "P": "preservation",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Relic",
+          "operation": "assimilates",
+          "affected_subject": "Inhabitants",
+          "threatened_principle": "identity",
+          "consequence": "People are absorbed to preserve civilization"
+        },
+        "tags": [
+          "identity-loss"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "A relic preserves civilizations by absorbing their inhabitants into itself."
+      },
+      {
+        "id": "original-concept:5:0",
+        "example_id": "original-concept:5",
+        "legacy_index": 0,
+        "legacy_coordinate": "W05.H04.P06",
+        "name": "The Audience Effect",
+        "type": "original",
+        "axes": {
+          "K": "collective",
+          "W": "social-system",
+          "V": "body",
+          "H": "transforms",
+          "P": "entertainment-test",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Collective perception",
+          "operation": "transforms",
+          "affected_subject": "Observed people",
+          "threatened_principle": "body",
+          "consequence": "Bodies become forms audiences find engaging"
+        },
+        "tags": [],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "Collective perception physically rewrites people into whatever an audience finds engaging."
+      },
+      {
+        "id": "the-wired:1",
+        "example_id": "the-wired",
+        "legacy_index": 1,
+        "legacy_coordinate": "W02.H05.P02",
+        "name": "The Wired (Serial Experiments Lain)",
+        "type": "related",
+        "axes": {
+          "K": "system",
+          "W": "information",
+          "V": "knowledge",
+          "H": "transmits",
+          "P": "propagation",
+          "E": "recursive",
+          "I": "emergent"
+        },
+        "relation": {
+          "source": "Network",
+          "operation": "transmits",
+          "affected_subject": "Users",
+          "threatened_principle": "knowledge",
+          "consequence": "Information spreads through connections"
+        },
+        "tags": [
+          "distributed",
+          "posthuman",
+          "recursive"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "A supernatural curse propagates through information."
+      },
+      {
+        "id": "the-wired:2",
+        "example_id": "the-wired",
+        "legacy_index": 2,
+        "legacy_coordinate": "W03.H04.P05",
+        "name": "The Wired (Serial Experiments Lain)",
+        "type": "related",
+        "axes": {
+          "K": "system",
+          "W": "mind-body",
+          "V": "identity",
+          "H": "transforms",
+          "P": "preservation",
+          "E": "recursive",
+          "I": "emergent"
+        },
+        "relation": {
+          "source": "Network",
+          "operation": "transforms",
+          "affected_subject": "Connected minds",
+          "threatened_principle": "identity",
+          "consequence": "Personal continuity is destabilized"
+        },
+        "tags": [
+          "distributed",
+          "identity-loss",
+          "posthuman",
+          "recursive"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "The continuity and preservation of consciousness become uncertain."
+      },
+      {
+        "id": "the-wired:3",
+        "example_id": "the-wired",
+        "legacy_index": 3,
+        "legacy_coordinate": "W05.H06.P06",
+        "name": "The Wired (Serial Experiments Lain)",
+        "type": "related",
+        "axes": {
+          "K": "system",
+          "W": "social-system",
+          "V": "knowledge",
+          "H": "obscures",
+          "P": "entertainment-test",
+          "E": "recursive",
+          "I": "emergent"
+        },
+        "relation": {
+          "source": "Network",
+          "operation": "obscures",
+          "affected_subject": "Users",
+          "threatened_principle": "knowledge",
+          "consequence": "World knowledge becomes unreliable; entertainment not established"
+        },
+        "tags": [
+          "distributed",
+          "posthuman",
+          "recursive"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "A constructed worldview is maintained as entertainment."
+      },
+      {
+        "id": "the-wired:4",
+        "example_id": "the-wired",
+        "legacy_index": 4,
+        "legacy_coordinate": "W04.H03.P06",
+        "name": "The Wired (Serial Experiments Lain)",
+        "type": "related",
+        "axes": {
+          "K": "system",
+          "W": "artificial-system",
+          "V": "agency",
+          "H": "directs",
+          "P": "entertainment-test",
+          "E": "recursive",
+          "I": "emergent"
+        },
+        "relation": {
+          "source": "Network",
+          "operation": "directs",
+          "affected_subject": "Users",
+          "threatened_principle": "agency",
+          "consequence": "Networked control is a possible reading"
+        },
+        "tags": [
+          "distributed",
+          "posthuman",
+          "recursive"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "A simulation host creates adventures and directs their conditions."
+      },
+      {
+        "id": "the-wired:5",
+        "example_id": "the-wired",
+        "legacy_index": 5,
+        "legacy_coordinate": "W05.H03.P04",
+        "name": "The Wired (Serial Experiments Lain)",
+        "type": "related",
+        "axes": {
+          "K": "system",
+          "W": "social-system",
+          "V": "social-status",
+          "H": "directs",
+          "P": "power-order",
+          "E": "recursive",
+          "I": "emergent"
+        },
+        "relation": {
+          "source": "Network",
+          "operation": "directs",
+          "affected_subject": "Users",
+          "threatened_principle": "social-status",
+          "consequence": "Consensus affects recognition"
+        },
+        "tags": [
+          "distributed",
+          "posthuman",
+          "recursive"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "Collective judgments impose social conformity."
+      },
+      {
+        "id": "the-wired:6",
+        "example_id": "the-wired",
+        "legacy_index": 6,
+        "legacy_coordinate": "W03.H00.P04",
+        "name": "The Wired (Serial Experiments Lain)",
+        "type": "related",
+        "axes": {
+          "K": "place",
+          "W": "mind-body",
+          "V": "reality",
+          "H": "confines",
+          "P": "power-order",
+          "E": "recursive",
+          "I": "emergent"
+        },
+        "relation": {
+          "source": "Virtual domain",
+          "operation": "confines",
+          "affected_subject": "Inhabitants",
+          "threatened_principle": "reality",
+          "consequence": "Nested worlds create confinement as an analogy"
+        },
+        "tags": [
+          "distributed",
+          "posthuman",
+          "recursive"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "Nested realities make orientation and control uncertain."
+      },
+      {
+        "id": "the-wired:7",
+        "example_id": "the-wired",
+        "legacy_index": 7,
+        "legacy_coordinate": "W04.H08.P02",
+        "name": "The Wired (Serial Experiments Lain)",
+        "type": "related",
+        "axes": {
+          "K": "system",
+          "W": "artificial-system",
+          "V": "identity",
+          "H": "assimilates",
+          "P": "propagation",
+          "E": "recursive",
+          "I": "emergent"
+        },
+        "relation": {
+          "source": "Network",
+          "operation": "assimilates",
+          "affected_subject": "Connected minds",
+          "threatened_principle": "identity",
+          "consequence": "Distinctions among minds dissolve"
+        },
+        "tags": [
+          "distributed",
+          "identity-loss",
+          "posthuman",
+          "recursive"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "A collective absorbs individuals in pursuit of expansion and perfection."
+      },
+      {
+        "id": "the-wired:8",
+        "example_id": "the-wired",
+        "legacy_index": 8,
+        "legacy_coordinate": "W02.H08.P00",
+        "name": "The Wired (Serial Experiments Lain)",
+        "type": "related",
+        "axes": {
+          "K": "system",
+          "W": "information",
+          "V": "identity",
+          "H": "assimilates",
+          "P": "unknown",
+          "E": "recursive",
+          "I": "emergent"
+        },
+        "relation": {
+          "source": "Network",
+          "operation": "assimilates",
+          "affected_subject": "Connected minds",
+          "threatened_principle": "identity",
+          "consequence": "Identity boundaries dissolve"
+        },
+        "tags": [
+          "distributed",
+          "identity-loss",
+          "posthuman",
+          "recursive"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "A reading of the network through dissolving boundaries between identities."
+      },
+      {
+        "id": "g-man:1",
+        "example_id": "g-man",
+        "legacy_index": 1,
+        "legacy_coordinate": "W06.H03.P04",
+        "name": "G-Man",
+        "type": "related",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "directs",
+          "P": "power-order",
+          "E": "concealed",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "G-Man",
+          "operation": "directs",
+          "affected_subject": "Subjects",
+          "threatened_principle": "agency",
+          "consequence": "Sovereign intervention overlaps narrative control"
+        },
+        "tags": [
+          "coercive",
+          "opaque",
+          "transcendent"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "A dominant intelligence imposes its authority."
+      },
+      {
+        "id": "g-man:2",
+        "example_id": "g-man",
+        "legacy_index": 2,
+        "legacy_coordinate": "W06.H03.P00",
+        "name": "G-Man",
+        "type": "related",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "directs",
+          "P": "unknown",
+          "E": "concealed",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "G-Man",
+          "operation": "directs",
+          "affected_subject": "Subjects",
+          "threatened_principle": "agency",
+          "consequence": "Opaque interventions constrain choices"
+        },
+        "tags": [
+          "coercive",
+          "opaque",
+          "transcendent"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "A reading centered on opaque intervention rather than a known ultimate motive."
+      },
+      {
+        "id": "am:1",
+        "example_id": "am",
+        "legacy_index": 1,
+        "legacy_coordinate": "W06.H03.P04",
+        "name": "AM",
+        "type": "related",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "directs",
+          "P": "power-order",
+          "E": "observable",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "AM",
+          "operation": "directs",
+          "affected_subject": "Captives",
+          "threatened_principle": "agency",
+          "consequence": "Artificial agent acts as sovereign"
+        },
+        "tags": [
+          "coercive",
+          "helplessness"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "A dominant intelligence imposes its authority."
+      },
+      {
+        "id": "am:2",
+        "example_id": "am",
+        "legacy_index": 2,
+        "legacy_coordinate": "W04.H03.P04",
+        "name": "AM",
+        "type": "related",
+        "axes": {
+          "K": "agent",
+          "W": "artificial-system",
+          "V": "agency",
+          "H": "directs",
+          "P": "power-order",
+          "E": "observable",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "AM",
+          "operation": "directs",
+          "affected_subject": "Captives",
+          "threatened_principle": "agency",
+          "consequence": "Computational control constrains choices"
+        },
+        "tags": [
+          "coercive",
+          "helplessness"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "A machine exercising control over its captives."
+      },
+      {
+        "id": "death:1",
+        "example_id": "death",
+        "legacy_index": 1,
+        "legacy_coordinate": "W04.H01.P01",
+        "name": "Death",
+        "type": "related",
+        "axes": {
+          "K": "law",
+          "W": "artificial-system",
+          "V": "causality",
+          "H": "enforces",
+          "P": "rule-execution",
+          "E": "observable",
+          "I": "impersonal"
+        },
+        "relation": {
+          "source": "Rule-like Death",
+          "operation": "enforces",
+          "affected_subject": "Survivors",
+          "threatened_principle": "causality",
+          "consequence": "Procedural correction; artificial system is analogy"
+        },
+        "tags": [
+          "deterministic",
+          "fatalistic"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "A formal system executes its rules regardless of human suffering; ultimate purpose is not established by that function."
+      },
+      {
+        "id": "death:2",
+        "example_id": "death",
+        "legacy_index": 2,
+        "legacy_coordinate": "W01.H01.P01",
+        "name": "Death",
+        "type": "related",
+        "axes": {
+          "K": "law",
+          "W": "natural-law",
+          "V": "causality",
+          "H": "enforces",
+          "P": "rule-execution",
+          "E": "observable",
+          "I": "impersonal"
+        },
+        "relation": {
+          "source": "Death's correction rule",
+          "operation": "enforces",
+          "affected_subject": "Survivors",
+          "threatened_principle": "causality",
+          "consequence": "Causality is corrected by rule"
+        },
+        "tags": [
+          "deterministic",
+          "fatalistic"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "Death as a rule-like correction of disrupted causality; motive remains unconfirmed."
+      },
+      {
+        "id": "the-oldest-house:1",
+        "example_id": "the-oldest-house",
+        "legacy_index": 1,
+        "legacy_coordinate": "W03.H04.P00",
+        "name": "The Oldest House",
+        "type": "related",
+        "axes": {
+          "K": "place",
+          "W": "mind-body",
+          "V": "space",
+          "H": "transforms",
+          "P": "unknown",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Anomalous building",
+          "operation": "transforms",
+          "affected_subject": "Occupants",
+          "threatened_principle": "space",
+          "consequence": "Transformational analogy better grounded in spatial change"
+        },
+        "tags": [
+          "liminal",
+          "non-euclidean"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "Boundaries between organisms and environment are recombined."
+      },
+      {
+        "id": "the-oldest-house:2",
+        "example_id": "the-oldest-house",
+        "legacy_index": 2,
+        "legacy_coordinate": "W00.H04.P00",
+        "name": "The Oldest House",
+        "type": "related",
+        "axes": {
+          "K": "place",
+          "W": "space-time",
+          "V": "space",
+          "H": "transforms",
+          "P": "unknown",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Anomalous building",
+          "operation": "transforms",
+          "affected_subject": "Occupants",
+          "threatened_principle": "space",
+          "consequence": "Spatial arrangement changes"
+        },
+        "tags": [
+          "liminal",
+          "non-euclidean"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "An anomalous building whose spatial arrangement can change."
+      },
+      {
+        "id": "scp-3008:1",
+        "example_id": "scp-3008",
+        "legacy_index": 1,
+        "legacy_coordinate": "W04.H01.P01",
+        "name": "SCP-3008",
+        "type": "related",
+        "axes": {
+          "K": "place",
+          "W": "artificial-system",
+          "V": "space",
+          "H": "enforces",
+          "P": "rule-execution",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Anomalous store",
+          "operation": "enforces",
+          "affected_subject": "Visitors",
+          "threatened_principle": "space",
+          "consequence": "Rule-like confinement; artificial system is analogy"
+        },
+        "tags": [
+          "isolation",
+          "liminal"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "A formal system executes its rules regardless of human suffering; ultimate purpose is not established by that function."
+      },
+      {
+        "id": "faust:1",
+        "example_id": "faust",
+        "legacy_index": 1,
+        "legacy_coordinate": "W06.H01.P06",
+        "name": "Faust",
+        "type": "related",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "enforces",
+          "P": "entertainment-test",
+          "E": "observable",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Mephistophelean counterpart",
+          "operation": "enforces",
+          "affected_subject": "Faust",
+          "threatened_principle": "agency",
+          "consequence": "Contract conditions act as imposed tests"
+        },
+        "tags": [
+          "conditional",
+          "sacrificial"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "An external mechanism imposes an ethical test."
+      },
+      {
+        "id": "faust:2",
+        "example_id": "faust",
+        "legacy_index": 2,
+        "legacy_coordinate": "W06.H03.P04",
+        "name": "Faust",
+        "type": "related",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "directs",
+          "P": "power-order",
+          "E": "observable",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Mephistophelean counterpart",
+          "operation": "directs",
+          "affected_subject": "Faust",
+          "threatened_principle": "agency",
+          "consequence": "Pact places choices under another's authority"
+        },
+        "tags": [
+          "conditional",
+          "sacrificial"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "A dominant intelligence imposes its authority."
+      },
+      {
+        "id": "faust:3",
+        "example_id": "faust",
+        "legacy_index": 3,
+        "legacy_coordinate": "W06.H09.P07",
+        "name": "Faust",
+        "type": "related",
+        "axes": {
+          "K": "agent",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "bargains",
+          "P": "exchange",
+          "E": "observable",
+          "I": "intentional"
+        },
+        "relation": {
+          "source": "Mephistophelean counterpart",
+          "operation": "bargains",
+          "affected_subject": "Faust",
+          "threatened_principle": "agency",
+          "consequence": "Direct counterpart offers bargain"
+        },
+        "tags": [
+          "conditional",
+          "sacrificial"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "The pact interpreted through an entity offering a bargain, not an artifact."
+      },
+      {
+        "id": "puzzle-box:1",
+        "example_id": "puzzle-box",
+        "legacy_index": 1,
+        "legacy_coordinate": "W05.H01.P05",
+        "name": "Puzzle box",
+        "type": "related",
+        "axes": {
+          "K": "collective",
+          "W": "social-system",
+          "V": "body",
+          "H": "enforces",
+          "P": "preservation",
+          "E": "observable",
+          "L": "adjacent"
+        },
+        "relation": {
+          "source": "Cenobites",
+          "operation": "enforces",
+          "affected_subject": "User",
+          "threatened_principle": "body",
+          "consequence": "Ritualized conditions impose bodily consequences"
+        },
+        "tags": [
+          "conditional",
+          "ritualistic"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "Prescribed ritual is intended to preserve an existing order."
+      },
+      {
+        "id": "puzzle-box:2",
+        "example_id": "puzzle-box",
+        "legacy_index": 2,
+        "legacy_coordinate": "W03.H04.P00",
+        "name": "Puzzle box",
+        "type": "related",
+        "axes": {
+          "K": "collective",
+          "W": "mind-body",
+          "V": "body",
+          "H": "transforms",
+          "P": "unknown",
+          "E": "observable",
+          "L": "adjacent"
+        },
+        "relation": {
+          "source": "Cenobites",
+          "operation": "transforms",
+          "affected_subject": "User",
+          "threatened_principle": "body",
+          "consequence": "Bodies are changed; box is a gateway not actor"
+        },
+        "tags": [
+          "conditional",
+          "ritualistic"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "Boundaries between organisms and environment are recombined."
+      },
+      {
+        "id": "puzzle-box:3",
+        "example_id": "puzzle-box",
+        "legacy_index": 3,
+        "legacy_coordinate": "W07.H05.P00",
+        "name": "Puzzle box",
+        "type": "related",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "reality",
+          "H": "transmits",
+          "P": "unknown",
+          "E": "observable",
+          "L": "adjacent"
+        },
+        "relation": {
+          "source": "Puzzle box",
+          "operation": "transmits",
+          "affected_subject": "User",
+          "threatened_principle": "reality",
+          "consequence": "Box opens access to another domain"
+        },
+        "tags": [
+          "conditional",
+          "ritualistic"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "The box interpreted as a channel to another domain; this is a secondary analogy."
+      },
+      {
+        "id": "the-monkey-s-paw:1",
+        "example_id": "the-monkey-s-paw",
+        "legacy_index": 1,
+        "legacy_coordinate": "W01.H01.P03",
+        "name": "The Monkey’s Paw",
+        "type": "related",
+        "axes": {
+          "K": "law",
+          "W": "natural-law",
+          "V": "causality",
+          "H": "enforces",
+          "P": "defense-feeding",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Wish consequence rule",
+          "operation": "enforces",
+          "affected_subject": "Wish makers",
+          "threatened_principle": "causality",
+          "consequence": "Fulfilment obeys twisted causal conditions"
+        },
+        "tags": [
+          "conditional",
+          "fatalistic"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "Calamity punishes pursuit as an automatic defense."
+      },
+      {
+        "id": "the-monkey-s-paw:2",
+        "example_id": "the-monkey-s-paw",
+        "legacy_index": 2,
+        "legacy_coordinate": "W06.H01.P06",
+        "name": "The Monkey’s Paw",
+        "type": "related",
+        "axes": {
+          "K": "law",
+          "W": "entity-force",
+          "V": "agency",
+          "H": "enforces",
+          "P": "entertainment-test",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Wish consequence rule",
+          "operation": "enforces",
+          "affected_subject": "Wish makers",
+          "threatened_principle": "agency",
+          "consequence": "Imposed moral test is an interpretation"
+        },
+        "tags": [
+          "conditional",
+          "fatalistic"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "An external mechanism imposes an ethical test."
+      },
+      {
+        "id": "the-monkey-s-paw:3",
+        "example_id": "the-monkey-s-paw",
+        "legacy_index": 3,
+        "legacy_coordinate": "W07.H04.P07",
+        "name": "The Monkey’s Paw",
+        "type": "related",
+        "axes": {
+          "K": "artifact",
+          "W": "artifact",
+          "V": "causality",
+          "H": "transforms",
+          "P": "exchange",
+          "E": "observable"
+        },
+        "relation": {
+          "source": "Paw",
+          "operation": "transforms",
+          "affected_subject": "Wish makers",
+          "threatened_principle": "causality",
+          "consequence": "Reality changes at unintended cost"
+        },
+        "tags": [
+          "conditional",
+          "fatalistic"
+        ],
+        "assessment": "analogy",
+        "profile_basis": "interpretive",
+        "description": "The artifact changes reality in response to wishes at an unintended cost."
+      },
+      {
+        "id": "scp-2000:1",
+        "example_id": "scp-2000",
+        "legacy_index": 1,
+        "legacy_coordinate": "W04.H10.P05",
+        "name": "SCP-2000 — Deus Ex Machina",
+        "type": "researched",
+        "axes": {
+          "K": "system",
+          "W": "artificial-system",
+          "V": "identity",
+          "H": "substitutes",
+          "P": "preservation",
+          "E": "concealed"
+        },
+        "relation": {
+          "source": "Reconstruction system",
+          "operation": "substitutes",
+          "affected_subject": "Human population",
+          "threatened_principle": "identity",
+          "consequence": "Separate replacement bodies and memories recreate civilization"
+        },
+        "tags": [
+          "identity-loss",
+          "posthuman",
+          "restorative"
+        ],
+        "assessment": "core",
+        "profile_basis": "interpretive",
+        "description": "The reconstruction system restores humanity through replacement bodies and implanted memories. H10 distinguishes substitution from the earlier transformation reading."
+      }
+    ],
+    "note": "Interpretive overlay; legacy W/H/P mappings, evidence and D facets remain unchanged. I and L are optional projections; missing classification does not equal a negative claim. E describes subject access, not source reliability. Unmapped and generated prompts are speculative."
+  }
 }

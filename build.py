@@ -125,6 +125,43 @@ for example in data['examples']:
             assert lead_by_id[m['lead_id']]['review_status'] == 'promoted' and lead_by_id[m['lead_id']]['example_id'] == example['id']
             assert coordinate(m) == coordinate(lead_by_id[m['lead_id']]['mapping'])
 
+# Validate the v0.3.0 overlay without changing the legacy axis product.
+creative = data['creative']
+assert creative['schema_version'] == data['version'] == '0.3.0'
+assert creative['axis_order'] == ['K','W','V','H','P','E','I','L']
+registry = {prefixes[k]: dims[k] for k in keys} | creative['dimensions']
+assert set(registry) == set(creative['axis_order'])
+for pre, values in registry.items():
+    unique_ids(values)
+    assert len({v['code'] for v in values}) == len(values)
+    assert all(re.fullmatch(pre + r'\d{2,}', v['code']) and v['label'] for v in values)
+tag_values = creative['tag_registry']['values']
+unique_ids(tag_values)
+assert creative['tag_registry']['prefix'] == facets['prefix']
+assert len({t['code'] for t in tag_values}) == len(tag_values)
+assert all(re.fullmatch(r'D\d{2,}', t['code']) and t['family'] for t in tag_values)
+assert [(v['id'],v['code']) for v in tag_values[:len(facets['values'])]] == [(v['id'],v['code']) for v in facets['values']]
+valid_tags = {t['id'] for t in tag_values}
+records = creative['records']
+expected = {(e['id'], i) for e in data['examples'] for i in range(len(e['mappings']))} | {(f'original-concept:{i+1}',0) for i in range(len(data['concepts']))}
+assert len(records) == len(expected) == len({r['id'] for r in records})
+assert {(r['example_id'],r['legacy_index']) for r in records} == expected
+for r in records:
+    xid, i = r['example_id'],r['legacy_index']
+    assert r['id'] == f'{xid}:{i}' and r['profile_basis'] == 'interpretive'
+    m = data['concepts'][int(xid.split(':')[1])-1]['mapping'] if xid.startswith('original-concept:') else examples_by_id[xid]['mappings'][i]
+    assert r['legacy_coordinate'] == '.'.join(next(v['code'] for v in dims[k] if v['id']==m[k]) for k in keys)
+    a = r['axes']
+    assert {'K','W','V','H','P'} <= set(a) <= set(registry)
+    assert all(a[prefixes[k]] == m[k] for k in keys)
+    assert all(v in {x['id'] for x in registry[k]} for k,v in a.items())
+    rel = r['relation']
+    assert all(isinstance(rel.get(k),str) and rel[k] for k in ('source','operation','affected_subject','threatened_principle','consequence'))
+    assert rel['operation']==a['H'] and rel['threatened_principle']==a['V']
+    assert len(set(r['tags'])) == len(r['tags']) and set(r['tags']) <= valid_tags and set(m.get('facets',[])) <= set(r['tags'])
+    assert r['assessment'] in {'core','adjacent','uncertain','analogy'}
+print(f'Validated {len(records)} extended relational mappings and {len(tag_values)} tags.')
+
 combos = list(itertools.product(*(dims[k] for k in keys)))
 addresses = {'.'.join(v['code'] for v in row) for row in combos}
 semantic = {'.'.join(prefixes[k] + ':' + v['id'] for k, v in zip(keys, row)) for row in combos}
@@ -132,7 +169,8 @@ assert len(addresses) == len(semantic) == len(combos)
 template = (root / 'template.html').read_text(encoding='utf-8')
 assert template.count('__ONTOLOGY_DATA__') == 1
 payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', chr(92) + 'u003c')
-output = template.replace('__ONTOLOGY_DATA__', payload)
+assert template.count('__CREATIVE_SECTION__') == template.count('__CREATIVE_SCRIPT__') == 1
+output = template.replace('__ONTOLOGY_DATA__', payload).replace('__CREATIVE_SECTION__', (root/'creative-section.html').read_text(encoding='utf-8')).replace('__CREATIVE_SCRIPT__', (root/'creative.js').read_text(encoding='utf-8'))
 dest = root / 'index.html'
 if '--check' in sys.argv:
     assert dest.read_text(encoding='utf-8') == output, 'Run python3 build.py'
