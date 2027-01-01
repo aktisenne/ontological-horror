@@ -1,0 +1,22 @@
+<section id="cloud" class="panel">
+  <div class="spacebar"><h2>Ontology cloud</h2><p id="oc-count" aria-live="polite"></p></div>
+  <p>Each point is an interpretive mapping, not a fictional universe. Nearby points share categorical properties; rotate the projection to explore the structure.</p>
+  <div class="oc-controls">
+    <div><label for="oc-search">Find an example</label><input id="oc-search" placeholder="Borg, Backrooms, ECHO…"></div>
+    <div><label for="oc-color">Color by</label><select id="oc-color"></select></div>
+    <div><label for="oc-tag">Tag</label><select id="oc-tag"><option value="">All tags</option></select></div>
+    <div><label for="oc-type">Mapping status</label><select id="oc-type"><option value="">All mappings</option><option>primary</option><option>researched</option><option>related</option><option>original</option></select></div>
+  </div>
+  <div class="spacebar"><div id="oc-axes" class="creative-tags" aria-label="Dimensions included in projection"></div><button id="oc-reset">Reset view</button></div>
+  <div class="oc-layout">
+    <div class="oc-stage">
+      <div class="spacebar oc-toolbar"><div><button id="oc-rotate-left" aria-label="Rotate left">↶</button> <button id="oc-rotate-right" aria-label="Rotate right">↷</button> <button id="oc-rotate-up" aria-label="Tilt up">↑</button> <button id="oc-rotate-down" aria-label="Tilt down">↓</button></div><div><button id="oc-mode">Switch to 2D</button> <button id="oc-in" aria-label="Zoom in">+</button> <button id="oc-out" aria-label="Zoom out">−</button></div></div>
+      <canvas id="oc-canvas" tabindex="0" aria-label="Interactive ontology point cloud. Drag to rotate, use arrow keys to rotate, select examples using the list below."></canvas>
+      <div id="oc-tooltip" hidden></div>
+      <p class="oc-foot" id="oc-variance"></p>
+    </div>
+    <aside class="oc-inspector"><label for="oc-pick">Select mapping</label><select id="oc-pick"><option value="">Choose a point</option></select><div id="oc-inspect" aria-live="polite"><p>Select a point to inspect its complete ontology and nearest neighbors.</p></div></aside>
+  </div>
+  <div id="oc-legend" class="oc-legend"></div>
+  <details><summary>How the projection works</summary><p>One-hot encode the selected categorical axes with equal axis weights, then project the full fixed dataset to its first three principal components (PCA). Filtering hides points without moving the others. Missing and explicitly unresolved values are shown as hollow markers and encoded as unknown, not as evidence of similarity. Exact coincident projections receive small display-only offsets. The nearest-neighbor list uses categorical mismatch among mutually known selected axes, not screen distance. Tags are filters, not coordinates. This is a lossy view of the ontology, not a metric of horror severity or a claim that the clusters are natural kinds.</p></details>
+</section>

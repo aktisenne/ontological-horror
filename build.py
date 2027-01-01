@@ -170,7 +170,9 @@ template = (root / 'template.html').read_text(encoding='utf-8')
 assert template.count('__ONTOLOGY_DATA__') == 1
 payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', chr(92) + 'u003c')
 assert template.count('__CREATIVE_SECTION__') == template.count('__CREATIVE_SCRIPT__') == 1
+assert template.count('__CLOUD_SECTION__') == template.count('__CLOUD_SCRIPT__') == 1
 output = template.replace('__ONTOLOGY_DATA__', payload).replace('__CREATIVE_SECTION__', (root/'creative-section.html').read_text(encoding='utf-8')).replace('__CREATIVE_SCRIPT__', (root/'creative.js').read_text(encoding='utf-8'))
+output = output.replace('__CLOUD_SECTION__', (root/'cloud-section.html').read_text(encoding='utf-8')).replace('__CLOUD_SCRIPT__', (root/'cloud.js').read_text(encoding='utf-8'))
 dest = root / 'index.html'
 if '--check' in sys.argv:
     assert dest.read_text(encoding='utf-8') == output, 'Run python3 build.py'

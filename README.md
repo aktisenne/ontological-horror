@@ -1,6 +1,10 @@
-# Ontological Horror Atlas v0.3.0
+# Ontological Horror Atlas v0.3.1
 
 An experimental taxonomy of fictional horror in which reality itself threatens or destabilizes its inhabitants. [Explore the atlas](https://aktisenne.github.io/ontological-horror/) or open `index.html` offline.
+
+## Ontology cloud (v0.3.1)
+
+Interactive 3D/2D PCA of the 125 mapping records. Toggle any of the eight categorical axes, color by an axis or mapping status, filter by tag or text, rotate and zoom, inspect exact profiles and compare categorical nearest neighbors. One-hot features give each axis equal raw mismatch weight; unknowns have an explicit unresolved bucket. Points retain fixed positions when filtering; three components are a lossy view, not a natural-kind or severity metric. The v0.3.0 ontology schema and creative explorer are unchanged.
 
 ## Creative engine (v0.3.0)
 
