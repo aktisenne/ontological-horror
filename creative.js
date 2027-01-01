@@ -103,6 +103,7 @@
     el('detail').append(graph,node('h4','Speculative writing prompt'),node('p',lastPrompt,'creative-prompt'));
     for(const w of cautions(a))el('detail').append(node('p','Coherence check: '+w,'creative-warning'));
     if(!cautions(a).length)el('detail').append(node('p','No heuristic warning; coherence still requires creative review.','note'));
+    el('detail').append(button('Save as workspace draft',()=>document.dispatchEvent(new CustomEvent('atlas:save-concept',{detail:{selected_axes:{...a},tags:[...currentTags],prompt:lastPrompt}}))));
     const matches=fullMatches.length?fullMatches:C.records.map(r=>({r,d:active.reduce((n,k)=>n+(r.axes[k]===a[k]?0:1),0)})).sort((x,y)=>x.d-y.d).slice(0,5).map(x=>x.r);
     el('detail').append(node('h4',fullMatches.length?'Exact examples':'Closest mapped examples (Hamming distance)'));
     for(const r of matches.slice(0,12))el('detail').append(button(r.name+' · Δ'+active.reduce((n,k)=>n+(r.axes[k]===a[k]?0:1),0),()=>showRecord(r)));
@@ -116,6 +117,7 @@
     d.append(graph,node('p','Legacy: '+r.legacy_coordinate+' · Tags: '+(r.tags.join(', ')||'none')),node('p',r.description||''));
     if(r.evidence_basis)d.append(node('p',r.evidence_basis));
     for(const s of legacy?.sources||[]){const a=node('a',s.title+(s.quality?' ['+s.quality+']':''));a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';d.append(a,node('br'))}
+    d.append(button('Pin mapping',()=>window.AtlasWorkspace?.toggle(r.id)));
     d.append(button('Use mapped axes in explorer',()=>{filters=Object.fromEntries(active.filter(k=>r.axes[k]).map(k=>[k,r.axes[k]]));fillFilters();el('query').value=format(filters,active.filter(k=>filters[k]),true);page=0;render();if(active.every(k=>r.axes[k]))inspect(r.axes)}));d.scrollIntoView({block:'nearest',behavior:'smooth'})
   }
   function sample(empty){const s=calc(), n=empty?s.count-s.occupied.length:s.count;if(!n){el('error').textContent='No combinations available';return}const rank=Math.floor(Math.random()*n);inspect(at(empty?missingIndex(rank,s.occupied):rank,s.ds))}

@@ -1,6 +1,18 @@
-# Ontological Horror Atlas v0.3.3
+# Ontological Horror Atlas v0.4.0
 
 An experimental taxonomy of fictional horror in which reality itself threatens or destabilizes its inhabitants. [Explore the atlas](https://aktisenne.github.io/ontological-horror/) or open `index.html` offline.
+
+## Research workspace (v0.4.0)
+
+The atlas is now a three-mode workspace with a shared selection and local research notebook. Explore retains the categorical point cloud, 2D/3D PCA, UMAP, t-SNE, source confidence, tags and axis toggles. Shift-click points, pin a mapping in the inspector, pin the visible result set, or draw a lasso on the projected screen. Lasso replaces the selection unless Shift is held; switching projections and filtering preserve pins. The lasso selects displayed point positions (including overlap offsets), not a region of the original eight-dimensional space.
+
+Research provides a paginated, searchable catalog with source provenance and relational inspection; Compare / cluster shows all eight axes side by side for the first six pinned records, pairwise known-axis overlap for two records, and distributions over the **entire** selection. Unknown values are excluded from known-value proportions. The cluster summary describes a user-selected group, not automatic clustering. Coverage, research leads and legacy taxonomy remain accessible as separate research views.
+
+Create includes the existing combination explorer and locally editable concept drafts. Drafts can retain pinned parent mapping IDs, generated coordinates, theme tags, a prompt and notes. Collections, selections, drafts and research notes persist in local browser storage; export/import full workspace JSON for backups and portability. Data stay on the device, with no account or server sync. Import replaces the current local workspace only after confirmation and drops unavailable record IDs.
+
+The underlying v0.3.3 ontology is unchanged. The next iterations can add ranked gap discovery, alternative distance metrics/axis weighting, automatic cluster detection and creative genealogy operations. These are not implemented in v0.4.0.
+
+Run `python3 build.py && python3 build.py --check`, `node test-workspace.js` and `node test-cloud.js`. An optional local Chromium smoke script (`node browser-smoke.js`) requires Playwright and a Chromium executable; set `CHROMIUM_PATH` when needed. The static site remains dependency-free and works offline.
 
 ## Atlas expansion (v0.3.3)
 

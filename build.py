@@ -173,7 +173,16 @@ assert template.count('__CREATIVE_SECTION__') == template.count('__CREATIVE_SCRI
 assert template.count('__CLOUD_SECTION__') == template.count('__CLOUD_SCRIPT__') == 1
 output = template.replace('__ONTOLOGY_DATA__', payload).replace('__CREATIVE_SECTION__', (root/'creative-section.html').read_text(encoding='utf-8')).replace('__CREATIVE_SCRIPT__', (root/'creative.js').read_text(encoding='utf-8'))
 output = output.replace('__CLOUD_SECTION__', (root/'cloud-section.html').read_text(encoding='utf-8')).replace('__CLOUD_SCRIPT__', (root/'cloud.js').read_text(encoding='utf-8'))
-dest = root / 'index.html'
+for placeholder, filename in {
+    '__WORKSPACE_CSS__': 'workspace.css',
+    '__WORKSPACE_SIDE__': 'workspace-side.html',
+    '__WORKSPACE_RESEARCH__': 'workspace-research.html',
+    '__WORKSPACE_CREATIVE__': 'workspace-creative.html',
+    '__WORKSPACE_SCRIPT__': 'workspace.js',
+}.items():
+    assert output.count(placeholder) == 1
+    output = output.replace(placeholder, (root / filename).read_text(encoding='utf-8'))
+dest = root / 'index.html' 
 if '--check' in sys.argv:
     assert dest.read_text(encoding='utf-8') == output, 'Run python3 build.py'
 else:

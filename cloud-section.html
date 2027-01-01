@@ -1,6 +1,6 @@
 <section id="cloud" class="panel">
   <div class="spacebar"><h2>Ontology cloud</h2><p id="oc-count" aria-live="polite"></p></div>
-  <p>Each point is an interpretive mapping, not a fictional universe. Nearby points share categorical properties; rotate the projection to explore the structure.</p>
+  <p class="ws-stat">Explore 8 categorical axes. Click to inspect, Shift-click to pin, or lasso a group for comparison.</p>
   <div class="oc-projection-controls">
     <div><label for="oc-method">Projection method</label><select id="oc-method"><option value="pca">PCA — linear baseline</option><option value="umap">UMAP — neighborhood graph</option><option value="tsne">t-SNE — local similarities</option></select></div>
     <div id="oc-parameters" hidden>
@@ -15,16 +15,17 @@
     <div><label for="oc-type">Mapping status</label><select id="oc-type"><option value="">All mappings</option><option>primary</option><option>researched</option><option>related</option><option>original</option></select></div>
     <div><label for="oc-confidence">Mapping confidence</label><select id="oc-confidence"><option value="">All confidence levels</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low (provisional)</option><option value="unrated">Unrated</option></select></div>
   </div>
-  <div class="spacebar"><div id="oc-axes" class="creative-tags" aria-label="Dimensions included in projection"></div><button id="oc-reset">Reset view</button></div>
+  <details class="ws-inline-details"><summary>Projection dimensions &amp; advanced settings</summary><div id="oc-axes" class="creative-tags" aria-label="Dimensions included in projection"></div></details>
   <div class="oc-layout">
     <div class="oc-stage">
-      <div class="spacebar oc-toolbar"><div><button id="oc-rotate-left" aria-label="Rotate left">↶</button> <button id="oc-rotate-right" aria-label="Rotate right">↷</button> <button id="oc-rotate-up" aria-label="Tilt up">↑</button> <button id="oc-rotate-down" aria-label="Tilt down">↓</button></div><div><button id="oc-mode">Switch to 2D</button> <button id="oc-in" aria-label="Zoom in">+</button> <button id="oc-out" aria-label="Zoom out">−</button></div></div>
-      <canvas id="oc-canvas" tabindex="0" aria-label="Interactive ontology point cloud. Drag to rotate, use arrow keys to rotate, select examples using the list below."></canvas>
+      <div class="spacebar oc-toolbar"><div><button id="oc-lasso" class="ws-toggle" aria-pressed="false">Lasso</button> <button id="oc-add-visible">Pin visible</button> <button id="oc-reset">Reset view</button></div><div><button id="oc-rotate-left" aria-label="Rotate left">↶</button> <button id="oc-rotate-right" aria-label="Rotate right">↷</button> <button id="oc-rotate-up" aria-label="Tilt up">↑</button> <button id="oc-rotate-down" aria-label="Tilt down">↓</button></div><div><button id="oc-mode">Switch to 2D</button> <button id="oc-in" aria-label="Zoom in">+</button> <button id="oc-out" aria-label="Zoom out">−</button></div></div>
+      <canvas id="oc-canvas" tabindex="0" aria-label="Interactive ontology point cloud. Drag to rotate, Shift-click to pin, or use Lasso to select a group. Use arrow keys to rotate and the mapping list for keyboard selection."></canvas>
       <div id="oc-tooltip" hidden></div>
       <p class="oc-foot" id="oc-variance" aria-live="polite"></p><p class="oc-foot" id="oc-fidelity"></p>
     </div>
     <aside class="oc-inspector"><label for="oc-pick">Select mapping</label><select id="oc-pick"><option value="">Choose a point</option></select><div id="oc-inspect" aria-live="polite"><p>Select a point to inspect its complete ontology and nearest neighbors.</p></div></aside>
   </div>
+  <p id="oc-selection-status" class="ws-stat" aria-live="polite"></p>
   <div id="oc-legend" class="oc-legend"></div>
   <details><summary>How the projection works</summary><p>All methods use the same selected one-hot categorical axes with equal mismatch weights. PCA is a linear baseline. UMAP builds an exact fuzzy neighborhood graph and optimizes its full-pair cross-entropy; t-SNE matches Gaussian input affinities to Student-t output affinities. Both nonlinear methods use seeded optimization and independent 2D and 3D embeddings.</p><p>Filtering hides points without moving the others. Low-confidence provisional mappings remain in the full projection; use confidence filtering to hide them, not to refit the embedding. Missing or unknown values are encoded in a separate bucket and shown as hollow markers; shared unknowns may still influence the projection. Exact-ontology neighbors instead compare mutually known axes. Projected neighbors are shown separately. Tags are filters, not coordinates.</p><p>10-neighbor coverage is the share of projected nearest neighbors within the original tenth-neighbor distance, accepting ties. Coarse categorical ties can inflate the score. It is not variance explained or proof of cluster validity. Changing neighborhood size or seed helps check stability. Cluster sizes, spacing and visual gaps are not calibrated distances and may be artifacts of the method.</p><p>See <a href="https://arxiv.org/abs/1802.03426">McInnes et al. (UMAP)</a> and <a href="https://www.jmlr.org/papers/v9/vandermaaten08a.html">van der Maaten &amp; Hinton (t-SNE)</a>.</p></details>
 </section>
