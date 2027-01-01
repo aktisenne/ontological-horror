@@ -139,7 +139,25 @@ function createOntologyCloud(){
     for(const k of keys){if(unknown(a.axes[k])||unknown(b.axes[k]))continue;compared++;if(a.axes[k]!==b.axes[k])mismatch++}
     return {compared,mismatch,distance:compared?mismatch/compared:Infinity}
   }
-  return {project,embed,distance,unknown,inputDistances,fuzzyGraph,tsneAffinities,fidelity};
+  // Screen-space selection; null means invalid gesture, not a valid empty region.
+  function regionSelection(points,path,mode='lasso'){
+    if(path.length<2)return null;
+    const a=path[0],b=path[path.length-1];
+    const xs=path.map(p=>p[0]),ys=path.map(p=>p[1]);
+    if(mode==='box'){
+      if(Math.abs(b[0]-a[0])<6||Math.abs(b[1]-a[1])<6)return null;
+      return points.filter(p=>p.x>=Math.min(a[0],b[0])&&p.x<=Math.max(a[0],b[0])&&p.y>=Math.min(a[1],b[1])&&p.y<=Math.max(a[1],b[1]));
+    }
+    if(path.length<3||Math.max(...xs)-Math.min(...xs)<6||Math.max(...ys)-Math.min(...ys)<6)return null;
+    let area=0;for(let i=0,j=path.length-1;i<path.length;j=i++)area+=xs[j]*ys[i]-xs[i]*ys[j];
+    if(Math.abs(area)<60)return null;
+    return points.filter(p=>{let yes=false;for(let i=0,j=path.length-1;i<path.length;j=i++){
+      const [x,y]=path[i],[u,v]=path[j];
+      if(Math.abs((p.x-u)*(y-v)-(p.y-v)*(x-u))<1e-6&&p.x>=Math.min(x,u)&&p.x<=Math.max(x,u)&&p.y>=Math.min(y,v)&&p.y<=Math.max(y,v))return true;
+      if((y>p.y)!==(v>p.y)&&p.x<(u-x)*(p.y-y)/(v-y)+x)yes=!yes;
+    }return yes});
+  }
+  return {project,embed,distance,unknown,inputDistances,fuzzyGraph,tsneAffinities,fidelity,regionSelection};
 }
 const OntologyCloud=createOntologyCloud();
 if(typeof module!=='undefined'&&module.exports)module.exports=OntologyCloud;
@@ -154,7 +172,7 @@ if(typeof document!=='undefined')(()=>{
   const label=(k,v)=>registry[k]?.find(x=>x.id===v)?.label||v||'Unresolved';
   const canvas=el('canvas'), ctx=canvas.getContext('2d');
   let keys=[...C.axis_order], projection, method='pca', points=[], shown=[], selected=null, hits=[], yaw=.48,pitch=-.30,zoom=1, mode3=true, hover=null;
-  const cache=new Map();let job=0,worker=null;let lasso=false,lassoPath=[];
+  const cache=new Map();let job=0,worker=null;let tool="rotate",lassoPath=[];
   const pinned=()=>new Set(window.AtlasWorkspace?.selected()||[]);
   const legacy=new Map(data.examples.map(e=>[e.id,e.mappings]));
   const confidence=r=>r.confidence||legacy.get(r.example_id)?.[r.legacy_index]?.confidence||'unrated';
@@ -167,7 +185,7 @@ if(typeof document!=='undefined')(()=>{
     const token=++job,dimensions=mode3?3:2,neighborhood=Number(el('neighborhood').value),seed=Number(el('seed').value);
     el('parameters').hidden=method==='pca';el('neighborhood-label').textContent=method==='tsne'?'Perplexity':'Neighbors';
     const cacheKey=[method,dimensions,keys.join(''),method==='pca'?0:neighborhood,method==='pca'?0:seed].join(':');
-    el('variance').textContent='Computing '+methodNames[method]+'…';el('fidelity').textContent='';el('canvas').setAttribute('aria-busy','true');
+    el('variance').textContent='Computing '+methodNames[method]+'…';el('fidelity').textContent='';el('canvas').setAttribute('aria-busy','true');el('add-visible').disabled=true;drag=null;lassoPath=[];
     const request={method,dimensions,neighborhood,seed},activeKeys=[...keys];
     const finish=(result,error)=>{
       if(token!==job)return;
@@ -184,7 +202,7 @@ if(typeof document!=='undefined')(()=>{
         el('fidelity').textContent=projection.fidelity===null?'Neighborhood coverage unavailable':Math.round(projection.fidelity*100)+'% 10-neighbor coverage (ties included)';
         filter();
       }catch(e){el('variance').textContent='Projection failed: '+e.message;el('fidelity').textContent='';points=[];filter()}
-      finally{el('canvas').setAttribute('aria-busy','false')}
+      finally{el('canvas').setAttribute('aria-busy','false');el('add-visible').disabled=false}
     };
     if(method==='pca'||cache.has(cacheKey))finish();else {
       try {
@@ -227,7 +245,7 @@ if(typeof document!=='undefined')(()=>{
     if(focus){for(const p of nearest(selected).slice(0,5)){const t=hits.find(h=>h.r===p.r);if(!t)continue;ctx.strokeStyle='#617b78';ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(focus.x,focus.y);ctx.lineTo(t.x,t.y);ctx.stroke();ctx.setLineDash([])}}
     for(const p of hits){const incomplete=keys.some(k=>OntologyCloud.unknown(p.r.axes[k]));const size=p.r===selected?8:4.5;ctx.beginPath();ctx.arc(p.x,p.y,size,0,2*Math.PI);ctx.fillStyle=incomplete?'#131a19':color(p.r);ctx.fill();ctx.strokeStyle=color(p.r);ctx.lineWidth=incomplete?1.8:1;ctx.stroke();if(pins.has(p.r.id)){ctx.beginPath();ctx.arc(p.x,p.y,8.5,0,2*Math.PI);ctx.strokeStyle='#a5e8b3';ctx.lineWidth=1.4;ctx.stroke()}if(p.r===selected){ctx.beginPath();ctx.arc(p.x,p.y,12,0,2*Math.PI);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke()}}
     if(focus){ctx.font='600 12px system-ui';ctx.fillStyle='#f7f2e4';ctx.fillText(focus.r.name,Math.min(focus.x+13,w-ctx.measureText(focus.r.name).width-5),Math.max(14,focus.y-12))}
-    if(lassoPath.length>1){ctx.beginPath();ctx.moveTo(...lassoPath[0]);for(const p of lassoPath.slice(1))ctx.lineTo(...p);ctx.closePath();ctx.fillStyle='#a5e8b329';ctx.fill();ctx.strokeStyle='#a5e8b3';ctx.lineWidth=1.5;ctx.stroke()}
+    if(lassoPath.length>1){ctx.beginPath();if(tool==='box'){const [x,y]=lassoPath[0],[u,v]=lassoPath[lassoPath.length-1];ctx.rect(x,y,u-x,v-y)}else{ctx.moveTo(...lassoPath[0]);for(const p of lassoPath.slice(1))ctx.lineTo(...p);ctx.closePath()}ctx.fillStyle='#a5e8b329';ctx.fill();ctx.strokeStyle='#a5e8b3';ctx.lineWidth=1.5;ctx.stroke()}
     el('selection-status').textContent=pins.size+' pinned · '+shown.filter(p=>pins.has(p.r.id)).length+' visible in this view';
     if(!shown.length){ctx.fillStyle='#a9b5aa';ctx.font='14px system-ui';ctx.textAlign='center';ctx.fillText('No matches. Change the filters.',w/2,h/2);ctx.textAlign='start'}
   }
@@ -257,21 +275,28 @@ if(typeof document!=='undefined')(()=>{
   const changeZoom=f=>{zoom=Math.max(.5,Math.min(3,zoom*f));draw()};
   el('rotate-left').onclick=()=>rotate(-.27,0);el('rotate-right').onclick=()=>rotate(.27,0);el('rotate-up').onclick=()=>rotate(0,.27);el('rotate-down').onclick=()=>rotate(0,-.27);el('in').onclick=()=>changeZoom(1.2);el('out').onclick=()=>changeZoom(1/1.2);
   el('mode').onclick=()=>{mode3=!mode3;el('mode').textContent=mode3?'Switch to 2D':'Switch to 3D';recompute()};
-  el('reset').onclick=()=>{yaw=.48;pitch=-.30;zoom=1;mode3=true;el('mode').textContent='Switch to 2D';keys=[...C.axis_order];for(const c of el('axes').querySelectorAll('input'))c.checked=true;el('search').value=el('tag').value=el('type').value=el('confidence').value='';el('color').value='V';el('method').value=method='pca';el('neighborhood').value='15';el('seed').value='42';selected=null;setLasso(false);recompute()};
-  function setLasso(v){lasso=v;lassoPath=[];el('lasso').setAttribute('aria-pressed',String(v));canvas.dataset.tool=v?'box':'rotate';draw()}
-  el('lasso').onclick=()=>setLasso(!lasso);
+  el('reset').onclick=()=>{yaw=.48;pitch=-.30;zoom=1;mode3=true;el('mode').textContent='Switch to 2D';keys=[...C.axis_order];for(const c of el('axes').querySelectorAll('input'))c.checked=true;el('search').value=el('tag').value=el('type').value=el('confidence').value='';el('color').value='V';el('method').value=method='pca';el('neighborhood').value='15';el('seed').value='42';selected=null;setTool("rotate");recompute()};
+  function setTool(v){tool=v;drag=null;lassoPath=[];for(const k of ['lasso','box'])el(k).setAttribute('aria-pressed',String(v===k));canvas.dataset.tool=v;el('gesture-status').textContent=v==='rotate'?'Drag to rotate. Shift-click to pin.':'Drag to select; hold Shift to add. Click a point to toggle its pin.';draw()}
+  for(const k of ['lasso','box'])el(k).onclick=()=>setTool(tool===k?'rotate':k);
   el('add-visible').onclick=()=>{if(shown.length)window.AtlasWorkspace.setSelection(shown.map(p=>p.r.id),{append:true})};
   document.addEventListener('atlas:selection',()=>{inspect();draw()});
   document.addEventListener('atlas:mode',e=>{if(e.detail==='explore')requestAnimationFrame(draw)});
   document.addEventListener('atlas:focus',e=>{const r=records.find(r=>r.id===e.detail);if(!r)return;el('search').value=el('tag').value=el('type').value=el('confidence').value='';filter();select(r)});
   let drag=null;
   const local=e=>{const b=canvas.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
-  function inside(p,path){let yes=false;for(let i=0,j=path.length-1;i<path.length;j=i++){const [xi,yi]=path[i],[xj,yj]=path[j];if((yi>p.y)!==(yj>p.y)&&p.x<(xj-xi)*(p.y-yi)/(yj-yi)+xi)yes=!yes}return yes}
-
   const nearestHit=e=>{const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;return [...hits].reverse().map(p=>({p,d:Math.hypot(p.x-x,p.y-y)})).filter(p=>p.d<11).sort((a,b)=>a.d-b.d)[0]?.p};
-  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false,shift:e.shiftKey,lasso:lasso};if(lasso)lassoPath=[local(e)];canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener('pointermove',e=>{const tip=el('tooltip');if(drag){if(drag.lasso){lassoPath.push(local(e));draw();tip.hidden=true;return}const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>2)drag.moved=true;if(drag.moved){rotate(dx*.008,dy*.008);drag.x=e.clientX;drag.y=e.clientY}tip.hidden=true;return}const p=nearestHit(e);tip.hidden=!p;if(p){tip.textContent=p.r.name+' · '+p.r.legacy_coordinate;tip.style.left=Math.max(4,Math.min(canvas.clientWidth-180,e.offsetX+12))+'px';tip.style.top=(e.offsetY+55)+'px'}});
-  canvas.addEventListener('pointerup',e=>{if(drag?.lasso&&lassoPath.length>3){const ids=hits.filter(p=>inside(p,lassoPath)).map(p=>p.r.id);window.AtlasWorkspace.setSelection(ids,{append:drag.shift});lassoPath=[];draw()}else if(drag&&!drag.moved){const p=nearestHit(e);if(p){select(p.r);if(drag.shift||drag.lasso)window.AtlasWorkspace.toggle(p.r.id)}}drag=null});canvas.addEventListener('pointercancel',()=>{drag=null;lassoPath=[];draw()});canvas.addEventListener('pointerleave',()=>el('tooltip').hidden=true);
+  const clearGesture=()=>{drag=null;lassoPath=[];draw()};
+  canvas.addEventListener('pointerdown',e=>{if(drag||e.button!==0||canvas.getAttribute('aria-busy')==='true')return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,shift:e.shiftKey,tool};if(tool!=='rotate')lassoPath=[local(e)];canvas.setPointerCapture(e.pointerId)});
+  canvas.addEventListener('pointermove',e=>{const tip=el('tooltip');if(drag){if(e.pointerId!==drag.id)return;if(drag.tool!=='rotate'){const p=local(e),last=lassoPath[lassoPath.length-1];if(Math.hypot(p[0]-last[0],p[1]-last[1])>=2){if(drag.tool==='box')lassoPath=[lassoPath[0],p];else if(lassoPath.length<4096)lassoPath.push(p)}if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=5)drag.moved=true;draw();tip.hidden=true;return}const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>2)drag.moved=true;if(drag.moved){rotate(dx*.008,dy*.008);drag.x=e.clientX;drag.y=e.clientY}tip.hidden=true;return}const p=nearestHit(e);tip.hidden=!p;if(p){tip.textContent=p.r.name+' · '+p.r.legacy_coordinate;tip.style.left=Math.max(4,Math.min(canvas.clientWidth-180,e.offsetX+12))+'px';tip.style.top=(e.offsetY+55)+'px'}});
+  canvas.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;const d=drag;
+    if(d.tool!=='rotate'&&(d.moved||Math.hypot(e.clientX-d.x,e.clientY-d.y)>=5)){
+      lassoPath.push(local(e));const picked=OntologyCloud.regionSelection(hits,lassoPath,d.tool);
+      if(picked){window.AtlasWorkspace.setSelection(picked.map(p=>p.r.id),{append:d.shift});el('gesture-status').textContent=picked.length+' mappings in region · '+(d.shift?'added to':'replaced')+' selection.'}
+      else el('gesture-status').textContent='Region too small or incomplete. Selection unchanged.';
+    }else if(!d.moved){const p=nearestHit(e);if(p){select(p.r);if(d.shift||d.tool!=='rotate')window.AtlasWorkspace.toggle(p.r.id)}}
+    clearGesture();
+  });canvas.addEventListener('pointercancel',clearGesture);canvas.addEventListener('lostpointercapture',clearGesture);canvas.addEventListener('pointerleave',()=>el('tooltip').hidden=true);
+  canvas.addEventListener('keydown',e=>{if(e.key==='Escape'){clearGesture();el('gesture-status').textContent='Gesture cancelled. Selection unchanged.'}});
   canvas.addEventListener('keydown',e=>{const actions={ArrowLeft:()=>rotate(-.2,0),ArrowRight:()=>rotate(.2,0),ArrowUp:()=>rotate(0,.2),ArrowDown:()=>rotate(0,-.2),'+':()=>changeZoom(1.2),'-':()=>changeZoom(1/1.2)};if(actions[e.key]){e.preventDefault();actions[e.key]()}});
   new ResizeObserver(draw).observe(canvas);recompute();
 })();

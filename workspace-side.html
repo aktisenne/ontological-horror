@@ -1,16 +1,17 @@
-<aside class="ws-right" aria-label="Saved workspace">
-  <div class="ws-line"><h2>Workspace</h2><span id="ws-total" class="ws-stat" aria-live="polite"></span></div>
+<aside id="ws-panel" tabindex="-1" class="ws-right" aria-label="Saved workspace">
+  <div class="ws-line"><h2>Workspace</h2><button id="ws-back-top" class="ws-mobile" aria-label="Back to mode navigation">↑</button><span id="ws-total" class="ws-stat" aria-live="polite"></span></div>
   <h3>Selection</h3>
   <div id="ws-selection"></div>
   <div class="ws-toolbar"><button id="ws-compare" class="ws-primary">Compare selection</button><button id="ws-clear">Clear</button></div>
   <h3>Collections</h3>
   <div class="ws-collections"><select id="ws-collections" aria-label="Saved collections"></select><button id="ws-load">Load</button><button id="ws-delete" aria-label="Delete collection">×</button></div>
-  <input id="ws-collection-name" aria-label="New collection name" placeholder="Name this selection">
+  <input id="ws-collection-name" maxlength="100" aria-label="New collection name" placeholder="Name this selection">
   <button id="ws-save">Save collection</button>
   <h3>Research notes</h3>
-  <textarea id="ws-notes" aria-label="Research notes" placeholder="Hypotheses, observations…"></textarea>
+  <textarea id="ws-notes" maxlength="20000" aria-label="Research notes" placeholder="Hypotheses, observations…"></textarea>
   <h3>Concept drafts <span id="ws-draft-count"></span></h3>
   <div id="ws-draft-links"></div>
   <div class="ws-toolbar"><button id="ws-export">Export workspace</button><button id="ws-import">Import</button><input id="ws-import-file" type="file" accept=".json,application/json" hidden></div>
+  <div id="ws-import-preview" class="ws-card" hidden><h3>Import preview</h3><p id="ws-import-summary" class="ws-stat"></p><p class="ws-stat">Replacing removes current local collections, notes, selections and drafts. Export a backup first.</p><div class="ws-toolbar"><button id="ws-import-cancel">Cancel</button><button id="ws-import-replace">Replace workspace</button></div></div>
   <p class="ws-stat" id="ws-status" role="status">Saved on this device.</p>
 </aside>
