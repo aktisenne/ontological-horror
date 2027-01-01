@@ -1,46 +1,39 @@
-# Ontological Horror Atlas
+# Ontological Horror Atlas v0.2.0
 
-An experimental, compositional taxonomy of fictional horror in which reality itself threatens or destabilizes its inhabitants. Developed through a discussion of Wonder of U, the Backrooms, G-Man, Caine, Doctor Doom, ECHO, the Borg, Cube (1997), and the Wired from Serial Experiments Lain, and the Behelit from Berserk.
-
-## Explore
-
-Open `index.html` in a browser. It works offline, with no external dependencies. Select a category to isolate its path across the graph, or combine a substrate, mechanism and purpose to explore possible premises.
+An experimental taxonomy of fictional horror in which reality itself threatens or destabilizes its inhabitants. [Explore the atlas](https://aktisenne.github.io/ontological-horror/) or open `index.html` offline.
 
 ## Model
 
-- **Ontology / what:** the substrate or nature of a phenomenon.
-- **Mechanism / how:** its operation or behavior.
-- **Teleology / why:** its apparent function or purpose. An unknown ultimate motive is not the same as an absent motive; rule execution describes a function, not necessarily a designer’s intention.
+- **W — What:** substrate or nature.
+- **H — How:** mechanism or behavior.
+- **P — Why:** apparent function (not proof of conscious intention).
+- **A — Activation:** optional, example-specific profile from 0 to 4. Unknown is omitted, never assigned a default.
 
-There are 24 proposed categories, 8 substrates, 10 mechanisms and 8 purposes (640 theoretical combinations). A category may describe different logical levels; the example mappings are interpretations, not exclusive definitions or verified canon. Different examples may require different mappings. Some examples are not horror works in the strict sense. Fictional titles and characters are references for analysis, not included assets.
+24 categories, 8 substrates, 10 mechanisms and 8 purposes form 640 theoretical core coordinates. A category is an interpretive label, not a single exclusive definition. Each fictional example has its own stable ID and can have many mappings; each coordinate can hold many examples. The dataset includes 32 example records, 58 mappings, and 5 original concepts. Related mappings are analogies, not canonical or independently verified facts.
+
+## Stable composite addressing
+
+The canonical form uses semantic keys: `W:artifact.H:bargains.P:exchange`. The stable compact alias is `W07.H09.P07`; appending `.A04` adds the optional activation profile. There is no global integer ID. Codes are explicitly assigned in the axis registry, never derived from list order, and must never be reassigned. Appending a new value does not change existing addresses. Axis selectors and enumeration read the registry; the original visual graph and heatmap are focused on W/H/P.
+
+Queries are order-independent and support partial coordinates, wildcards, and profile suffixes:
+
+- `W*.H09.P*` — all bargaining coordinates.
+- `W:artifact.H:bargains.P:exchange` — exact semantic address.
+- `W07.H09.P07.A04` — coordinate with an example at activation 4.
+- `P:propagation` — all propagation coordinates.
+
+The possibility explorer enumerates all core coordinates, counts coverage, filters by evidence, shows a W × H coverage heatmap and lists mapped neighbors at Hamming distance one. Empty coordinates have algorithmically assembled speculative prompts, not verified or hand-authored fiction. Five original concepts are separately identified. Coverage priority is primary > related-only > original-only > unmapped. Profiles do not multiply the core coordinate count.
 
 ## Repository
 
-- `ontology.json` — canonical taxonomy and illustrative examples
-- `index.html` — self-contained interactive explorer generated from the dataset
-- `build.py` — deterministic HTML builder and schema validation
-- `template.html` — explorer source
+- `ontology.json` — axis registries, category mappings, independent examples and optional profiles, original concepts.
+- `template.html` — source for the dependency-free explorer.
+- `build.py` — deterministic builder and validation of identifiers, mappings, profiles and coordinate uniqueness.
+- `index.html` — generated offline explorer.
 
-## Update
+Edit the JSON and template, then run:
 
-Edit the JSON, then run:
+    python3 build.py
+    python3 build.py --check
 
-```sh
-python3 build.py
-python3 build.py --check
-git add .
-git commit -m "Update ontology"
-```
-
-This is an original conceptual framework, not an established academic classification. Future additions should distinguish a phenomenon’s nature, behavior, function, and ultimate motivation, and document uncertainty. No proprietary artwork or music is included.
-
-## Open questions
-
-- Model multiple pathways per category instead of one illustrative example.
-- Split intrinsic function from inferred intention, and known absent intention from unknown intention.
-- Add source citations and provenance when extending the examples.
-- Introduce numerical axes (agency, adaptivity, intervention, assimilation, autonomy loss, legibility, reality distortion, procedurality) as a separate optional profile, rather than confusing them with the categorical ontology.
-
-## Conditional activation
-
-The optional activation spectrum describes representative phenomena from persistent or discretionary operation (0–1) through interaction and exposure (2–3) to a discrete triggering condition (4). It is interpretive, example-specific, and independent of the three compositional dimensions. Unknown triggers remain unclassified. Contractual horror explores conditional offers and irreversible prices; related examples include Faust, Hellraiser, and The Monkey’s Paw.
+Future axes should have unique namespaces and stable value IDs. Optional profile values must remain separate from the core Cartesian product until explicitly promoted to a core dimension. Future research should distinguish function from ultimate motivation and document provenance for proposed mappings. Fictional titles and characters are references for conceptual analysis, not included assets.

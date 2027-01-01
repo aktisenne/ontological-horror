@@ -1,38 +1,142 @@
 {
-  "version": "0.1.2",
+  "version": "0.2.0",
   "title": "Ontological Horror Atlas",
   "dimensions": {
     "substrate": [
-      "Space-time",
-      "Natural law",
-      "Information",
-      "Mind / body",
-      "Artificial system",
-      "Social system",
-      "Entity / force",
-      "Artifact / gateway"
+      {
+        "id": "space-time",
+        "code": "W00",
+        "label": "Space-time"
+      },
+      {
+        "id": "natural-law",
+        "code": "W01",
+        "label": "Natural law"
+      },
+      {
+        "id": "information",
+        "code": "W02",
+        "label": "Information"
+      },
+      {
+        "id": "mind-body",
+        "code": "W03",
+        "label": "Mind / body"
+      },
+      {
+        "id": "artificial-system",
+        "code": "W04",
+        "label": "Artificial system"
+      },
+      {
+        "id": "social-system",
+        "code": "W05",
+        "label": "Social system"
+      },
+      {
+        "id": "entity-force",
+        "code": "W06",
+        "label": "Entity / force"
+      },
+      {
+        "id": "artifact",
+        "code": "W07",
+        "label": "Artifact / gateway"
+      }
     ],
     "mechanism": [
-      "Confines",
-      "Enforces",
-      "Adapts",
-      "Directs",
-      "Transforms",
-      "Transmits",
-      "Obscures",
-      "Erases",
-      "Assimilates",
-      "Bargains"
+      {
+        "id": "confines",
+        "code": "H00",
+        "label": "Confines"
+      },
+      {
+        "id": "enforces",
+        "code": "H01",
+        "label": "Enforces"
+      },
+      {
+        "id": "adapts",
+        "code": "H02",
+        "label": "Adapts"
+      },
+      {
+        "id": "directs",
+        "code": "H03",
+        "label": "Directs"
+      },
+      {
+        "id": "transforms",
+        "code": "H04",
+        "label": "Transforms"
+      },
+      {
+        "id": "transmits",
+        "code": "H05",
+        "label": "Transmits"
+      },
+      {
+        "id": "obscures",
+        "code": "H06",
+        "label": "Obscures"
+      },
+      {
+        "id": "erases",
+        "code": "H07",
+        "label": "Erases"
+      },
+      {
+        "id": "assimilates",
+        "code": "H08",
+        "label": "Assimilates"
+      },
+      {
+        "id": "bargains",
+        "code": "H09",
+        "label": "Bargains"
+      }
     ],
     "purpose": [
-      "Unknown",
-      "Rule execution",
-      "Propagation",
-      "Defense / feeding",
-      "Power / order",
-      "Preservation",
-      "Entertainment / test",
-      "Exchange / sacrifice"
+      {
+        "id": "unknown",
+        "code": "P00",
+        "label": "Unknown"
+      },
+      {
+        "id": "rule-execution",
+        "code": "P01",
+        "label": "Rule execution"
+      },
+      {
+        "id": "propagation",
+        "code": "P02",
+        "label": "Propagation"
+      },
+      {
+        "id": "defense-feeding",
+        "code": "P03",
+        "label": "Defense / feeding"
+      },
+      {
+        "id": "power-order",
+        "code": "P04",
+        "label": "Power / order"
+      },
+      {
+        "id": "preservation",
+        "code": "P05",
+        "label": "Preservation"
+      },
+      {
+        "id": "entertainment-test",
+        "code": "P06",
+        "label": "Entertainment / test"
+      },
+      {
+        "id": "exchange",
+        "code": "P07",
+        "label": "Exchange / sacrifice"
+      }
     ]
   },
   "categories": [
@@ -40,324 +144,1088 @@
       "id": "spatial",
       "name": "Spatial",
       "example": "Backrooms",
-      "substrate": 0,
-      "mechanism": 0,
-      "purpose": 0,
       "description": "Abnormal space traps its inhabitants.",
-      "activation": "0 — Persistent environment; entry exposes you."
+      "activation": "0 — Persistent environment; entry exposes you.",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "confines",
+        "purpose": "unknown"
+      }
     },
     {
       "id": "causal",
       "name": "Causal",
       "example": "Wonder of U",
-      "substrate": 1,
-      "mechanism": 1,
-      "purpose": 3,
       "description": "Calamity punishes pursuit as an automatic defense.",
-      "activation": "4 — Pursuit activates calamity."
+      "activation": "4 — Pursuit activates calamity.",
+      "mapping": {
+        "substrate": "natural-law",
+        "mechanism": "enforces",
+        "purpose": "defense-feeding"
+      }
     },
     {
       "id": "temporal",
       "name": "Temporal",
       "example": "The Endless",
-      "substrate": 0,
-      "mechanism": 0,
-      "purpose": 0,
       "description": "Temporal repetition confines its inhabitants.",
-      "activation": "1 — Recurrent temporal cycle."
+      "activation": "1 — Recurrent temporal cycle.",
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "confines",
+        "purpose": "unknown"
+      }
     },
     {
       "id": "adaptive",
       "name": "Adaptive",
       "example": "ECHO",
-      "substrate": 4,
-      "mechanism": 2,
-      "purpose": 0,
       "description": "A palace learns and reproduces the player’s behavior; the ultimate motive is distinct from its learning mechanism.",
-      "activation": "3 — Observed behavior drives updates."
+      "activation": "3 — Observed behavior drives updates.",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "adapts",
+        "purpose": "unknown"
+      }
     },
     {
       "id": "narrative",
       "name": "Narrative",
       "example": "The Stanley Parable",
-      "substrate": 6,
-      "mechanism": 3,
-      "purpose": 4,
       "description": "The Narrator attempts to maintain narrative authority.",
-      "activation": "2 — Interaction prompts narrative intervention."
+      "activation": "2 — Interaction prompts narrative intervention.",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "directs",
+        "purpose": "power-order"
+      }
     },
     {
       "id": "computational",
       "name": "Computational",
       "example": "Caine",
-      "substrate": 4,
-      "mechanism": 3,
-      "purpose": 6,
       "description": "A simulation host creates adventures and directs their conditions.",
-      "activation": "2 — Interaction with a managed simulation."
+      "activation": "2 — Interaction with a managed simulation.",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "directs",
+        "purpose": "entertainment-test"
+      }
     },
     {
       "id": "identitarian",
       "name": "Identitarian",
       "example": "SOMA",
-      "substrate": 3,
-      "mechanism": 4,
-      "purpose": 5,
       "description": "The continuity and preservation of consciousness become uncertain.",
-      "activation": "3 — Identity transfer or destabilizing event."
+      "activation": "3 — Identity transfer or destabilizing event.",
+      "mapping": {
+        "substrate": "mind-body",
+        "mechanism": "transforms",
+        "purpose": "preservation"
+      }
     },
     {
       "id": "informational",
       "name": "Informational",
       "example": "The Ring",
-      "substrate": 2,
-      "mechanism": 5,
-      "purpose": 2,
       "description": "A supernatural curse propagates through information.",
-      "activation": "4 — Exposure to dangerous information."
+      "activation": "4 — Exposure to dangerous information.",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "transmits",
+        "purpose": "propagation"
+      }
     },
     {
       "id": "epistemic",
       "name": "Epistemic",
       "example": "The Truman Show",
-      "substrate": 5,
-      "mechanism": 6,
-      "purpose": 6,
       "description": "A constructed worldview is maintained as entertainment.",
-      "activation": "0 — Sustained deception."
+      "activation": "0 — Sustained deception.",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "obscures",
+        "purpose": "entertainment-test"
+      }
     },
     {
       "id": "recursive",
       "name": "Recursive",
       "example": "Inception",
-      "substrate": 3,
-      "mechanism": 0,
-      "purpose": 4,
       "description": "Nested realities make orientation and control uncertain.",
-      "activation": "3 — Entry into another reality layer."
+      "activation": "3 — Entry into another reality layer.",
+      "mapping": {
+        "substrate": "mind-body",
+        "mechanism": "confines",
+        "purpose": "power-order"
+      }
     },
     {
       "id": "transformational",
       "name": "Transformational",
       "example": "Annihilation",
-      "substrate": 3,
-      "mechanism": 4,
-      "purpose": 0,
       "description": "Boundaries between organisms and environment are recombined.",
-      "activation": "3 — Contact with a transforming environment."
+      "activation": "3 — Contact with a transforming environment.",
+      "mapping": {
+        "substrate": "mind-body",
+        "mechanism": "transforms",
+        "purpose": "unknown"
+      }
     },
     {
       "id": "cosmic",
       "name": "Cosmic",
       "example": "Lovecraftian entities",
-      "substrate": 6,
-      "mechanism": 6,
-      "purpose": 0,
       "description": "Higher-order existence exceeds human understanding.",
-      "activation": "2 — Encounter or exposure."
+      "activation": "2 — Encounter or exposure.",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "obscures",
+        "purpose": "unknown"
+      }
     },
     {
       "id": "sovereign",
       "name": "Sovereign",
       "example": "Doctor Doom",
-      "substrate": 6,
-      "mechanism": 3,
-      "purpose": 4,
       "description": "A dominant intelligence imposes its authority.",
-      "activation": "1 — Intervention at the ruler’s discretion."
+      "activation": "1 — Intervention at the ruler’s discretion.",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "directs",
+        "purpose": "power-order"
+      }
     },
     {
       "id": "assimilative",
       "name": "Assimilative",
       "example": "The Borg",
-      "substrate": 4,
-      "mechanism": 8,
-      "purpose": 2,
       "description": "A collective absorbs individuals in pursuit of expansion and perfection.",
-      "activation": "3 — Contact and incorporation."
+      "activation": "3 — Contact and incorporation.",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "assimilates",
+        "purpose": "propagation"
+      }
     },
     {
       "id": "procedural",
       "name": "Procedural",
       "example": "Cube (1997)",
-      "substrate": 4,
-      "mechanism": 1,
-      "purpose": 1,
       "description": "A formal system executes its rules regardless of human suffering; ultimate purpose is not established by that function.",
-      "activation": "4 — Formal rule or trap condition."
+      "activation": "4 — Formal rule or trap condition.",
+      "mapping": {
+        "substrate": "artificial-system",
+        "mechanism": "enforces",
+        "purpose": "rule-execution"
+      }
     },
     {
       "id": "bureaucratic",
       "name": "Bureaucratic",
       "example": "Brazil",
-      "substrate": 5,
-      "mechanism": 1,
-      "purpose": 4,
       "description": "Distributed administration maintains institutional order.",
-      "activation": "2 — Participation in the institution."
+      "activation": "2 — Participation in the institution.",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "enforces",
+        "purpose": "power-order"
+      }
     },
     {
       "id": "semantic",
       "name": "Semantic",
       "example": "Pontypool",
-      "substrate": 2,
-      "mechanism": 5,
-      "purpose": 2,
       "description": "Danger propagates through language and meaning.",
-      "activation": "4 — Exposure to or recognition of meaning."
+      "activation": "4 — Exposure to or recognition of meaning.",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "transmits",
+        "purpose": "propagation"
+      }
     },
     {
       "id": "observational",
       "name": "Observational",
       "example": "Weeping Angels",
-      "substrate": 6,
-      "mechanism": 1,
-      "purpose": 3,
       "description": "Predation is constrained by observation-dependent rules.",
-      "activation": "4 — Observation-dependent behavior."
+      "activation": "4 — Observation-dependent behavior.",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "enforces",
+        "purpose": "defense-feeding"
+      }
     },
     {
       "id": "erasure",
       "name": "Erasure",
       "example": "The Nothing",
-      "substrate": 6,
-      "mechanism": 7,
-      "purpose": 0,
       "description": "Existence is removed rather than conventionally destroyed.",
-      "activation": "Unknown — Trigger depends on the phenomenon."
+      "activation": "Unknown — Trigger depends on the phenomenon.",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "erases",
+        "purpose": "unknown"
+      }
     },
     {
       "id": "consensus",
       "name": "Consensus",
       "example": "Nosedive",
-      "substrate": 5,
-      "mechanism": 3,
-      "purpose": 4,
       "description": "Collective judgments impose social conformity.",
-      "activation": "2 — Collective judgment and social interaction."
+      "activation": "2 — Collective judgment and social interaction.",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "directs",
+        "purpose": "power-order"
+      }
     },
     {
       "id": "moral",
       "name": "Moral",
       "example": "The Box",
-      "substrate": 6,
-      "mechanism": 1,
-      "purpose": 6,
       "description": "An external mechanism imposes an ethical test.",
-      "activation": "4 — A consequential choice."
+      "activation": "4 — A consequential choice.",
+      "mapping": {
+        "substrate": "entity-force",
+        "mechanism": "enforces",
+        "purpose": "entertainment-test"
+      }
     },
     {
       "id": "ritualistic",
       "name": "Ritualistic",
       "example": "The Cabin in the Woods",
-      "substrate": 5,
-      "mechanism": 1,
-      "purpose": 5,
       "description": "Prescribed ritual is intended to preserve an existing order.",
-      "activation": "4 — Prescribed ritual conditions."
+      "activation": "4 — Prescribed ritual conditions.",
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "enforces",
+        "purpose": "preservation"
+      }
     },
     {
       "id": "networked",
       "name": "Networked",
       "example": "The Wired (Serial Experiments Lain)",
-      "substrate": 2,
-      "mechanism": 4,
-      "purpose": 0,
       "description": "A networked information space blurs physical reality, identity and collective consciousness. Its behavior emerges from interconnected minds, information and competing intentions; there is no single established purpose.",
-      "activation": "2 — Participation in an information network."
+      "activation": "2 — Participation in an information network.",
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "transforms",
+        "purpose": "unknown"
+      }
     },
     {
       "id": "contractual",
       "name": "Contractual",
       "example": "Behelit (Berserk)",
-      "substrate": 7,
-      "mechanism": 9,
-      "purpose": 7,
       "description": "A metaphysical gateway activates under exceptional conditions and offers transformation at an irreversible sacrificial price. The horror lies in the tension between fate, agency, desire, and the cost of accepting an offer.",
-      "activation": "4 — Conditional activation and a sacrificial choice."
+      "activation": "4 — Conditional activation and a sacrificial choice.",
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "bargains",
+        "purpose": "exchange"
+      }
     }
   ],
-  "related_examples": [
+  "examples": [
     {
+      "id": "backrooms",
+      "name": "Backrooms",
+      "mappings": [
+        {
+          "substrate": "space-time",
+          "mechanism": "confines",
+          "purpose": "unknown",
+          "kind": "primary",
+          "category": "spatial",
+          "activation": "0 — Persistent environment; entry exposes you.",
+          "profile": {
+            "activation": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wonder-of-u",
+      "name": "Wonder of U",
+      "mappings": [
+        {
+          "substrate": "natural-law",
+          "mechanism": "enforces",
+          "purpose": "defense-feeding",
+          "kind": "primary",
+          "category": "causal",
+          "activation": "4 — Pursuit activates calamity.",
+          "profile": {
+            "activation": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-endless",
+      "name": "The Endless",
+      "mappings": [
+        {
+          "substrate": "space-time",
+          "mechanism": "confines",
+          "purpose": "unknown",
+          "kind": "primary",
+          "category": "temporal",
+          "activation": "1 — Recurrent temporal cycle.",
+          "profile": {
+            "activation": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "echo",
+      "name": "ECHO",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "adapts",
+          "purpose": "unknown",
+          "kind": "primary",
+          "category": "adaptive",
+          "activation": "3 — Observed behavior drives updates.",
+          "profile": {
+            "activation": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-stanley-parable",
+      "name": "The Stanley Parable",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "directs",
+          "purpose": "power-order",
+          "kind": "primary",
+          "category": "narrative",
+          "activation": "2 — Interaction prompts narrative intervention.",
+          "profile": {
+            "activation": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caine",
+      "name": "Caine",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "directs",
+          "purpose": "entertainment-test",
+          "kind": "primary",
+          "category": "computational",
+          "activation": "2 — Interaction with a managed simulation.",
+          "profile": {
+            "activation": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soma",
+      "name": "SOMA",
+      "mappings": [
+        {
+          "substrate": "mind-body",
+          "mechanism": "transforms",
+          "purpose": "preservation",
+          "kind": "primary",
+          "category": "identitarian",
+          "activation": "3 — Identity transfer or destabilizing event.",
+          "profile": {
+            "activation": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-ring",
+      "name": "The Ring",
+      "mappings": [
+        {
+          "substrate": "information",
+          "mechanism": "transmits",
+          "purpose": "propagation",
+          "kind": "primary",
+          "category": "informational",
+          "activation": "4 — Exposure to dangerous information.",
+          "profile": {
+            "activation": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-truman-show",
+      "name": "The Truman Show",
+      "mappings": [
+        {
+          "substrate": "social-system",
+          "mechanism": "obscures",
+          "purpose": "entertainment-test",
+          "kind": "primary",
+          "category": "epistemic",
+          "activation": "0 — Sustained deception.",
+          "profile": {
+            "activation": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inception",
+      "name": "Inception",
+      "mappings": [
+        {
+          "substrate": "mind-body",
+          "mechanism": "confines",
+          "purpose": "power-order",
+          "kind": "primary",
+          "category": "recursive",
+          "activation": "3 — Entry into another reality layer.",
+          "profile": {
+            "activation": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "annihilation",
+      "name": "Annihilation",
+      "mappings": [
+        {
+          "substrate": "mind-body",
+          "mechanism": "transforms",
+          "purpose": "unknown",
+          "kind": "primary",
+          "category": "transformational",
+          "activation": "3 — Contact with a transforming environment.",
+          "profile": {
+            "activation": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lovecraftian-entities",
+      "name": "Lovecraftian entities",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "obscures",
+          "purpose": "unknown",
+          "kind": "primary",
+          "category": "cosmic",
+          "activation": "2 — Encounter or exposure.",
+          "profile": {
+            "activation": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doctor-doom",
+      "name": "Doctor Doom",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "directs",
+          "purpose": "power-order",
+          "kind": "primary",
+          "category": "sovereign",
+          "activation": "1 — Intervention at the ruler’s discretion.",
+          "profile": {
+            "activation": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-borg",
+      "name": "The Borg",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "assimilates",
+          "purpose": "propagation",
+          "kind": "primary",
+          "category": "assimilative",
+          "activation": "3 — Contact and incorporation.",
+          "profile": {
+            "activation": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cube-1997",
+      "name": "Cube (1997)",
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "enforces",
+          "purpose": "rule-execution",
+          "kind": "primary",
+          "category": "procedural",
+          "activation": "4 — Formal rule or trap condition.",
+          "profile": {
+            "activation": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "brazil",
+      "name": "Brazil",
+      "mappings": [
+        {
+          "substrate": "social-system",
+          "mechanism": "enforces",
+          "purpose": "power-order",
+          "kind": "primary",
+          "category": "bureaucratic",
+          "activation": "2 — Participation in the institution.",
+          "profile": {
+            "activation": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pontypool",
+      "name": "Pontypool",
+      "mappings": [
+        {
+          "substrate": "information",
+          "mechanism": "transmits",
+          "purpose": "propagation",
+          "kind": "primary",
+          "category": "semantic",
+          "activation": "4 — Exposure to or recognition of meaning.",
+          "profile": {
+            "activation": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "weeping-angels",
+      "name": "Weeping Angels",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "enforces",
+          "purpose": "defense-feeding",
+          "kind": "primary",
+          "category": "observational",
+          "activation": "4 — Observation-dependent behavior.",
+          "profile": {
+            "activation": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-nothing",
+      "name": "The Nothing",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "erases",
+          "purpose": "unknown",
+          "kind": "primary",
+          "category": "erasure",
+          "activation": "Unknown — Trigger depends on the phenomenon."
+        }
+      ]
+    },
+    {
+      "id": "nosedive",
+      "name": "Nosedive",
+      "mappings": [
+        {
+          "substrate": "social-system",
+          "mechanism": "directs",
+          "purpose": "power-order",
+          "kind": "primary",
+          "category": "consensus",
+          "activation": "2 — Collective judgment and social interaction.",
+          "profile": {
+            "activation": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-box",
+      "name": "The Box",
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "enforces",
+          "purpose": "entertainment-test",
+          "kind": "primary",
+          "category": "moral",
+          "activation": "4 — A consequential choice.",
+          "profile": {
+            "activation": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-cabin-in-the-woods",
+      "name": "The Cabin in the Woods",
+      "mappings": [
+        {
+          "substrate": "social-system",
+          "mechanism": "enforces",
+          "purpose": "preservation",
+          "kind": "primary",
+          "category": "ritualistic",
+          "activation": "4 — Prescribed ritual conditions.",
+          "profile": {
+            "activation": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-wired",
+      "name": "The Wired (Serial Experiments Lain)",
+      "mappings": [
+        {
+          "substrate": "information",
+          "mechanism": "transforms",
+          "purpose": "unknown",
+          "kind": "primary",
+          "category": "networked",
+          "activation": "2 — Participation in an information network.",
+          "profile": {
+            "activation": "2"
+          }
+        },
+        {
+          "substrate": "information",
+          "mechanism": "transmits",
+          "purpose": "propagation",
+          "kind": "related",
+          "category": "informational"
+        },
+        {
+          "substrate": "mind-body",
+          "mechanism": "transforms",
+          "purpose": "preservation",
+          "kind": "related",
+          "category": "identitarian"
+        },
+        {
+          "substrate": "social-system",
+          "mechanism": "obscures",
+          "purpose": "entertainment-test",
+          "kind": "related",
+          "category": "epistemic"
+        },
+        {
+          "substrate": "artificial-system",
+          "mechanism": "directs",
+          "purpose": "entertainment-test",
+          "kind": "related",
+          "category": "computational"
+        },
+        {
+          "substrate": "social-system",
+          "mechanism": "directs",
+          "purpose": "power-order",
+          "kind": "related",
+          "category": "consensus"
+        },
+        {
+          "substrate": "mind-body",
+          "mechanism": "confines",
+          "purpose": "power-order",
+          "kind": "related",
+          "category": "recursive"
+        },
+        {
+          "substrate": "artificial-system",
+          "mechanism": "assimilates",
+          "purpose": "propagation",
+          "kind": "related",
+          "category": "assimilative"
+        },
+        {
+          "substrate": "information",
+          "mechanism": "assimilates",
+          "purpose": "unknown",
+          "kind": "related",
+          "category": "assimilative",
+          "rationale": "A reading of the network through dissolving boundaries between identities."
+        }
+      ],
+      "work": "Serial Experiments Lain"
+    },
+    {
+      "id": "behelit-berserk",
+      "name": "Behelit (Berserk)",
+      "mappings": [
+        {
+          "substrate": "artifact",
+          "mechanism": "bargains",
+          "purpose": "exchange",
+          "kind": "primary",
+          "category": "contractual",
+          "activation": "4 — Conditional activation and a sacrificial choice.",
+          "profile": {
+            "activation": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-man",
       "name": "G-Man",
       "work": "Half-Life",
-      "categories": [
-        "narrative",
-        "sovereign"
+      "mappings": [
+        {
+          "substrate": "entity-force",
+          "mechanism": "directs",
+          "purpose": "power-order",
+          "kind": "related",
+          "category": "narrative"
+        },
+        {
+          "substrate": "entity-force",
+          "mechanism": "directs",
+          "purpose": "power-order",
+          "kind": "related",
+          "category": "sovereign"
+        },
+        {
+          "substrate": "entity-force",
+          "mechanism": "directs",
+          "purpose": "unknown",
+          "kind": "related",
+          "category": "narrative",
+          "rationale": "A reading centered on opaque intervention rather than a known ultimate motive."
+        }
       ]
     },
     {
+      "id": "am",
       "name": "AM",
       "work": "I Have No Mouth, and I Must Scream",
-      "categories": [
-        "computational",
-        "sovereign"
+      "mappings": [
+        {
+          "substrate": "artificial-system",
+          "mechanism": "directs",
+          "purpose": "entertainment-test",
+          "kind": "related",
+          "category": "computational"
+        },
+        {
+          "substrate": "entity-force",
+          "mechanism": "directs",
+          "purpose": "power-order",
+          "kind": "related",
+          "category": "sovereign"
+        },
+        {
+          "substrate": "artificial-system",
+          "mechanism": "directs",
+          "purpose": "power-order",
+          "kind": "related",
+          "category": "sovereign",
+          "rationale": "A machine exercising control over its captives."
+        }
       ]
     },
     {
+      "id": "death",
       "name": "Death",
       "work": "Final Destination",
-      "categories": [
-        "causal",
-        "procedural"
+      "mappings": [
+        {
+          "substrate": "natural-law",
+          "mechanism": "enforces",
+          "purpose": "defense-feeding",
+          "kind": "related",
+          "category": "causal"
+        },
+        {
+          "substrate": "artificial-system",
+          "mechanism": "enforces",
+          "purpose": "rule-execution",
+          "kind": "related",
+          "category": "procedural"
+        },
+        {
+          "substrate": "natural-law",
+          "mechanism": "enforces",
+          "purpose": "rule-execution",
+          "kind": "related",
+          "category": "causal",
+          "rationale": "Death as a rule-like correction of disrupted causality; motive remains unconfirmed."
+        }
       ]
     },
     {
+      "id": "the-oldest-house",
       "name": "The Oldest House",
       "work": "Control",
-      "categories": [
-        "spatial",
-        "transformational"
+      "mappings": [
+        {
+          "substrate": "space-time",
+          "mechanism": "confines",
+          "purpose": "unknown",
+          "kind": "related",
+          "category": "spatial"
+        },
+        {
+          "substrate": "mind-body",
+          "mechanism": "transforms",
+          "purpose": "unknown",
+          "kind": "related",
+          "category": "transformational"
+        },
+        {
+          "substrate": "space-time",
+          "mechanism": "transforms",
+          "purpose": "unknown",
+          "kind": "related",
+          "category": "transformational",
+          "rationale": "An anomalous building whose spatial arrangement can change."
+        }
       ]
     },
     {
+      "id": "scp-3008",
       "name": "SCP-3008",
       "work": "SCP Foundation",
-      "categories": [
-        "spatial",
-        "procedural"
+      "mappings": [
+        {
+          "substrate": "space-time",
+          "mechanism": "confines",
+          "purpose": "unknown",
+          "kind": "related",
+          "category": "spatial"
+        },
+        {
+          "substrate": "artificial-system",
+          "mechanism": "enforces",
+          "purpose": "rule-execution",
+          "kind": "related",
+          "category": "procedural"
+        }
       ]
     },
     {
-      "name": "The Wired",
-      "work": "Serial Experiments Lain",
-      "categories": [
-        "networked",
-        "informational",
-        "identitarian",
-        "epistemic",
-        "computational",
-        "consensus",
-        "recursive",
-        "assimilative"
-      ]
-    },
-    {
+      "id": "faust",
       "name": "Faust",
       "work": "Faust tradition",
-      "categories": [
-        "contractual",
-        "moral",
-        "sovereign"
+      "mappings": [
+        {
+          "substrate": "artifact",
+          "mechanism": "bargains",
+          "purpose": "exchange",
+          "kind": "related",
+          "category": "contractual"
+        },
+        {
+          "substrate": "entity-force",
+          "mechanism": "enforces",
+          "purpose": "entertainment-test",
+          "kind": "related",
+          "category": "moral"
+        },
+        {
+          "substrate": "entity-force",
+          "mechanism": "directs",
+          "purpose": "power-order",
+          "kind": "related",
+          "category": "sovereign"
+        },
+        {
+          "substrate": "entity-force",
+          "mechanism": "bargains",
+          "purpose": "exchange",
+          "kind": "related",
+          "category": "contractual",
+          "rationale": "The pact interpreted through an entity offering a bargain, not an artifact."
+        }
       ]
     },
     {
+      "id": "puzzle-box",
       "name": "Puzzle box",
       "work": "Hellraiser",
-      "categories": [
-        "contractual",
-        "ritualistic",
-        "transformational"
+      "mappings": [
+        {
+          "substrate": "artifact",
+          "mechanism": "bargains",
+          "purpose": "exchange",
+          "kind": "related",
+          "category": "contractual"
+        },
+        {
+          "substrate": "social-system",
+          "mechanism": "enforces",
+          "purpose": "preservation",
+          "kind": "related",
+          "category": "ritualistic"
+        },
+        {
+          "substrate": "mind-body",
+          "mechanism": "transforms",
+          "purpose": "unknown",
+          "kind": "related",
+          "category": "transformational"
+        },
+        {
+          "substrate": "artifact",
+          "mechanism": "transmits",
+          "purpose": "unknown",
+          "kind": "related",
+          "category": "contractual",
+          "rationale": "The box interpreted as a channel to another domain; this is a secondary analogy."
+        }
       ]
     },
     {
+      "id": "the-monkey-s-paw",
       "name": "The Monkey’s Paw",
       "work": "The Monkey’s Paw",
-      "categories": [
-        "contractual",
-        "causal",
-        "moral"
+      "mappings": [
+        {
+          "substrate": "artifact",
+          "mechanism": "bargains",
+          "purpose": "exchange",
+          "kind": "related",
+          "category": "contractual"
+        },
+        {
+          "substrate": "natural-law",
+          "mechanism": "enforces",
+          "purpose": "defense-feeding",
+          "kind": "related",
+          "category": "causal"
+        },
+        {
+          "substrate": "entity-force",
+          "mechanism": "enforces",
+          "purpose": "entertainment-test",
+          "kind": "related",
+          "category": "moral"
+        },
+        {
+          "substrate": "artifact",
+          "mechanism": "transforms",
+          "purpose": "exchange",
+          "kind": "related",
+          "category": "contractual",
+          "rationale": "The artifact changes reality in response to wishes at an unintended cost."
+        }
       ]
     }
-  ]
+  ],
+  "concepts": [
+    {
+      "mapping": {
+        "substrate": "space-time",
+        "mechanism": "adapts",
+        "purpose": "defense-feeding"
+      },
+      "title": "The Retreating Corridor",
+      "description": "A dimension learns escape routes and seals them to defend its interior."
+    },
+    {
+      "mapping": {
+        "substrate": "natural-law",
+        "mechanism": "bargains",
+        "purpose": "exchange"
+      },
+      "title": "The Price of Possibility",
+      "description": "Reality grants a miracle by removing a different future possibility forever."
+    },
+    {
+      "mapping": {
+        "substrate": "information",
+        "mechanism": "erases",
+        "purpose": "preservation"
+      },
+      "title": "The Consistency Archive",
+      "description": "An archive erases people from history whenever their existence threatens a consistent timeline."
+    },
+    {
+      "mapping": {
+        "substrate": "artifact",
+        "mechanism": "assimilates",
+        "purpose": "preservation"
+      },
+      "title": "The Museum of the Living",
+      "description": "A relic preserves civilizations by absorbing their inhabitants into itself."
+    },
+    {
+      "mapping": {
+        "substrate": "social-system",
+        "mechanism": "transforms",
+        "purpose": "entertainment-test"
+      },
+      "title": "The Audience Effect",
+      "description": "Collective perception physically rewrites people into whatever an audience finds engaging."
+    }
+  ],
+  "axis_order": [
+    "substrate",
+    "mechanism",
+    "purpose"
+  ],
+  "axis_prefixes": {
+    "substrate": "W",
+    "mechanism": "H",
+    "purpose": "P"
+  },
+  "profile_dimensions": {
+    "activation": {
+      "prefix": "A",
+      "values": [
+        {
+          "id": "0",
+          "label": "Persistent",
+          "code": "A00"
+        },
+        {
+          "id": "1",
+          "label": "Periodic / discretionary",
+          "code": "A01"
+        },
+        {
+          "id": "2",
+          "label": "Interaction",
+          "code": "A02"
+        },
+        {
+          "id": "3",
+          "label": "Exposure / adaptation",
+          "code": "A03"
+        },
+        {
+          "id": "4",
+          "label": "Discrete condition",
+          "code": "A04"
+        }
+      ]
+    }
+  }
 }
