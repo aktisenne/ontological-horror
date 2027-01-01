@@ -154,7 +154,8 @@ if(typeof document!=='undefined')(()=>{
   const label=(k,v)=>registry[k]?.find(x=>x.id===v)?.label||v||'Unresolved';
   const canvas=el('canvas'), ctx=canvas.getContext('2d');
   let keys=[...C.axis_order], projection, method='pca', points=[], shown=[], selected=null, hits=[], yaw=.48,pitch=-.30,zoom=1, mode3=true, hover=null;
-  const cache=new Map();let job=0,worker=null;
+  const cache=new Map();let job=0,worker=null;let lasso=false,lassoPath=[];
+  const pinned=()=>new Set(window.AtlasWorkspace?.selected()||[]);
   const legacy=new Map(data.examples.map(e=>[e.id,e.mappings]));
   const confidence=r=>r.confidence||legacy.get(r.example_id)?.[r.legacy_index]?.confidence||'unrated';
   const methodNames={pca:'PCA',umap:'UMAP',tsne:'t-SNE'};
@@ -166,7 +167,7 @@ if(typeof document!=='undefined')(()=>{
     const token=++job,dimensions=mode3?3:2,neighborhood=Number(el('neighborhood').value),seed=Number(el('seed').value);
     el('parameters').hidden=method==='pca';el('neighborhood-label').textContent=method==='tsne'?'Perplexity':'Neighbors';
     const cacheKey=[method,dimensions,keys.join(''),method==='pca'?0:neighborhood,method==='pca'?0:seed].join(':');
-    el('variance').textContent='Computing '+methodNames[method]+'…';el('canvas').setAttribute('aria-busy','true');
+    el('variance').textContent='Computing '+methodNames[method]+'…';el('fidelity').textContent='';el('canvas').setAttribute('aria-busy','true');
     const request={method,dimensions,neighborhood,seed},activeKeys=[...keys];
     const finish=(result,error)=>{
       if(token!==job)return;
@@ -222,10 +223,12 @@ if(typeof document!=='undefined')(()=>{
     // A reference frame, not named ontological dimensions.
     ctx.lineWidth=1;for(let i=0;i< (mode3?3:2);i++){const a=[0,0,0],b=[0,0,0];a[i]=-radius;b[i]=radius;const x=screen(a),y=screen(b);ctx.strokeStyle='#344744';ctx.beginPath();ctx.moveTo(x[0],x[1]);ctx.lineTo(y[0],y[1]);ctx.stroke();ctx.fillStyle='#80968e';ctx.font='11px system-ui';ctx.fillText((method==='pca'?'PC':'Dim ')+(i+1),y[0]+4,y[1]-4)}
     hits=shown.map(p=>{const s=screen(p.p);return {...p,x:s[0]+p.offset[0],y:s[1]+p.offset[1],z:s[2]}}).sort((a,b)=>a.z-b.z);
-    const focus=hits.find(p=>p.r===selected);
+    const focus=hits.find(p=>p.r===selected),pins=pinned();
     if(focus){for(const p of nearest(selected).slice(0,5)){const t=hits.find(h=>h.r===p.r);if(!t)continue;ctx.strokeStyle='#617b78';ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(focus.x,focus.y);ctx.lineTo(t.x,t.y);ctx.stroke();ctx.setLineDash([])}}
-    for(const p of hits){const incomplete=keys.some(k=>OntologyCloud.unknown(p.r.axes[k]));const size=p.r===selected?8:4.5;ctx.beginPath();ctx.arc(p.x,p.y,size,0,2*Math.PI);ctx.fillStyle=incomplete?'#131a19':color(p.r);ctx.fill();ctx.strokeStyle=color(p.r);ctx.lineWidth=incomplete?1.8:1;ctx.stroke();if(p.r===selected){ctx.beginPath();ctx.arc(p.x,p.y,12,0,2*Math.PI);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke()}}
+    for(const p of hits){const incomplete=keys.some(k=>OntologyCloud.unknown(p.r.axes[k]));const size=p.r===selected?8:4.5;ctx.beginPath();ctx.arc(p.x,p.y,size,0,2*Math.PI);ctx.fillStyle=incomplete?'#131a19':color(p.r);ctx.fill();ctx.strokeStyle=color(p.r);ctx.lineWidth=incomplete?1.8:1;ctx.stroke();if(pins.has(p.r.id)){ctx.beginPath();ctx.arc(p.x,p.y,8.5,0,2*Math.PI);ctx.strokeStyle='#a5e8b3';ctx.lineWidth=1.4;ctx.stroke()}if(p.r===selected){ctx.beginPath();ctx.arc(p.x,p.y,12,0,2*Math.PI);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke()}}
     if(focus){ctx.font='600 12px system-ui';ctx.fillStyle='#f7f2e4';ctx.fillText(focus.r.name,Math.min(focus.x+13,w-ctx.measureText(focus.r.name).width-5),Math.max(14,focus.y-12))}
+    if(lassoPath.length>1){ctx.beginPath();ctx.moveTo(...lassoPath[0]);for(const p of lassoPath.slice(1))ctx.lineTo(...p);ctx.closePath();ctx.fillStyle='#a5e8b329';ctx.fill();ctx.strokeStyle='#a5e8b3';ctx.lineWidth=1.5;ctx.stroke()}
+    el('selection-status').textContent=pins.size+' pinned · '+shown.filter(p=>pins.has(p.r.id)).length+' visible in this view';
     if(!shown.length){ctx.fillStyle='#a9b5aa';ctx.font='14px system-ui';ctx.textAlign='center';ctx.fillText('No matches. Change the filters.',w/2,h/2);ctx.textAlign='start'}
   }
   function nearest(r){return shown.filter(p=>p.r!==r&&p.r.example_id!==r.example_id).map(p=>({...p,...OntologyCloud.distance(r,p.r,keys)})).filter(p=>p.compared).sort((a,b)=>a.distance-b.distance||b.compared-a.compared||a.r.id.localeCompare(b.r.id))}
@@ -236,7 +239,8 @@ if(typeof document!=='undefined')(()=>{
     const r=selected;d.append(node('h3',r.name),node('p',r.type+' · '+r.assessment+' · '+r.legacy_coordinate));
     d.append(node('p','Mapping confidence: '+confidence(r)+(confidence(r)==='low'?' (provisional)':'')));if(r.evidence_basis)d.append(node('p',r.evidence_basis));
     const dl=node('dl');for(const k of C.axis_order){dl.append(node('dt',k+' · '+names[k]),node('dd',label(k,r.axes[k])))}d.append(dl,node('p',r.description),node('p','Tags: '+(r.tags.join(', ')||'none')));
-    const b=node('button','Open relational record');b.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('atlas:record',{detail:r.id})));d.append(b,node('h4','Nearest by ontology'));
+    const pin=node('button',pinned().has(r.id)?'Remove from selection':'Pin mapping');pin.className='ws-primary';pin.onclick=()=>window.AtlasWorkspace.toggle(r.id);
+    const b=node('button','Inspect evidence');b.addEventListener('click',()=>window.AtlasWorkspace.openRecord(r.id));d.append(pin,b,node('h4','Nearest by ontology'));
     const neighbors=nearest(r).slice(0,5);if(!neighbors.length)d.append(node('p','No comparable visible mappings.'));
     for(const p of neighbors){const b=node('button',p.r.name+' · '+p.mismatch+'/'+p.compared+' differ');b.className='oc-neighbor';b.addEventListener('click',()=>select(p.r));d.append(b)}
     d.append(node('h4','Nearest in projection'));
@@ -253,12 +257,21 @@ if(typeof document!=='undefined')(()=>{
   const changeZoom=f=>{zoom=Math.max(.5,Math.min(3,zoom*f));draw()};
   el('rotate-left').onclick=()=>rotate(-.27,0);el('rotate-right').onclick=()=>rotate(.27,0);el('rotate-up').onclick=()=>rotate(0,.27);el('rotate-down').onclick=()=>rotate(0,-.27);el('in').onclick=()=>changeZoom(1.2);el('out').onclick=()=>changeZoom(1/1.2);
   el('mode').onclick=()=>{mode3=!mode3;el('mode').textContent=mode3?'Switch to 2D':'Switch to 3D';recompute()};
-  el('reset').onclick=()=>{yaw=.48;pitch=-.30;zoom=1;mode3=true;el('mode').textContent='Switch to 2D';keys=[...C.axis_order];for(const c of el('axes').querySelectorAll('input'))c.checked=true;el('search').value=el('tag').value=el('type').value=el('confidence').value='';el('color').value='V';el('method').value=method='pca';el('neighborhood').value='15';el('seed').value='42';selected=null;recompute()};
+  el('reset').onclick=()=>{yaw=.48;pitch=-.30;zoom=1;mode3=true;el('mode').textContent='Switch to 2D';keys=[...C.axis_order];for(const c of el('axes').querySelectorAll('input'))c.checked=true;el('search').value=el('tag').value=el('type').value=el('confidence').value='';el('color').value='V';el('method').value=method='pca';el('neighborhood').value='15';el('seed').value='42';selected=null;setLasso(false);recompute()};
+  function setLasso(v){lasso=v;lassoPath=[];el('lasso').setAttribute('aria-pressed',String(v));canvas.dataset.tool=v?'box':'rotate';draw()}
+  el('lasso').onclick=()=>setLasso(!lasso);
+  el('add-visible').onclick=()=>{if(shown.length)window.AtlasWorkspace.setSelection(shown.map(p=>p.r.id),{append:true})};
+  document.addEventListener('atlas:selection',()=>{inspect();draw()});
+  document.addEventListener('atlas:mode',e=>{if(e.detail==='explore')requestAnimationFrame(draw)});
+  document.addEventListener('atlas:focus',e=>{const r=records.find(r=>r.id===e.detail);if(!r)return;el('search').value=el('tag').value=el('type').value=el('confidence').value='';filter();select(r)});
   let drag=null;
+  const local=e=>{const b=canvas.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+  function inside(p,path){let yes=false;for(let i=0,j=path.length-1;i<path.length;j=i++){const [xi,yi]=path[i],[xj,yj]=path[j];if((yi>p.y)!==(yj>p.y)&&p.x<(xj-xi)*(p.y-yi)/(yj-yi)+xi)yes=!yes}return yes}
+
   const nearestHit=e=>{const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;return [...hits].reverse().map(p=>({p,d:Math.hypot(p.x-x,p.y-y)})).filter(p=>p.d<11).sort((a,b)=>a.d-b.d)[0]?.p};
-  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener('pointermove',e=>{const tip=el('tooltip');if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>2)drag.moved=true;if(drag.moved){rotate(dx*.008,dy*.008);drag.x=e.clientX;drag.y=e.clientY}tip.hidden=true;return}const p=nearestHit(e);tip.hidden=!p;if(p){tip.textContent=p.r.name+' · '+p.r.legacy_coordinate;tip.style.left=Math.max(4,Math.min(canvas.clientWidth-180,e.offsetX+12))+'px';tip.style.top=(e.offsetY+55)+'px'}});
-  canvas.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const p=nearestHit(e);if(p)select(p.r)}drag=null});canvas.addEventListener('pointercancel',()=>drag=null);canvas.addEventListener('pointerleave',()=>el('tooltip').hidden=true);
+  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false,shift:e.shiftKey,lasso:lasso};if(lasso)lassoPath=[local(e)];canvas.setPointerCapture(e.pointerId)});
+  canvas.addEventListener('pointermove',e=>{const tip=el('tooltip');if(drag){if(drag.lasso){lassoPath.push(local(e));draw();tip.hidden=true;return}const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>2)drag.moved=true;if(drag.moved){rotate(dx*.008,dy*.008);drag.x=e.clientX;drag.y=e.clientY}tip.hidden=true;return}const p=nearestHit(e);tip.hidden=!p;if(p){tip.textContent=p.r.name+' · '+p.r.legacy_coordinate;tip.style.left=Math.max(4,Math.min(canvas.clientWidth-180,e.offsetX+12))+'px';tip.style.top=(e.offsetY+55)+'px'}});
+  canvas.addEventListener('pointerup',e=>{if(drag?.lasso&&lassoPath.length>3){const ids=hits.filter(p=>inside(p,lassoPath)).map(p=>p.r.id);window.AtlasWorkspace.setSelection(ids,{append:drag.shift});lassoPath=[];draw()}else if(drag&&!drag.moved){const p=nearestHit(e);if(p){select(p.r);if(drag.shift||drag.lasso)window.AtlasWorkspace.toggle(p.r.id)}}drag=null});canvas.addEventListener('pointercancel',()=>{drag=null;lassoPath=[];draw()});canvas.addEventListener('pointerleave',()=>el('tooltip').hidden=true);
   canvas.addEventListener('keydown',e=>{const actions={ArrowLeft:()=>rotate(-.2,0),ArrowRight:()=>rotate(.2,0),ArrowUp:()=>rotate(0,.2),ArrowDown:()=>rotate(0,-.2),'+':()=>changeZoom(1.2),'-':()=>changeZoom(1/1.2)};if(actions[e.key]){e.preventDefault();actions[e.key]()}});
   new ResizeObserver(draw).observe(canvas);recompute();
 })();

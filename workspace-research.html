@@ -1,0 +1,18 @@
+<section id="ws-research" class="panel">
+  <div class="spacebar"><h2>Research</h2><span id="ws-catalog-count" class="ws-stat" aria-live="polite"></span></div>
+  <div class="ws-subnav" aria-label="Research views">
+    <button data-view="catalog" aria-pressed="true">Catalog</button><button data-view="compare" aria-pressed="false">Compare / cluster</button><button data-view="coverage" aria-pressed="false">Coverage</button><button data-view="leads" aria-pressed="false">Research leads</button><button data-view="taxonomy" aria-pressed="false">Taxonomy</button>
+  </div>
+  <div data-research-view="catalog">
+    <div class="ws-toolbar"><input id="ws-search" aria-label="Search catalog" placeholder="Search examples, works, tags, axes…"><select id="ws-confidence" aria-label="Catalog confidence"><option value="">All confidence</option><option>high</option><option>medium</option><option>low</option><option>unrated</option></select><select id="ws-status-filter" aria-label="Catalog mapping status"><option value="">All statuses</option><option>primary</option><option>researched</option><option>related</option><option>original</option></select></div>
+    <div class="spacebar"><p id="ws-catalog-page" class="ws-stat"></p><div><button id="ws-prev">Previous</button> <button id="ws-next">Next</button></div></div>
+    <div class="tablewrap ws-catalog"><table><thead><tr><th>Mapping / work</th><th>Violation / operation</th><th>Confidence</th><th>Selection</th></tr></thead><tbody id="ws-catalog"></tbody></table></div>
+    <div id="ws-record" class="detail" aria-live="polite"><p>Select a mapping to read its profile and evidence.</p></div>
+  </div>
+  <div data-research-view="compare" hidden>
+    <div class="spacebar"><h3>Selected profiles</h3><span class="ws-stat" id="ws-comparison-count"></span></div>
+    <p class="ws-stat">Compare known values, then examine common properties across the entire selection. Unknown is not evidence of similarity.</p>
+    <div id="ws-comparison" class="ws-comparison"></div>
+    <div id="ws-cluster"></div>
+  </div>
+</section>
