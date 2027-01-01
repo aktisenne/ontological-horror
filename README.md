@@ -1,6 +1,6 @@
 # Ontological Horror Atlas
 
-An experimental, compositional taxonomy of fictional horror in which reality itself threatens or destabilizes its inhabitants. Developed through a discussion of Wonder of U, the Backrooms, G-Man, Caine, Doctor Doom, ECHO, the Borg, and Cube (1997).
+An experimental, compositional taxonomy of fictional horror in which reality itself threatens or destabilizes its inhabitants. Developed through a discussion of Wonder of U, the Backrooms, G-Man, Caine, Doctor Doom, ECHO, the Borg, Cube (1997), and the Wired from Serial Experiments Lain.
 
 ## Explore
 
@@ -12,7 +12,7 @@ Open `index.html` in a browser. It works offline, with no external dependencies.
 - **Mechanism / how:** its operation or behavior.
 - **Teleology / why:** its apparent function or purpose. An unknown ultimate motive is not the same as an absent motive; rule execution describes a function, not necessarily a designer’s intention.
 
-There are 22 proposed categories, 7 substrates, 9 mechanisms and 7 purposes (441 theoretical combinations). A category may describe different logical levels; the example mappings are interpretations, not exclusive definitions or verified canon. Different examples may require different mappings. Some examples are not horror works in the strict sense. Fictional titles and characters are references for analysis, not included assets.
+There are 23 proposed categories, 7 substrates, 9 mechanisms and 7 purposes (441 theoretical combinations). A category may describe different logical levels; the example mappings are interpretations, not exclusive definitions or verified canon. Different examples may require different mappings. Some examples are not horror works in the strict sense. Fictional titles and characters are references for analysis, not included assets.
 
 ## Repository
 
