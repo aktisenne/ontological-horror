@@ -1,0 +1,277 @@
+{
+  "version": "0.1.0",
+  "title": "Ontological Horror Atlas",
+  "dimensions": {
+    "substrate": [
+      "Space-time",
+      "Natural law",
+      "Information",
+      "Mind / body",
+      "Artificial system",
+      "Social system",
+      "Entity / force"
+    ],
+    "mechanism": [
+      "Confines",
+      "Enforces",
+      "Adapts",
+      "Directs",
+      "Transforms",
+      "Transmits",
+      "Obscures",
+      "Erases",
+      "Assimilates"
+    ],
+    "purpose": [
+      "Unknown",
+      "Rule execution",
+      "Propagation",
+      "Defense / feeding",
+      "Power / order",
+      "Preservation",
+      "Entertainment / test"
+    ]
+  },
+  "categories": [
+    {
+      "id": "spatial",
+      "name": "Spatial",
+      "example": "Backrooms",
+      "substrate": 0,
+      "mechanism": 0,
+      "purpose": 0,
+      "description": "Abnormal space traps its inhabitants."
+    },
+    {
+      "id": "causal",
+      "name": "Causal",
+      "example": "Wonder of U",
+      "substrate": 1,
+      "mechanism": 1,
+      "purpose": 3,
+      "description": "Calamity punishes pursuit as an automatic defense."
+    },
+    {
+      "id": "temporal",
+      "name": "Temporal",
+      "example": "The Endless",
+      "substrate": 0,
+      "mechanism": 0,
+      "purpose": 0,
+      "description": "Temporal repetition confines its inhabitants."
+    },
+    {
+      "id": "adaptive",
+      "name": "Adaptive",
+      "example": "ECHO",
+      "substrate": 4,
+      "mechanism": 2,
+      "purpose": 0,
+      "description": "A palace learns and reproduces the player’s behavior; the ultimate motive is distinct from its learning mechanism."
+    },
+    {
+      "id": "narrative",
+      "name": "Narrative",
+      "example": "The Stanley Parable",
+      "substrate": 6,
+      "mechanism": 3,
+      "purpose": 4,
+      "description": "The Narrator attempts to maintain narrative authority."
+    },
+    {
+      "id": "computational",
+      "name": "Computational",
+      "example": "Caine",
+      "substrate": 4,
+      "mechanism": 3,
+      "purpose": 6,
+      "description": "A simulation host creates adventures and directs their conditions."
+    },
+    {
+      "id": "identitarian",
+      "name": "Identitarian",
+      "example": "SOMA",
+      "substrate": 3,
+      "mechanism": 4,
+      "purpose": 5,
+      "description": "The continuity and preservation of consciousness become uncertain."
+    },
+    {
+      "id": "informational",
+      "name": "Informational",
+      "example": "The Ring",
+      "substrate": 2,
+      "mechanism": 5,
+      "purpose": 2,
+      "description": "A supernatural curse propagates through information."
+    },
+    {
+      "id": "epistemic",
+      "name": "Epistemic",
+      "example": "The Truman Show",
+      "substrate": 5,
+      "mechanism": 6,
+      "purpose": 6,
+      "description": "A constructed worldview is maintained as entertainment."
+    },
+    {
+      "id": "recursive",
+      "name": "Recursive",
+      "example": "Inception",
+      "substrate": 3,
+      "mechanism": 0,
+      "purpose": 4,
+      "description": "Nested realities make orientation and control uncertain."
+    },
+    {
+      "id": "transformational",
+      "name": "Transformational",
+      "example": "Annihilation",
+      "substrate": 3,
+      "mechanism": 4,
+      "purpose": 0,
+      "description": "Boundaries between organisms and environment are recombined."
+    },
+    {
+      "id": "cosmic",
+      "name": "Cosmic",
+      "example": "Lovecraftian entities",
+      "substrate": 6,
+      "mechanism": 6,
+      "purpose": 0,
+      "description": "Higher-order existence exceeds human understanding."
+    },
+    {
+      "id": "sovereign",
+      "name": "Sovereign",
+      "example": "Doctor Doom",
+      "substrate": 6,
+      "mechanism": 3,
+      "purpose": 4,
+      "description": "A dominant intelligence imposes its authority."
+    },
+    {
+      "id": "assimilative",
+      "name": "Assimilative",
+      "example": "The Borg",
+      "substrate": 4,
+      "mechanism": 8,
+      "purpose": 2,
+      "description": "A collective absorbs individuals in pursuit of expansion and perfection."
+    },
+    {
+      "id": "procedural",
+      "name": "Procedural",
+      "example": "Cube (1997)",
+      "substrate": 4,
+      "mechanism": 1,
+      "purpose": 1,
+      "description": "A formal system executes its rules regardless of human suffering; ultimate purpose is not established by that function."
+    },
+    {
+      "id": "bureaucratic",
+      "name": "Bureaucratic",
+      "example": "Brazil",
+      "substrate": 5,
+      "mechanism": 1,
+      "purpose": 4,
+      "description": "Distributed administration maintains institutional order."
+    },
+    {
+      "id": "semantic",
+      "name": "Semantic",
+      "example": "Pontypool",
+      "substrate": 2,
+      "mechanism": 5,
+      "purpose": 2,
+      "description": "Danger propagates through language and meaning."
+    },
+    {
+      "id": "observational",
+      "name": "Observational",
+      "example": "Weeping Angels",
+      "substrate": 6,
+      "mechanism": 1,
+      "purpose": 3,
+      "description": "Predation is constrained by observation-dependent rules."
+    },
+    {
+      "id": "erasure",
+      "name": "Erasure",
+      "example": "The Nothing",
+      "substrate": 6,
+      "mechanism": 7,
+      "purpose": 0,
+      "description": "Existence is removed rather than conventionally destroyed."
+    },
+    {
+      "id": "consensus",
+      "name": "Consensus",
+      "example": "Nosedive",
+      "substrate": 5,
+      "mechanism": 3,
+      "purpose": 4,
+      "description": "Collective judgments impose social conformity."
+    },
+    {
+      "id": "moral",
+      "name": "Moral",
+      "example": "The Box",
+      "substrate": 6,
+      "mechanism": 1,
+      "purpose": 6,
+      "description": "An external mechanism imposes an ethical test."
+    },
+    {
+      "id": "ritualistic",
+      "name": "Ritualistic",
+      "example": "The Cabin in the Woods",
+      "substrate": 5,
+      "mechanism": 1,
+      "purpose": 5,
+      "description": "Prescribed ritual is intended to preserve an existing order."
+    }
+  ],
+  "related_examples": [
+    {
+      "name": "G-Man",
+      "work": "Half-Life",
+      "categories": [
+        "narrative",
+        "sovereign"
+      ]
+    },
+    {
+      "name": "AM",
+      "work": "I Have No Mouth, and I Must Scream",
+      "categories": [
+        "computational",
+        "sovereign"
+      ]
+    },
+    {
+      "name": "Death",
+      "work": "Final Destination",
+      "categories": [
+        "causal",
+        "procedural"
+      ]
+    },
+    {
+      "name": "The Oldest House",
+      "work": "Control",
+      "categories": [
+        "spatial",
+        "transformational"
+      ]
+    },
+    {
+      "name": "SCP-3008",
+      "work": "SCP Foundation",
+      "categories": [
+        "spatial",
+        "procedural"
+      ]
+    }
+  ]
+}
