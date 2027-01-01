@@ -1,5 +1,5 @@
 // Categorical projection math (Node-testable, no dependencies).
-const OntologyCloud = (() => {
+function createOntologyCloud(){
   const unknown = v => !v || v === 'unknown';
   const dot = (a,b) => a.reduce((s,v,i)=>s+v*b[i],0);
   function project(records, keys, registry) {
@@ -140,7 +140,8 @@ const OntologyCloud = (() => {
     return {compared,mismatch,distance:compared?mismatch/compared:Infinity}
   }
   return {project,embed,distance,unknown,inputDistances,fuzzyGraph,tsneAffinities,fidelity};
-})();
+}
+const OntologyCloud=createOntologyCloud();
 if(typeof module!=='undefined'&&module.exports)module.exports=OntologyCloud;
 if(typeof document!=='undefined')(()=>{
   'use strict';
@@ -153,21 +154,25 @@ if(typeof document!=='undefined')(()=>{
   const label=(k,v)=>registry[k]?.find(x=>x.id===v)?.label||v||'Unresolved';
   const canvas=el('canvas'), ctx=canvas.getContext('2d');
   let keys=[...C.axis_order], projection, method='pca', points=[], shown=[], selected=null, hits=[], yaw=.48,pitch=-.30,zoom=1, mode3=true, hover=null;
-  const cache=new Map();let job=0;
+  const cache=new Map();let job=0,worker=null;
+  const legacy=new Map(data.examples.map(e=>[e.id,e.mappings]));
+  const confidence=r=>r.confidence||legacy.get(r.example_id)?.[r.legacy_index]?.confidence||'unrated';
   const methodNames={pca:'PCA',umap:'UMAP',tsne:'t-SNE'};
   const colorValues=()=>el('color').value==='type'?['primary','researched','related','original']:registry[el('color').value].map(v=>v.id).filter(v=>v!=='unknown').concat('?');
   function category(r){const k=el('color').value,v=k==='type'?r.type:r.axes[k];return OntologyCloud.unknown(v)?'?':v}
   function color(r){return palette[Math.max(0,colorValues().indexOf(category(r)))%palette.length]}
   function recompute(){
+    if(worker){worker.terminate();worker=null}
     const token=++job,dimensions=mode3?3:2,neighborhood=Number(el('neighborhood').value),seed=Number(el('seed').value);
     el('parameters').hidden=method==='pca';el('neighborhood-label').textContent=method==='tsne'?'Perplexity':'Neighbors';
     const cacheKey=[method,dimensions,keys.join(''),method==='pca'?0:neighborhood,method==='pca'?0:seed].join(':');
     el('variance').textContent='Computing '+methodNames[method]+'…';el('canvas').setAttribute('aria-busy','true');
     const request={method,dimensions,neighborhood,seed},activeKeys=[...keys];
-    const finish=()=>{
+    const finish=(result,error)=>{
       if(token!==job)return;
       try{
-        projection=cache.get(cacheKey)||OntologyCloud.embed(records,activeKeys,registry,request);
+        if(error)throw new Error(error);
+        projection=result||cache.get(cacheKey)||OntologyCloud.embed(records,activeKeys,registry,request);
         if(!cache.has(cacheKey)){if(cache.size>=20)cache.delete(cache.keys().next().value);cache.set(cacheKey,projection)}
         const groups=new Map();
         points=projection.points.map((p,i)=>{const key=p.map(v=>v.toFixed(7)).join(',');if(!groups.has(key))groups.set(key,[]);const point={p,r:records[i],offset:[0,0]};groups.get(key).push(point);return point});
@@ -180,15 +185,25 @@ if(typeof document!=='undefined')(()=>{
       }catch(e){el('variance').textContent='Projection failed: '+e.message;el('fidelity').textContent='';points=[];filter()}
       finally{el('canvas').setAttribute('aria-busy','false')}
     };
-    if(method==='pca'||cache.has(cacheKey))finish();else setTimeout(finish,30);
+    if(method==='pca'||cache.has(cacheKey))finish();else {
+      try {
+        const source='const engine=('+createOntologyCloud.toString()+')();onmessage=e=>{try{const {records,keys,registry,request}=e.data;postMessage({result:engine.embed(records,keys,registry,request)})}catch(err){postMessage({error:err.message})}}';
+        const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+        try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+        const w=worker;
+        w.onmessage=e=>{w.terminate();if(token!==job)return;worker=null;finish(e.data.result,e.data.error)};
+        w.onerror=()=>{w.terminate();if(token!==job)return;worker=null;setTimeout(()=>finish(),30)};
+        w.postMessage({records,keys:activeKeys,registry,request});
+      }catch(e){if(worker){worker.terminate();worker=null}setTimeout(()=>finish(),30)}
+    }
   }
   function legend(){
     const out=el('legend');out.replaceChildren();
     for(const v of colorValues()){if(!shown.some(p=>category(p.r)===v))continue;const item=node('span'),dot=node('i');dot.style.background=palette[colorValues().indexOf(v)%palette.length];item.append(dot,node('span',v==='?'?'Unresolved':label(el('color').value,v)));out.append(item)}
   }
   function filter(){
-    const q=el('search').value.toLowerCase().trim(), tag=el('tag').value,type=el('type').value;
-    shown=points.filter(({r})=>(!q||[r.name,r.description,r.example_id,...r.tags].join(' ').toLowerCase().includes(q))&&(!tag||r.tags.includes(tag))&&(!type||r.type===type));
+    const q=el('search').value.toLowerCase().trim(), tag=el('tag').value,type=el('type').value,conf=el('confidence').value;
+    shown=points.filter(({r})=>(!q||[r.name,r.description,r.example_id,...r.tags].join(' ').toLowerCase().includes(q))&&(!tag||r.tags.includes(tag))&&(!type||r.type===type)&&(!conf||confidence(r)===conf));
     if(selected&&!shown.some(p=>p.r===selected))selected=null;
     el('count').textContent=shown.length+' / '+records.length+' mappings · '+new Set(shown.map(p=>p.r.example_id)).size+' subjects';
     const pick=el('pick');pick.replaceChildren();option(pick,'Choose a point','');for(const {r} of [...shown].sort((a,b)=>a.r.name.localeCompare(b.r.name)||a.r.legacy_index-b.r.legacy_index))option(pick,r.name+' · '+r.legacy_coordinate,r.id);
@@ -219,6 +234,7 @@ if(typeof document!=='undefined')(()=>{
   function inspect(){
     const d=el('inspect');d.replaceChildren();if(!selected){d.append(node('p','Select a point to inspect its complete ontology and nearest neighbors.'));return}
     const r=selected;d.append(node('h3',r.name),node('p',r.type+' · '+r.assessment+' · '+r.legacy_coordinate));
+    d.append(node('p','Mapping confidence: '+confidence(r)+(confidence(r)==='low'?' (provisional)':'')));if(r.evidence_basis)d.append(node('p',r.evidence_basis));
     const dl=node('dl');for(const k of C.axis_order){dl.append(node('dt',k+' · '+names[k]),node('dd',label(k,r.axes[k])))}d.append(dl,node('p',r.description),node('p','Tags: '+(r.tags.join(', ')||'none')));
     const b=node('button','Open relational record');b.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('atlas:record',{detail:r.id})));d.append(b,node('h4','Nearest by ontology'));
     const neighbors=nearest(r).slice(0,5);if(!neighbors.length)d.append(node('p','No comparable visible mappings.'));
@@ -229,7 +245,7 @@ if(typeof document!=='undefined')(()=>{
   for(const k of C.axis_order){const l=node('label'),c=node('input');c.type='checkbox';c.checked=true;c.value=k;c.addEventListener('change',()=>{const chosen=[...el('axes').querySelectorAll('input:checked')].map(x=>x.value);if(!chosen.length){c.checked=true;return}keys=chosen;recompute()});l.className='creative-chip';l.append(c,document.createTextNode(k+' '+names[k]));el('axes').append(l);option(el('color'),names[k],k)}
   option(el('color'),'Mapping status','type');el('color').value='V';
   for(const t of C.tag_registry.values)option(el('tag'),t.label,t.id);
-  for(const id of ['search','tag','type'])el(id).addEventListener(id==='search'?'input':'change',filter);
+  for(const id of ['search','tag','type','confidence'])el(id).addEventListener(id==='search'?'input':'change',filter);
   el('method').addEventListener('change',()=>{method=el('method').value;yaw=.48;pitch=-.30;zoom=1;recompute()});
   for(const id of ['neighborhood','seed'])el(id).addEventListener('change',recompute);
   el('color').addEventListener('change',()=>{legend();draw()});el('pick').addEventListener('change',()=>select(records.find(r=>r.id===el('pick').value)||null));
@@ -237,7 +253,7 @@ if(typeof document!=='undefined')(()=>{
   const changeZoom=f=>{zoom=Math.max(.5,Math.min(3,zoom*f));draw()};
   el('rotate-left').onclick=()=>rotate(-.27,0);el('rotate-right').onclick=()=>rotate(.27,0);el('rotate-up').onclick=()=>rotate(0,.27);el('rotate-down').onclick=()=>rotate(0,-.27);el('in').onclick=()=>changeZoom(1.2);el('out').onclick=()=>changeZoom(1/1.2);
   el('mode').onclick=()=>{mode3=!mode3;el('mode').textContent=mode3?'Switch to 2D':'Switch to 3D';recompute()};
-  el('reset').onclick=()=>{yaw=.48;pitch=-.30;zoom=1;mode3=true;el('mode').textContent='Switch to 2D';keys=[...C.axis_order];for(const c of el('axes').querySelectorAll('input'))c.checked=true;el('search').value=el('tag').value=el('type').value='';el('color').value='V';el('method').value=method='pca';el('neighborhood').value='15';el('seed').value='42';selected=null;recompute()};
+  el('reset').onclick=()=>{yaw=.48;pitch=-.30;zoom=1;mode3=true;el('mode').textContent='Switch to 2D';keys=[...C.axis_order];for(const c of el('axes').querySelectorAll('input'))c.checked=true;el('search').value=el('tag').value=el('type').value=el('confidence').value='';el('color').value='V';el('method').value=method='pca';el('neighborhood').value='15';el('seed').value='42';selected=null;recompute()};
   let drag=null;
   const nearestHit=e=>{const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;return [...hits].reverse().map(p=>({p,d:Math.hypot(p.x-x,p.y-y)})).filter(p=>p.d<11).sort((a,b)=>a.d-b.d)[0]?.p};
   canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId)});

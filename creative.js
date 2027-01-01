@@ -76,7 +76,7 @@
     }
     const rs=C.records.filter(r=>recordMatches(r)&&active.every(k=>!filters[k]||r.axes[k]===filters[k]));
     el('record-count').textContent=rs.length+' matching mapping records';
-    el('records').replaceChildren();for(const r of rs.slice(0,125)){const tr=node('tr');let td=node('td');td.append(button(r.name,()=>showRecord(r)));tr.append(td,node('td',format(r.axes,active)),node('td',r.type+' · '+r.assessment),node('td',r.tags.join(', ')||'—'));el('records').append(tr)}
+    el('records').replaceChildren();for(const r of rs){const tr=node('tr');let td=node('td');td.append(button(r.name,()=>showRecord(r)));tr.append(td,node('td',format(r.axes,active)),node('td',r.type+' · '+r.assessment),node('td',r.tags.join(', ')||'—'));el('records').append(tr)}
   }
   const action={confines:'restricts movement or escape',enforces:'imposes a rule',adapts:'changes in response to its subjects',directs:'steers their decisions',transforms:'alters their form or state',transmits:'passes an effect between subjects',obscures:'hides or distorts access to information',erases:'removes a state or trace',assimilates:'incorporates subjects into another whole',bargains:'offers a conditional exchange',substitutes:'replaces a subject with a distinct counterpart'};
   const awareness={observable:'Subjects can perceive the effects directly.',concealed:'Subjects must discover what is hidden.',misleading:'Available evidence leads subjects toward false conclusions.',antimemetic:'Subjects cannot retain reliable knowledge of the phenomenon.',incomprehensible:'Subjects cannot fully understand the phenomenon.',performative:'Knowledge or observation itself changes the outcome.',recursive:'Learning changes the conditions under which learning is possible.'};
@@ -110,11 +110,12 @@
   }
   function showRecord(r){
     const legacy=data.examples.find(e=>e.id===r.example_id)?.mappings[r.legacy_index];
-    const d=el('record-detail');d.replaceChildren(node('h3',r.name),node('p',format(r.axes,C.axis_order,true)),node('p',r.type+' · '+r.assessment+' · trial classifications, not new verified sources'));
+    const d=el('record-detail');d.replaceChildren(node('h3',r.name),node('p',format(r.axes,C.axis_order,true)),node('p',r.type+' · '+r.assessment+' · confidence: '+(legacy?.confidence||'unrated')+(legacy?.confidence==='low'?' (provisional)':'')+' · interpretive classification'));
     const graph=node('div',undefined,'creative-graph');
     for(const [role,value] of [['Source',r.relation.source],['Operation',r.relation.operation],['Subject',r.relation.affected_subject],['Violation',r.relation.threatened_principle],['Consequence',r.relation.consequence]]){const box=node('div');box.append(node('small',role),node('strong',value));graph.append(box)}
     d.append(graph,node('p','Legacy: '+r.legacy_coordinate+' · Tags: '+(r.tags.join(', ')||'none')),node('p',r.description||''));
-    for(const s of legacy?.sources||[]){const a=node('a',s.title);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';d.append(a,node('br'))}
+    if(r.evidence_basis)d.append(node('p',r.evidence_basis));
+    for(const s of legacy?.sources||[]){const a=node('a',s.title+(s.quality?' ['+s.quality+']':''));a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';d.append(a,node('br'))}
     d.append(button('Use mapped axes in explorer',()=>{filters=Object.fromEntries(active.filter(k=>r.axes[k]).map(k=>[k,r.axes[k]]));fillFilters();el('query').value=format(filters,active.filter(k=>filters[k]),true);page=0;render();if(active.every(k=>r.axes[k]))inspect(r.axes)}));d.scrollIntoView({block:'nearest',behavior:'smooth'})
   }
   function sample(empty){const s=calc(), n=empty?s.count-s.occupied.length:s.count;if(!n){el('error').textContent='No combinations available';return}const rank=Math.floor(Math.random()*n);inspect(at(empty?missingIndex(rank,s.occupied):rank,s.ds))}

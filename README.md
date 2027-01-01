@@ -1,6 +1,12 @@
-# Ontological Horror Atlas v0.3.2
+# Ontological Horror Atlas v0.3.3
 
 An experimental taxonomy of fictional horror in which reality itself threatens or destabilizes its inhabitants. [Explore the atlas](https://aktisenne.github.io/ontological-horror/) or open `index.html` offline.
+
+## Atlas expansion (v0.3.3)
+
+200 additional fictional subject mappings: 93 previous unplotted leads and 107 newly researched candidates, for 293 example entries, 320 mappings and five original concepts (325 cloud points). The batch adds 60 distinct legacy W/H/P addresses and 69 exact six-axis addresses, counting unresolved coordinates where applicable. These are interpretive coverage figures, not verified canon or a count of distinct franchises.
+
+New mappings include source links, source quality, evidence basis, rationale, eight-axis profiles, relationship statements and applicable tags. Confidence: 24 high, 128 medium, 48 low (provisional). Assessment: 97 core, 57 adjacent, 46 uncertain. Source support varies; the source establishes the premise rather than every proposed classification. The cloud has a confidence filter, and the relational record inspector shows confidence and evidence provenance. Filtering does not refit projections. The full record table no longer truncates at 125. Nonlinear projections run in a cancellable browser worker where supported, with a main-thread fallback.
 
 ## Ontology cloud (v0.3.2)
 
@@ -33,7 +39,7 @@ The builder inlines `creative-section.html` and `creative.js` into the offline `
 - **P — Why:** apparent function (not proof of conscious intention).
 - **A — Activation:** optional, example-specific profile from 0 to 4. Unknown is omitted, never assigned a default.
 
-24 categories, 9 substrates, 11 mechanisms and 9 purposes form 891 theoretical core coordinates. A category is an interpretive label, not a single exclusive definition. Each fictional example has its own stable ID and can have many mappings; each coordinate can hold many examples. The dataset includes 93 example records, 120 mappings, and 5 original concepts. Related mappings are analogies, not canonical or independently verified facts.
+24 categories, 9 substrates, 11 mechanisms and 9 purposes form 891 theoretical core coordinates. A category is an interpretive label, not a single exclusive definition. Each fictional example has its own stable ID and can have many mappings; each coordinate can hold many examples. The current dataset includes 293 example entries, 320 mappings, and 5 original concepts. Related mappings are analogies, not canonical or independently verified facts.
 
 ## Stable composite addressing
 
@@ -82,7 +88,7 @@ v0.2.2 coverage: 21 primary, 45 sourced-only, 8 related-only, 5 original-only, 7
 
 H10 / `substitutes` distinguishes replacement of a subject by a separate counterpart or reconstruction from H08 assimilation and H04 transformation. SCP-2000 receives an additional H10 mapping; the previous mapping is preserved. Appending H10 adds 81 core coordinates.
 
-The research registry retains 120 reviewed candidate phenomena and 10 provisional leads from three Terra research tracks and follow-up investigation. Sixteen strong, officially sourced candidates are promoted to researched examples; four leads match existing mappings, seven are alternatives for existing examples, 61 need mapping review, 32 need source review, and ten remain provisional. Lead records include subject, work, rationale, source provenance, mapping confidence, purpose basis, optional per-axis confidence, alternate coordinates, facets, and review status. A source supports a premise, not necessarily every axis. Per-axis confidence is left unrated unless separately assigned. Source quality is independent of mapping confidence.
+The v0.2.3 research registry originally retained 120 reviewed candidate phenomena and 10 provisional leads from three Terra research tracks and follow-up investigation. Sixteen strong, officially sourced candidates are promoted to researched examples; four leads match existing mappings, seven are alternatives for existing examples, 61 need mapping review, 32 need source review, and ten remain provisional. Lead records include subject, work, rationale, source provenance, mapping confidence, purpose basis, optional per-axis confidence, alternate coordinates, facets, and review status. A source supports a premise, not necessarily every axis. Per-axis confidence is left unrated unless separately assigned. Source quality is independent of mapping confidence.
 
 The possibility explorer overlays leads separately from accepted coverage and exposes a frontier filter for empty cells with reviewed lead proposals. The research panel supports search by work, subject, code or rationale, review status, source type, pagination and coordinate inspection. Provisional leads and alternate coordinates never count as accepted mappings unless explicitly promoted. Baseline-occupied records describe v0.2.2 before promotion.
 
