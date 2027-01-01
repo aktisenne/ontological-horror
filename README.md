@@ -1,6 +1,20 @@
-# Ontological Horror Atlas v0.2.3
+# Ontological Horror Atlas v0.3.0
 
 An experimental taxonomy of fictional horror in which reality itself threatens or destabilizes its inhabitants. [Explore the atlas](https://aktisenne.github.io/ontological-horror/) or open `index.html` offline.
+
+## Creative engine (v0.3.0)
+
+[Open the creative explorer](https://aktisenne.github.io/ontological-horror/#creative). All 93 fictional examples (120 mappings) and five original concepts now have a relational interpretation, linked to their original mapping. The old W/H/P registry and its 891 theoretical cells, sources, research leads, A profiles and D00–D04 facets are unchanged.
+
+- **K:** kind (10 substantive values plus unresolved); **V:** violated principle (11); **E:** epistemic access (7).
+- **W, H, P:** existing substrate, operation and apparent function. I (intentionality) and L (reality level) can be included in the full projection; missing profiles remain unclassified.
+- **Relations:** source, operation, affected subject, violated principle, consequence. Each overlay has a stable record key (example ID + legacy mapping index, validated against original address). Do not reorder existing mappings without a migration.
+- **Tags:** 44 interpretive tags in families, retaining D00–D04. Tags filter mappings and optionally shape generated prompts; they do not multiply coordinates or change legacy facets.
+- **Projections:** WHP, KVH, KWVHP, KWVHPE and full KWVHPEIL. Default generator excludes unresolved values. KWVHP has 87,120 nominal creative coordinates; KWVHPE has 609,840. These are theoretical products, not proof of coherent possibilities or originality. Partial records do not count as fully occupied cells.
+- **Explorer:** stable semantic or compact partial addresses, lazy paginated mixed-radix enumeration, mapped/unmapped filters, random constrained sampling, nearest examples, relationship inspection, theme tags, heuristic coherence warnings and exportable speculative prompts. Filtered occupancy does not imply global novelty.
+- New axes, profiles and tags are interpretive trial annotations (not independently sourced canonical claims). Existing evidence and confidence remain separate. Research leads are not promoted by this change.
+
+The builder inlines `creative-section.html` and `creative.js` into the offline `index.html`. Run `python3 build.py && python3 build.py --check` to validate every overlay and rebuild.
 
 ## Model
 

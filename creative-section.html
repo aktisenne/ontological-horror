@@ -1,0 +1,18 @@
+<section class="panel" id="creative">
+<h2>Creative combination explorer · v0.3.0</h2>
+<p>Build a hostile reality from its structural axes. Choose a projection, lock values, and browse the remaining space without materializing millions of cells. Tags shape prompts and filter examples; they do not multiply the Cartesian product.</p>
+<div class="inputs"><div><label for="c-projection">Projection</label><select id="c-projection"></select></div><div><label for="c-coverage">Cells</label><select id="c-coverage"><option value="all">All theoretical cells</option><option value="mapped">Mapped cells</option><option value="empty">Unmapped cells</option></select></div><div><label for="c-type">Evidence status</label><select id="c-type"><option value="">All statuses</option><option>primary</option><option>researched</option><option>related</option><option>original</option></select></div></div>
+<div class="inputs" id="c-filters"></div>
+<div class="queryrow"><div><label for="c-query">Composite address (partial or wildcard)</label><input id="c-query" placeholder="K:law.V:identity.H10.E:antimemetic"></div><div><label for="c-tag">Filter mapped tags</label><select id="c-tag"><option value="">All tags</option></select></div><button id="c-query-go">Apply address</button></div>
+<label for="c-search">Find mapped examples</label><input id="c-search" placeholder="Borg, identity, SCP…">
+<p id="c-error" role="alert" class="creative-warning"></p>
+<div class="spacebar"><p id="c-stats" aria-live="polite"></p><button id="c-clear">Reset filters</button></div><p id="c-partial" class="note"></p>
+<p class="note">Unknown K/P/I/L values are excluded from default creative enumeration; explicitly selecting one permits inspection. Filtered occupancy is not proof of global novelty.</p>
+<div class="spacebar"><div><button id="c-sample">Random combination</button> <button id="c-sample-empty">Random unmapped</button> <button id="c-export">Export concept JSON</button></div></div>
+<details><summary>Creative theme tags</summary><div id="c-theme-tags" class="creative-tags"></div></details>
+<div class="spacebar"><p id="c-position"></p><div><button id="c-prev">Previous</button> <button id="c-next">Next</button></div></div>
+<div class="tablewrap"><table><thead><tr><th>Address</th><th>Axes</th><th>Status</th><th>Examples</th></tr></thead><tbody id="c-rows"></tbody></table></div>
+<div class="detail" id="c-detail" aria-live="polite">Select or sample a coordinate.</div>
+<details><summary>Relational ontology — existing mapping records</summary><p id="c-record-count"></p><p class="note">All matching mappings, including partial profiles, secondary analogies and original concepts. Their new classifications are interpretive; legacy source links remain available.</p><div class="tablewrap"><table><thead><tr><th>Example</th><th>Projection</th><th>Status</th><th>Tags</th></tr></thead><tbody id="c-records"></tbody></table></div></details>
+<div id="c-record-detail" class="detail"></div>
+</section>
