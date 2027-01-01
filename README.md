@@ -1,6 +1,12 @@
-# Ontological Horror Atlas v0.3.1
+# Ontological Horror Atlas v0.3.2
 
 An experimental taxonomy of fictional horror in which reality itself threatens or destabilizes its inhabitants. [Explore the atlas](https://aktisenne.github.io/ontological-horror/) or open `index.html` offline.
+
+## Ontology cloud (v0.3.2)
+
+Three alternative projections: PCA (linear baseline), UMAP (exact fuzzy k-nearest graph, full-pair cross-entropy with Adam, fixed min_dist=.1, spread=1) and exact t-SNE (Gaussian affinities with perplexity, Student-t embedding, early exaggeration and momentum). The small-data nonlinear implementations are dependency-free, not wrappers around umap-learn or sklearn. They use deterministic seeded PCA initialization with jitter, separate 2D/3D embeddings, and a bounded in-memory cache. Neighborhood size and seed are selectable; filters preserve all point positions. Compare visual vs mutually-known categorical nearest neighbors.
+
+The 10-neighbor coverage diagnostic is the fraction of projected top-ten neighbors within the original tenth-neighbor radius, including ties; it can be inflated by the atlas's discrete categorical values. It is not explained variance, trustworthiness, or cluster validation. Unknown buckets affect all projection methods but are excluded from exact comparisons. No clustering labels or novelty claims are inferred from the projection. See [UMAP](https://arxiv.org/abs/1802.03426) and [t-SNE](https://www.jmlr.org/papers/v9/vandermaaten08a.html). Run `node test-cloud.js` for deterministic and synthetic-cluster checks.
 
 ## Ontology cloud (v0.3.1)
 

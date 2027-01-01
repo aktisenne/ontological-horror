@@ -20,12 +20,126 @@ const OntologyCloud = (() => {
     const variance=centered.reduce((s,r)=>s+dot(r,r),0);
     return {points:centered.map(r=>vectors.map(v=>dot(r,v))),explained:values.map(v=>variance?v/variance:0)};
   }
+  // One-hot Euclidean squared distance: precisely twice the number of
+  // categorical mismatches, including a distinct unresolved bucket.
+  function inputDistances(records,keys){
+    const n=records.length,D=Array.from({length:n},()=>new Float64Array(n));
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+      const d=2*keys.reduce((s,k)=>s+((unknown(records[i].axes[k])?'?':records[i].axes[k])!==(unknown(records[j].axes[k])?'?':records[j].axes[k])?1:0),0);
+      D[i][j]=D[j][i]=d;
+    }return D;
+  }
+  function random(seed){
+    let state=seed>>>0;
+    return ()=>{state=(state+0x6D2B79F5)>>>0;let t=state;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296};
+  }
+  function sq(a,b,d){let s=0;for(let k=0;k<d;k++){const v=a[k]-b[k];s+=v*v}return s}
+  function center(Y,d){for(let k=0;k<d;k++){const m=Y.reduce((s,y)=>s+y[k],0)/Math.max(Y.length,1);for(const y of Y)y[k]-=m}return Y}
+  function init(records,keys,registry,d,seed,scale){
+    const base=project(records,keys,registry).points,rng=random(seed);
+    const spread=Math.sqrt(base.reduce((s,y)=>s+sq(y,[0,0,0],d),0)/Math.max(base.length,1))||1;
+    return base.map(y=>Array.from({length:d},(_,k)=>y[k]/spread*scale+(rng()-.5)*scale*.04));
+  }
+  // Exact symmetrized conditional Gaussian affinities. Subtract the row
+  // minimum for numerical stability; categorical ties can limit perplexity.
+  function tsneAffinities(D,perplexity){
+    const n=D.length,P=Array.from({length:n},()=>new Float64Array(n)),target=Math.log(Math.max(1,Math.min(perplexity,n-1)));
+    for(let i=0;i<n;i++){
+      const row=D[i],min=Math.min(...Array.from(row).filter((_,j)=>j!==i));
+      let lo=0,hi=Infinity,beta=1,sum=0;
+      for(let step=0;step<60;step++){
+        sum=0;let weighted=0;
+        for(let j=0;j<n;j++)if(i!==j){const x=row[j]-min,v=Math.exp(-beta*x);P[i][j]=v;sum+=v;weighted+=x*v}
+        const h=Math.log(sum)+beta*weighted/sum;
+        if(Math.abs(h-target)<1e-6)break;
+        if(h>target){lo=beta;beta=Number.isFinite(hi)?(lo+hi)/2:beta*2}else{hi=beta;beta=(lo+hi)/2}
+      }
+      for(let j=0;j<n;j++)P[i][j]/=sum;
+    }
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)P[i][j]=P[j][i]=(P[i][j]+P[j][i])/(2*n);
+    return P;
+  }
+  function tsne(records,keys,registry,D,d,perplexity,seed){
+    const n=D.length,P=tsneAffinities(D,perplexity),Y=init(records,keys,registry,d,seed,.0001);
+    const v=Y.map(()=>new Float64Array(d)),gains=Y.map(()=>new Float64Array(d).fill(1)),Q=Array.from({length:n},()=>new Float64Array(n));
+    for(let step=0;step<750;step++){
+      let Z=0;
+      for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const q=1/(1+sq(Y[i],Y[j],d));Q[i][j]=q;Z+=2*q}
+      const G=Y.map(()=>new Float64Array(d)),exaggeration=step<150?12:1;
+      for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+        const q=Q[i][j],coeff=4*(exaggeration*P[i][j]-q/Z)*q;
+        for(let k=0;k<d;k++){const g=coeff*(Y[i][k]-Y[j][k]);G[i][k]+=g;G[j][k]-=g}
+      }
+      for(let i=0;i<n;i++)for(let k=0;k<d;k++){
+        const g=G[i][k];gains[i][k]=Math.sign(g)!==Math.sign(v[i][k])?gains[i][k]+.2:Math.max(.01,gains[i][k]*.8);
+        v[i][k]=(step<150?.5:.8)*v[i][k]-Math.max(50,n/48)*gains[i][k]*g;Y[i][k]+=v[i][k];
+      }center(Y,d);
+    }
+    return Y;
+  }
+  // Exact k-nearest search with fractional membership at a tied cutoff.
+  // Local scales are fitted to log2(k), then the fuzzy union is formed.
+  function fuzzyGraph(D,neighbors){
+    const n=D.length,k=Math.max(1,Math.min(n-1,neighbors)),W=Array.from({length:n},()=>new Float64Array(n));
+    for(let i=0;i<n;i++){
+      const sorted=Array.from(D[i],(x,j)=>({j,d:Math.sqrt(x)})).filter(x=>x.j!==i).sort((a,b)=>a.d-b.d||a.j-b.j);
+      const cutoff=sorted[k-1].d,near=sorted.filter(x=>x.d<=cutoff),strict=near.filter(x=>x.d<cutoff).length,frac=(k-strict)/(near.length-strict);
+      const rho=sorted.find(x=>x.d>0)?.d||0,target=Math.log2(Math.max(2,k));
+      const pref=x=>x.d<cutoff?1:frac,weight=(x,sigma)=>pref(x)*Math.exp(-Math.max(0,x.d-rho)/sigma);
+      let lo=1e-6,hi=1;
+      while(near.reduce((v,x)=>v+weight(x,hi),0)<target&&hi<1e6)hi*=2;
+      for(let t=0;t<45;t++){const mid=(lo+hi)/2;if(near.reduce((v,x)=>v+weight(x,mid),0)>target)hi=mid;else lo=mid}
+      for(const x of near)W[i][x.j]=weight(x,Math.max(1e-6,(lo+hi)/2));
+    }
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=W[i][j],b=W[j][i];W[i][j]=W[j][i]=a+b-a*b}
+    return W;
+  }
+  // UMAP fuzzy cross-entropy, evaluated over all pairs rather than sampled
+  // negatives. Fixed min_dist=.1 / spread=1 curve fit; Adam optimization.
+  // Deliberately small-data implementation, not a port of umap-learn.
+  function umap(records,keys,registry,D,d,neighbors,seed){
+    const n=D.length,W=fuzzyGraph(D,neighbors),Y=init(records,keys,registry,d,seed,3),a=1.57694346,b=.89506088;
+    const m=Y.map(()=>new Float64Array(d)),v=Y.map(()=>new Float64Array(d));
+    for(let step=1;step<=450;step++){
+      const G=Y.map(()=>new Float64Array(d));
+      for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+        const r2=Math.max(1e-6,sq(Y[i],Y[j],d)),q=1/(1+a*Math.pow(r2,b)),coeff=2*b*(W[i][j]-q)/Math.max(.001,r2);
+        for(let k=0;k<d;k++){const g=coeff*(Y[i][k]-Y[j][k]);G[i][k]+=g;G[j][k]-=g}
+      }
+      const rate=.15*(1-.85*step/450),b1=1-Math.pow(.9,step),b2=1-Math.pow(.999,step);
+      for(let i=0;i<n;i++)for(let k=0;k<d;k++){
+        const g=G[i][k];m[i][k]=.9*m[i][k]+.1*g;v[i][k]=.999*v[i][k]+.001*g*g;
+        Y[i][k]-=rate*(m[i][k]/b1)/(Math.sqrt(v[i][k]/b2)+1e-8);
+      }center(Y,d);
+    }return Y;
+  }
+  // Tie-aware local fidelity: share of projected k-nearest neighbors within
+  // the input-space kth-neighbor radius. Coarse categorical ties can inflate it.
+  function fidelity(D,Y,d,k=10){
+    const n=D.length;k=Math.min(k,n-1);if(k<1)return null;let correct=0;
+    for(let i=0;i<n;i++){
+      const order=Array.from(D[i],(x,j)=>({j,x})).filter(x=>x.j!==i).sort((a,b)=>a.x-b.x);
+      const cutoff=order[k-1].x;
+      const near=order.map(({j})=>({j,x:sq(Y[i],Y[j],d)})).sort((a,b)=>a.x-b.x||a.j-b.j).slice(0,k);
+      correct+=near.filter(({j})=>D[i][j]<=cutoff).length;
+    }return correct/(n*k);
+  }
+  function embed(records,keys,registry,{method='pca',dimensions=3,neighborhood=15,seed=42}={}){
+    if(!['pca','umap','tsne'].includes(method)||![2,3].includes(dimensions)||!keys.length)throw Error('Invalid projection options');
+    const D=inputDistances(records,keys);
+    const n=records.length;
+    const pca=method==='pca'?project(records,keys,registry):null;
+    let Y=pca?pca.points.map(p=>p.slice(0,dimensions)):n<2?records.map(()=>Array(dimensions).fill(0)):
+      method==='umap'?umap(records,keys,registry,D,dimensions,neighborhood,seed):tsne(records,keys,registry,D,dimensions,neighborhood,seed);
+    if(Y.some(p=>p.some(x=>!Number.isFinite(x))))throw Error('Projection produced non-finite coordinates');
+    return {points:Y.map(p=>dimensions===2?[p[0],p[1],0]:p),explained:pca?.explained||null,fidelity:fidelity(D,Y,dimensions),method};
+  }
   function distance(a,b,keys){
     let compared=0,mismatch=0;
     for(const k of keys){if(unknown(a.axes[k])||unknown(b.axes[k]))continue;compared++;if(a.axes[k]!==b.axes[k])mismatch++}
     return {compared,mismatch,distance:compared?mismatch/compared:Infinity}
   }
-  return {project,distance,unknown};
+  return {project,embed,distance,unknown,inputDistances,fuzzyGraph,tsneAffinities,fidelity};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=OntologyCloud;
 if(typeof document!=='undefined')(()=>{
@@ -38,18 +152,35 @@ if(typeof document!=='undefined')(()=>{
   const option=(s,t,v)=>s.add(new Option(t,v));
   const label=(k,v)=>registry[k]?.find(x=>x.id===v)?.label||v||'Unresolved';
   const canvas=el('canvas'), ctx=canvas.getContext('2d');
-  let keys=[...C.axis_order], projection, points=[], shown=[], selected=null, hits=[], yaw=.48,pitch=-.30,zoom=1, mode3=true, hover=null;
+  let keys=[...C.axis_order], projection, method='pca', points=[], shown=[], selected=null, hits=[], yaw=.48,pitch=-.30,zoom=1, mode3=true, hover=null;
+  const cache=new Map();let job=0;
+  const methodNames={pca:'PCA',umap:'UMAP',tsne:'t-SNE'};
   const colorValues=()=>el('color').value==='type'?['primary','researched','related','original']:registry[el('color').value].map(v=>v.id).filter(v=>v!=='unknown').concat('?');
   function category(r){const k=el('color').value,v=k==='type'?r.type:r.axes[k];return OntologyCloud.unknown(v)?'?':v}
   function color(r){return palette[Math.max(0,colorValues().indexOf(category(r)))%palette.length]}
   function recompute(){
-    projection=OntologyCloud.project(records,keys,registry);
-    const groups=new Map();
-    points=projection.points.map((p,i)=>{const key=p.map(v=>v.toFixed(7)).join(',');if(!groups.has(key))groups.set(key,[]);const point={p,r:records[i],offset:[0,0]};groups.get(key).push(point);return point});
-    for(const group of groups.values())if(group.length>1)group.forEach((v,i)=>{const a=i*2.399963;const rad=5*Math.sqrt(i);v.offset=[rad*Math.cos(a),rad*Math.sin(a)]});
-    const v=projection.explained;
-    el('variance').textContent=(mode3?'3D':'2D')+' PCA · '+Math.round(v.slice(0,mode3?3:2).reduce((a,b)=>a+b,0)*100)+'% of categorical variance retained · '+keys.length+' axes';
-    filter();
+    const token=++job,dimensions=mode3?3:2,neighborhood=Number(el('neighborhood').value),seed=Number(el('seed').value);
+    el('parameters').hidden=method==='pca';el('neighborhood-label').textContent=method==='tsne'?'Perplexity':'Neighbors';
+    const cacheKey=[method,dimensions,keys.join(''),method==='pca'?0:neighborhood,method==='pca'?0:seed].join(':');
+    el('variance').textContent='Computing '+methodNames[method]+'…';el('canvas').setAttribute('aria-busy','true');
+    const request={method,dimensions,neighborhood,seed},activeKeys=[...keys];
+    const finish=()=>{
+      if(token!==job)return;
+      try{
+        projection=cache.get(cacheKey)||OntologyCloud.embed(records,activeKeys,registry,request);
+        if(!cache.has(cacheKey)){if(cache.size>=20)cache.delete(cache.keys().next().value);cache.set(cacheKey,projection)}
+        const groups=new Map();
+        points=projection.points.map((p,i)=>{const key=p.map(v=>v.toFixed(7)).join(',');if(!groups.has(key))groups.set(key,[]);const point={p,r:records[i],offset:[0,0]};groups.get(key).push(point);return point});
+        for(const group of groups.values())if(group.length>1)group.forEach((v,i)=>{const a=i*2.399963;const rad=5*Math.sqrt(i);v.offset=[rad*Math.cos(a),rad*Math.sin(a)]});
+        const v=projection.explained;
+        const info=v?Math.round(v.slice(0,dimensions).reduce((a,b)=>a+b,0)*100)+'% variance retained':(method==='tsne'?'perplexity ':'neighbors ')+neighborhood+' · seed '+seed;
+        el('variance').textContent=dimensions+'D '+methodNames[method]+' · '+info+' · '+keys.length+' axes';
+        el('fidelity').textContent=projection.fidelity===null?'Neighborhood coverage unavailable':Math.round(projection.fidelity*100)+'% 10-neighbor coverage (ties included)';
+        filter();
+      }catch(e){el('variance').textContent='Projection failed: '+e.message;el('fidelity').textContent='';points=[];filter()}
+      finally{el('canvas').setAttribute('aria-busy','false')}
+    };
+    if(method==='pca'||cache.has(cacheKey))finish();else setTimeout(finish,30);
   }
   function legend(){
     const out=el('legend');out.replaceChildren();
@@ -74,7 +205,7 @@ if(typeof document!=='undefined')(()=>{
       return [w/2+a*scale,h/2-(y*Math.cos(pitch)-b*Math.sin(pitch))*scale,y*Math.sin(pitch)+b*Math.cos(pitch)];
     }
     // A reference frame, not named ontological dimensions.
-    ctx.lineWidth=1;for(let i=0;i< (mode3?3:2);i++){const a=[0,0,0],b=[0,0,0];a[i]=-radius;b[i]=radius;const x=screen(a),y=screen(b);ctx.strokeStyle='#344744';ctx.beginPath();ctx.moveTo(x[0],x[1]);ctx.lineTo(y[0],y[1]);ctx.stroke();ctx.fillStyle='#80968e';ctx.font='11px system-ui';ctx.fillText('PC'+(i+1),y[0]+4,y[1]-4)}
+    ctx.lineWidth=1;for(let i=0;i< (mode3?3:2);i++){const a=[0,0,0],b=[0,0,0];a[i]=-radius;b[i]=radius;const x=screen(a),y=screen(b);ctx.strokeStyle='#344744';ctx.beginPath();ctx.moveTo(x[0],x[1]);ctx.lineTo(y[0],y[1]);ctx.stroke();ctx.fillStyle='#80968e';ctx.font='11px system-ui';ctx.fillText((method==='pca'?'PC':'Dim ')+(i+1),y[0]+4,y[1]-4)}
     hits=shown.map(p=>{const s=screen(p.p);return {...p,x:s[0]+p.offset[0],y:s[1]+p.offset[1],z:s[2]}}).sort((a,b)=>a.z-b.z);
     const focus=hits.find(p=>p.r===selected);
     if(focus){for(const p of nearest(selected).slice(0,5)){const t=hits.find(h=>h.r===p.r);if(!t)continue;ctx.strokeStyle='#617b78';ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(focus.x,focus.y);ctx.lineTo(t.x,t.y);ctx.stroke();ctx.setLineDash([])}}
@@ -83,25 +214,30 @@ if(typeof document!=='undefined')(()=>{
     if(!shown.length){ctx.fillStyle='#a9b5aa';ctx.font='14px system-ui';ctx.textAlign='center';ctx.fillText('No matches. Change the filters.',w/2,h/2);ctx.textAlign='start'}
   }
   function nearest(r){return shown.filter(p=>p.r!==r&&p.r.example_id!==r.example_id).map(p=>({...p,...OntologyCloud.distance(r,p.r,keys)})).filter(p=>p.compared).sort((a,b)=>a.distance-b.distance||b.compared-a.compared||a.r.id.localeCompare(b.r.id))}
+  function visualNearest(r){const source=shown.find(p=>p.r===r);if(!source)return [];return shown.filter(p=>p.r!==r&&p.r.example_id!==r.example_id).map(p=>({...p,visual:Math.hypot(...p.p.map((x,k)=>x-source.p[k])),...OntologyCloud.distance(r,p.r,keys)})).sort((a,b)=>a.visual-b.visual||a.r.id.localeCompare(b.r.id)).slice(0,5)}
   function select(r){selected=r;el('pick').value=r?.id||'';inspect();draw()}
   function inspect(){
     const d=el('inspect');d.replaceChildren();if(!selected){d.append(node('p','Select a point to inspect its complete ontology and nearest neighbors.'));return}
     const r=selected;d.append(node('h3',r.name),node('p',r.type+' · '+r.assessment+' · '+r.legacy_coordinate));
     const dl=node('dl');for(const k of C.axis_order){dl.append(node('dt',k+' · '+names[k]),node('dd',label(k,r.axes[k])))}d.append(dl,node('p',r.description),node('p','Tags: '+(r.tags.join(', ')||'none')));
-    const b=node('button','Open relational record');b.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('atlas:record',{detail:r.id})));d.append(b,node('h4','Nearest mappings'));
+    const b=node('button','Open relational record');b.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('atlas:record',{detail:r.id})));d.append(b,node('h4','Nearest by ontology'));
     const neighbors=nearest(r).slice(0,5);if(!neighbors.length)d.append(node('p','No comparable visible mappings.'));
     for(const p of neighbors){const b=node('button',p.r.name+' · '+p.mismatch+'/'+p.compared+' differ');b.className='oc-neighbor';b.addEventListener('click',()=>select(p.r));d.append(b)}
+    d.append(node('h4','Nearest in projection'));
+    for(const p of visualNearest(r)){const b=node('button',p.r.name+' · '+(p.compared?p.mismatch+'/'+p.compared+' differ':'no shared known axes'));b.className='oc-neighbor';b.addEventListener('click',()=>select(p.r));d.append(b)}
   }
   for(const k of C.axis_order){const l=node('label'),c=node('input');c.type='checkbox';c.checked=true;c.value=k;c.addEventListener('change',()=>{const chosen=[...el('axes').querySelectorAll('input:checked')].map(x=>x.value);if(!chosen.length){c.checked=true;return}keys=chosen;recompute()});l.className='creative-chip';l.append(c,document.createTextNode(k+' '+names[k]));el('axes').append(l);option(el('color'),names[k],k)}
   option(el('color'),'Mapping status','type');el('color').value='V';
   for(const t of C.tag_registry.values)option(el('tag'),t.label,t.id);
   for(const id of ['search','tag','type'])el(id).addEventListener(id==='search'?'input':'change',filter);
+  el('method').addEventListener('change',()=>{method=el('method').value;yaw=.48;pitch=-.30;zoom=1;recompute()});
+  for(const id of ['neighborhood','seed'])el(id).addEventListener('change',recompute);
   el('color').addEventListener('change',()=>{legend();draw()});el('pick').addEventListener('change',()=>select(records.find(r=>r.id===el('pick').value)||null));
   const rotate=(a,b)=>{if(!mode3)return;yaw+=a;pitch=Math.max(-1.5,Math.min(1.5,pitch+b));draw()};
   const changeZoom=f=>{zoom=Math.max(.5,Math.min(3,zoom*f));draw()};
   el('rotate-left').onclick=()=>rotate(-.27,0);el('rotate-right').onclick=()=>rotate(.27,0);el('rotate-up').onclick=()=>rotate(0,.27);el('rotate-down').onclick=()=>rotate(0,-.27);el('in').onclick=()=>changeZoom(1.2);el('out').onclick=()=>changeZoom(1/1.2);
   el('mode').onclick=()=>{mode3=!mode3;el('mode').textContent=mode3?'Switch to 2D':'Switch to 3D';recompute()};
-  el('reset').onclick=()=>{yaw=.48;pitch=-.30;zoom=1;mode3=true;el('mode').textContent='Switch to 2D';keys=[...C.axis_order];for(const c of el('axes').querySelectorAll('input'))c.checked=true;el('search').value=el('tag').value=el('type').value='';el('color').value='V';selected=null;recompute()};
+  el('reset').onclick=()=>{yaw=.48;pitch=-.30;zoom=1;mode3=true;el('mode').textContent='Switch to 2D';keys=[...C.axis_order];for(const c of el('axes').querySelectorAll('input'))c.checked=true;el('search').value=el('tag').value=el('type').value='';el('color').value='V';el('method').value=method='pca';el('neighborhood').value='15';el('seed').value='42';selected=null;recompute()};
   let drag=null;
   const nearestHit=e=>{const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;return [...hits].reverse().map(p=>({p,d:Math.hypot(p.x-x,p.y-y)})).filter(p=>p.d<11).sort((a,b)=>a.d-b.d)[0]?.p};
   canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId)});
